@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,18 +21,10 @@
   --tr:.3s cubic-bezier(.4,0,.2,1);--tr-spring:.5s cubic-bezier(.25,.46,.45,.94);
   --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 }
-[data-theme="light"]{
-  --bg-0:#f5f5f7;--bg-1:#fff;--bg-2:#f0f0f2;--bg-3:#e8e8ed;--bg-4:#d2d2d7;
-  --bg-glass:rgba(255,255,255,.85);--bg-card:rgba(255,255,255,.7);
-  --text-0:#1d1d1f;--text-1:#1d1d1f;--text-2:#6e6e73;--text-3:#86868b;
-  --border:rgba(0,0,0,.06);--border-h:rgba(0,0,0,.1);
-  --shadow:0 4px 20px rgba(0,0,0,.06);--shadow-lg:0 12px 40px rgba(0,0,0,.08);--shadow-card:0 2px 12px rgba(0,0,0,.06);
-  --accent-dim:rgba(41,151,255,.08);
-}
 
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
-body{font-family:var(--font);background:var(--bg-0);color:var(--text-1);min-height:100vh;min-height:100dvh;transition:background .4s,color .3s;overflow-x:hidden;line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased}
+body{font-family:var(--font);background:var(--bg-0);color:var(--text-1);min-height:100vh;min-height:100dvh;overflow-x:hidden;line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased}
 body.no-scroll{overflow:hidden}
 a{color:var(--accent);text-decoration:none;transition:var(--tr)}
 a:hover{opacity:.85}
@@ -40,7 +32,6 @@ a:hover{opacity:.85}
 ::-webkit-scrollbar{width:6px}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:6px}
-[data-theme="light"] ::-webkit-scrollbar-thumb{background:rgba(0,0,0,.1)}
 input,button,select,textarea{font-family:var(--font);font-size:inherit}
 button{cursor:pointer;border:none;background:none}
 img{max-width:100%;height:auto}
@@ -49,7 +40,6 @@ img{max-width:100%;height:auto}
 .login-overlay{position:fixed;inset:0;z-index:9999;background:var(--bg-0);display:flex;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s;padding:20px;overflow-y:auto}
 .login-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
 .login-card{position:relative;background:var(--bg-1);border:1px solid var(--border-h);border-radius:var(--r);padding:40px 36px;width:100%;max-width:420px;box-shadow:var(--shadow-lg);text-align:center}
-[data-theme="light"] .login-card{background:#fff;box-shadow:0 8px 40px rgba(0,0,0,.08)}
 .l-icon{width:60px;height:60px;margin:0 auto 18px;background:var(--accent);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff}
 .login-card h1{font-size:1.6rem;font-weight:800;letter-spacing:-.5px;color:var(--text-0);margin-bottom:4px}
 .login-card .l-tag{color:var(--text-2);font-size:.85rem;margin-bottom:4px}
@@ -519,7 +509,6 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
       <div class="tb-desk">
         <button class="ib" onclick="togFavP()" title="Favorites"><i class="fa-solid fa-star"></i></button>
         <button class="ib" onclick="togHistP()" title="History"><i class="fa-solid fa-clock-rotate-left"></i></button>
-        <button class="ib" onclick="togTheme()" title="Theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
         <button class="ib" onclick="openM('sources')" title="Sources"><i class="fa-solid fa-circle-info"></i></button>
         <button class="ib" onclick="openM('vpn')" title="VPN"><i class="fa-solid fa-shield-halved"></i></button>
         <a href="https://t.me/Owaisusuf" target="_blank" rel="noopener" class="ib" title="@Owaisusuf"><i class="fa-brands fa-telegram"></i></a>
@@ -539,7 +528,6 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
     </div>
     <button class="mm-item" onclick="closeMobMenu();togFavP()"><i class="fa-solid fa-star"></i> Favorites</button>
     <button class="mm-item" onclick="closeMobMenu();togHistP()"><i class="fa-solid fa-clock-rotate-left"></i> History</button>
-    <button class="mm-item" onclick="closeMobMenu();togTheme()"><i class="fa-solid fa-circle-half-stroke"></i> Toggle Theme</button>
     <button class="mm-item" onclick="closeMobMenu();openM('sources')"><i class="fa-solid fa-circle-info"></i> All Sources</button>
     <button class="mm-item" onclick="closeMobMenu();openM('vpn')"><i class="fa-solid fa-shield-halved"></i> VPN Guide</button>
     <a href="https://t.me/Owaisusuf" target="_blank" rel="noopener" class="mm-item" onclick="closeMobMenu()"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a>
@@ -804,10 +792,6 @@ setInterval(()=>{qi=(qi+1)%QS.length;const e=document.getElementById("rQt");if(e
 
 /* ===== STATE ===== */
 let sel=new Set(S.map(s=>s.id)),lr=[],favs=new Set(),hist=[];
-
-/* ===== THEME ===== */
-function togTheme(){const h=document.documentElement;h.setAttribute("data-theme",h.getAttribute("data-theme")==="dark"?"light":"dark");localStorage.setItem("ubf-th",h.getAttribute("data-theme"))}
-(function(){const s=localStorage.getItem("ubf-th");if(s)document.documentElement.setAttribute("data-theme",s)})();
 
 /* ===== FILTERS ===== */
 function renderF(){
