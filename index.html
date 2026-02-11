@@ -2,902 +2,995 @@
 <html lang="en" data-theme="dark">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
 <title>Universal Book Finder — by Owaisism</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
 :root {
-  --bg-primary: #0a0b14;
-  --bg-secondary: #10121f;
-  --bg-card: #161829;
-  --bg-input: #1c1f36;
-  --bg-hover: #222545;
-  --text-primary: #eaedf2;
-  --text-secondary: #8b90a0;
-  --text-muted: #555a6e;
-  --accent: #7c5cfc;
-  --accent-hover: #6a48e8;
-  --accent-glow: rgba(124,92,252,0.25);
-  --accent-soft: rgba(124,92,252,0.07);
-  --border: #232640;
-  --border-hover: #363a5c;
-  --green: #34d399;
-  --yellow: #fbbf24;
-  --orange: #f97316;
-  --red: #ef4444;
-  --blue: #60a5fa;
-  --cyan: #22d3ee;
-  --pink: #f472b6;
-  --purple: #a78bfa;
-  --radius: 16px;
-  --radius-sm: 10px;
-  --radius-xs: 8px;
-  --shadow: 0 4px 24px rgba(0,0,0,0.45);
-  --shadow-lg: 0 12px 48px rgba(0,0,0,0.55);
-  --transition: 0.25s cubic-bezier(.4,0,.2,1);
-  --font: 'Inter', system-ui, -apple-system, sans-serif;
+  --bg-0: #0b0f1a;
+  --bg-1: #101625;
+  --bg-2: #161d2e;
+  --bg-3: #1c2438;
+  --bg-4: #242e45;
+  --bg-glass: rgba(16,22,37,0.72);
+  --bg-glass-2: rgba(22,29,46,0.6);
+  --bg-card: rgba(22,29,46,0.55);
+  --text-0: #ffffff;
+  --text-1: #f5f5f7;
+  --text-2: #86868b;
+  --text-3: #6e6e73;
+  --accent: #2997ff;
+  --accent-dim: rgba(41,151,255,0.12);
+  --accent-glow: rgba(41,151,255,0.06);
+  --green: #30d158;
+  --yellow: #ffd60a;
+  --orange: #ff9f0a;
+  --red: #ff453a;
+  --pink: #ff375f;
+  --cyan: #64d2ff;
+  --purple: #bf5af2;
+  --green-dim: rgba(48,209,88,0.1);
+  --yellow-dim: rgba(255,214,10,0.1);
+  --orange-dim: rgba(255,159,10,0.1);
+  --red-dim: rgba(255,69,58,0.08);
+  --border: rgba(255,255,255,0.06);
+  --border-h: rgba(255,255,255,0.12);
+  --shadow-sm: 0 2px 8px rgba(0,0,0,0.2);
+  --shadow: 0 8px 32px rgba(0,0,0,0.35);
+  --shadow-lg: 0 20px 60px rgba(0,0,0,0.5);
+  --shadow-card: 0 4px 24px rgba(0,0,0,0.3);
+  --r: 24px;
+  --r-md: 18px;
+  --r-sm: 14px;
+  --r-xs: 10px;
+  --tr: 0.3s cubic-bezier(.4,0,.2,1);
+  --tr-spring: 0.5s cubic-bezier(.25,.46,.45,.94);
+  --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 }
 [data-theme="light"] {
-  --bg-primary: #f4f6f9;
-  --bg-secondary: #ffffff;
-  --bg-card: #ffffff;
-  --bg-input: #eef0f5;
-  --bg-hover: #e3e6ec;
-  --text-primary: #111827;
-  --text-secondary: #6b7280;
-  --text-muted: #9ca3af;
-  --border: #e5e7eb;
-  --border-hover: #d1d5db;
+  --bg-0: #f5f5f7;
+  --bg-1: #ffffff;
+  --bg-2: #f0f0f2;
+  --bg-3: #e8e8ed;
+  --bg-4: #d2d2d7;
+  --bg-glass: rgba(255,255,255,0.78);
+  --bg-glass-2: rgba(245,245,247,0.65);
+  --bg-card: rgba(255,255,255,0.7);
+  --text-0: #1d1d1f;
+  --text-1: #1d1d1f;
+  --text-2: #6e6e73;
+  --text-3: #86868b;
+  --border: rgba(0,0,0,0.06);
+  --border-h: rgba(0,0,0,0.1);
+  --shadow-sm: 0 1px 4px rgba(0,0,0,0.06);
   --shadow: 0 4px 20px rgba(0,0,0,0.06);
-  --shadow-lg: 0 12px 40px rgba(0,0,0,0.1);
-  --accent-soft: rgba(124,92,252,0.04);
-  --accent-glow: rgba(124,92,252,0.15);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.08);
+  --shadow-card: 0 2px 12px rgba(0,0,0,0.06);
+  --accent-dim: rgba(41,151,255,0.08);
+  --accent-glow: rgba(41,151,255,0.04);
 }
+
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
-body{font-family:var(--font);background:var(--bg-primary);color:var(--text-primary);min-height:100vh;transition:background var(--transition),color var(--transition);overflow-x:hidden;line-height:1.5}
-a{color:var(--accent);text-decoration:none;transition:all var(--transition)}
-a:hover{opacity:0.85}
+body{font-family:var(--font);background:var(--bg-0);color:var(--text-1);min-height:100vh;min-height:100dvh;transition:background 0.5s ease,color 0.3s ease;overflow-x:hidden;line-height:1.6;font-size:clamp(13px,1.6vw,15px);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:var(--accent);text-decoration:none;transition:all var(--tr)}
+a:hover{opacity:0.8}
 ::selection{background:var(--accent);color:#fff}
 ::-webkit-scrollbar{width:6px}
-::-webkit-scrollbar-track{background:var(--bg-primary)}
-::-webkit-scrollbar-thumb{background:var(--border);border-radius:6px}
-::-webkit-scrollbar-thumb:hover{background:var(--accent)}
-input,button{font-family:var(--font)}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,0.08);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,255,255,0.15)}
+input,button,select,textarea{font-family:var(--font);font-size:inherit}
+button{cursor:pointer}
+img{max-width:100%;height:auto}
 
-/* ===== LOGIN ===== */
-.login-overlay{position:fixed;inset:0;z-index:9999;background:var(--bg-primary);display:flex;align-items:center;justify-content:center;transition:all 0.5s ease;padding:20px}
-.login-overlay.hidden{opacity:0;pointer-events:none;transform:scale(1.04)}
+/* SPOTLIGHT BG */
+.spotlight{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.spotlight::before{content:'';position:absolute;width:min(800px,100vw);height:min(800px,100vw);background:radial-gradient(circle,rgba(41,151,255,0.04) 0%,transparent 70%);top:-200px;left:50%;transform:translateX(-50%)}
+.spotlight::after{content:'';position:absolute;width:min(600px,80vw);height:min(600px,80vw);background:radial-gradient(circle,rgba(41,151,255,0.03) 0%,transparent 70%);bottom:-100px;right:-100px}
+
+/* === LOGIN === */
+.login-overlay{position:fixed;inset:0;z-index:9999;background:var(--bg-0);display:flex;align-items:center;justify-content:center;transition:all 0.6s ease;padding:16px;overflow-y:auto}
+.login-overlay.hidden{opacity:0;pointer-events:none;transform:scale(1.03)}
 .login-bg{position:absolute;inset:0;overflow:hidden}
-.login-bg .orb{position:absolute;border-radius:50%;filter:blur(100px);opacity:0.35;animation:orbFloat 10s infinite ease-in-out}
-.login-bg .orb:nth-child(1){width:420px;height:420px;background:var(--accent);top:-120px;left:-80px}
-.login-bg .orb:nth-child(2){width:360px;height:360px;background:var(--cyan);bottom:-100px;right:-60px;animation-delay:3s}
-.login-bg .orb:nth-child(3){width:280px;height:280px;background:var(--pink);top:40%;left:45%;animation-delay:5s}
-@keyframes orbFloat{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(25px,-30px) scale(1.06)}66%{transform:translate(-15px,25px) scale(0.94)}}
+.login-bg .orb{position:absolute;border-radius:50%;filter:blur(120px);opacity:0.15;animation:orbDrift 20s infinite ease-in-out}
+.login-bg .orb:nth-child(1){width:min(500px,80vw);height:min(500px,80vw);background:var(--accent);top:-150px;left:-100px}
+.login-bg .orb:nth-child(2){width:min(400px,70vw);height:min(400px,70vw);background:#64d2ff;bottom:-100px;right:-80px;animation-delay:7s}
+.login-bg .orb:nth-child(3){width:min(300px,50vw);height:min(300px,50vw);background:#bf5af2;top:40%;left:55%;animation-delay:12s}
+@keyframes orbDrift{0%,100%{transform:translate(0,0) scale(1)}33%{transform:translate(30px,-20px) scale(1.03)}66%{transform:translate(-20px,15px) scale(0.97)}}
 
-.login-card{position:relative;z-index:2;background:rgba(16,18,31,0.88);backdrop-filter:blur(50px);-webkit-backdrop-filter:blur(50px);border:1px solid var(--border);border-radius:28px;padding:44px 36px;max-width:440px;width:100%;box-shadow:var(--shadow-lg);text-align:center}
+.login-card{position:relative;z-index:2;background:var(--bg-glass);backdrop-filter:blur(40px) saturate(1.5);-webkit-backdrop-filter:blur(40px) saturate(1.5);border:1px solid var(--border);border-radius:var(--r);padding:clamp(20px,5vw,40px) clamp(16px,4vw,36px);max-width:400px;width:100%;box-shadow:var(--shadow-lg);text-align:center}
 [data-theme="light"] .login-card{background:rgba(255,255,255,0.92)}
-.login-card .login-icon{width:72px;height:72px;margin:0 auto 18px;background:linear-gradient(135deg,var(--accent),var(--cyan));border-radius:22px;display:flex;align-items:center;justify-content:center;font-size:32px;color:#fff;box-shadow:0 0 40px var(--accent-glow);animation:iconPulse 3s infinite}
-@keyframes iconPulse{0%,100%{box-shadow:0 0 20px var(--accent-glow)}50%{box-shadow:0 0 50px var(--accent-glow),0 0 80px rgba(124,92,252,0.1)}}
-.login-card h1{font-size:1.6rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--cyan),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-bottom:4px}
-.login-card .login-tagline{color:var(--text-secondary);font-size:0.85rem;margin-bottom:5px}
-.login-card .login-quote{color:var(--accent);font-style:italic;font-size:0.82rem;margin-bottom:20px;font-weight:600}
+.l-icon{width:clamp(44px,10vw,64px);height:clamp(44px,10vw,64px);margin:0 auto clamp(12px,3vw,20px);background:var(--accent);border-radius:clamp(12px,3vw,20px);display:flex;align-items:center;justify-content:center;font-size:clamp(18px,4vw,26px);color:#fff}
+.login-card h1{font-size:clamp(1.15rem,4vw,1.75rem);font-weight:800;letter-spacing:-0.5px;color:var(--text-0);margin-bottom:4px}
+.login-card .l-tag{color:var(--text-2);font-size:clamp(0.72rem,2vw,0.85rem);font-weight:400;margin-bottom:4px}
+.login-card .l-qt{color:var(--text-3);font-style:italic;font-size:clamp(0.65rem,1.8vw,0.78rem);margin-bottom:clamp(16px,4vw,24px);font-weight:500}
 
-.login-access-notice{background:rgba(249,115,22,0.06);border:1px solid rgba(249,115,22,0.15);border-radius:12px;padding:14px 16px;margin-bottom:20px;font-size:0.8rem;color:var(--text-secondary);line-height:1.7;text-align:left}
-.login-access-notice i{color:var(--orange);margin-right:4px}
-.login-access-notice strong{color:var(--text-primary)}
-.login-access-notice .tg-link{display:inline-flex;align-items:center;gap:4px;color:var(--cyan);font-weight:700;margin-top:6px}
-.login-access-notice .tg-link:hover{color:var(--accent)}
+.l-notice{background:var(--orange-dim);border:1px solid rgba(255,159,10,0.08);border-radius:var(--r-sm);padding:clamp(10px,2.5vw,14px) clamp(12px,3vw,16px);margin-bottom:clamp(14px,3vw,20px);font-size:clamp(0.65rem,1.8vw,0.8rem);color:var(--text-2);line-height:1.7;text-align:left}
+.l-notice i{color:var(--orange);margin-right:4px}
+.l-notice strong{color:var(--text-1)}
+.l-notice .tg-l{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-weight:600;margin-top:6px;font-size:clamp(0.65rem,1.8vw,0.78rem)}
 
-.login-field{margin-bottom:14px;text-align:left}
-.login-field label{display:flex;align-items:center;gap:6px;font-size:0.75rem;font-weight:700;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.8px}
-.login-field label i{font-size:12px;color:var(--accent)}
-.login-field input{width:100%;padding:13px 16px;border:1.5px solid var(--border);border-radius:12px;background:var(--bg-input);color:var(--text-primary);font-size:0.95rem;outline:none;transition:all var(--transition)}
-.login-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
-.login-field input::placeholder{color:var(--text-muted)}
-.pw-toggle{position:relative}
-.pw-toggle input{padding-right:46px}
-.pw-toggle button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-muted);cursor:pointer;font-size:16px;padding:6px;border-radius:6px;transition:all var(--transition);display:flex;align-items:center;justify-content:center}
-.pw-toggle button:hover{color:var(--text-primary);background:var(--bg-hover)}
+.l-err{color:var(--red);font-size:clamp(0.7rem,1.8vw,0.8rem);margin-bottom:12px;display:none;animation:shake 0.4s ease;background:var(--red-dim);padding:10px 14px;border-radius:var(--r-xs);text-align:left}
+.l-err i{margin-right:4px}
+@keyframes shake{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
 
-.login-error{color:var(--red);font-size:0.8rem;margin-bottom:10px;display:none;animation:shake 0.4s ease;background:rgba(239,68,68,0.06);padding:10px 14px;border-radius:10px;border:1px solid rgba(239,68,68,0.15);text-align:left}
-.login-error i{margin-right:4px}
-@keyframes shake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.l-field{margin-bottom:clamp(10px,2.5vw,14px);text-align:left}
+.l-field label{display:flex;align-items:center;gap:5px;font-size:clamp(0.62rem,1.6vw,0.75rem);font-weight:600;color:var(--text-2);margin-bottom:6px;text-transform:uppercase;letter-spacing:1px}
+.l-field label i{font-size:11px;color:var(--accent)}
+.l-field input{width:100%;padding:clamp(11px,2.5vw,14px) clamp(12px,3vw,16px);border:1px solid var(--border);border-radius:var(--r-xs);background:var(--bg-3);color:var(--text-1);font-size:clamp(0.82rem,2vw,0.95rem);outline:none;transition:all var(--tr)}
+.l-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+.l-field input::placeholder{color:var(--text-3)}
+.pw-tog{position:relative}
+.pw-tog input{padding-right:44px}
+.pw-tog button{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text-3);font-size:15px;padding:6px;border-radius:6px;transition:all var(--tr);display:flex}
+.pw-tog button:hover{color:var(--text-1)}
 
-.login-btn{width:100%;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,var(--accent),#9f7afa);color:#fff;font-size:1rem;font-weight:700;cursor:pointer;transition:all var(--transition);box-shadow:0 4px 20px var(--accent-glow);display:flex;align-items:center;justify-content:center;gap:8px}
-.login-btn:hover{transform:translateY(-2px);box-shadow:0 8px 30px var(--accent-glow)}
-.login-btn:active{transform:translateY(0)}
-.login-btn:disabled{opacity:0.5;cursor:not-allowed;transform:none}
+.l-btn{width:100%;padding:clamp(11px,2.5vw,14px);border:none;border-radius:var(--r-xs);background:var(--accent);color:#fff;font-size:clamp(0.82rem,2vw,0.95rem);font-weight:700;transition:all var(--tr);display:flex;align-items:center;justify-content:center;gap:8px;margin-top:4px}
+.l-btn:hover{transform:scale(1.02);box-shadow:0 8px 30px rgba(41,151,255,0.25)}
+.l-btn:active{transform:scale(0.98)}
+.l-btn:disabled{opacity:0.4;cursor:not-allowed;transform:none}
 
-.login-attempts{font-size:0.72rem;color:var(--text-muted);margin-top:8px}
-.login-footer{margin-top:18px;font-size:0.75rem;color:var(--text-muted);line-height:1.7}
-.login-footer strong{color:var(--text-secondary)}
-.login-footer .tg-link-footer{display:inline-flex;align-items:center;gap:4px;color:var(--cyan);font-weight:600}
+.l-att{font-size:0.72rem;color:var(--text-3);margin-top:8px}
+.l-foot{margin-top:clamp(14px,3vw,20px);font-size:clamp(0.65rem,1.6vw,0.75rem);color:var(--text-3);line-height:1.8}
+.l-foot strong{color:var(--text-2)}
+.l-foot .tg-f{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-weight:600}
 
-/* ===== APP WRAPPER ===== */
-.app-wrapper{display:none;opacity:0;transition:opacity 0.5s ease}
-.app-wrapper.visible{display:block;opacity:1}
+/* === APP === */
+.app{display:none;opacity:0;transition:opacity 0.6s ease;position:relative;z-index:1}
+.app.on{display:block;opacity:1}
 
-.bg-grid{position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(circle at 15% 50%,rgba(124,92,252,0.05) 0%,transparent 50%),radial-gradient(circle at 85% 20%,rgba(34,211,238,0.03) 0%,transparent 50%)}
+/* === TOPBAR === */
+.topbar{position:sticky;top:0;z-index:100;background:var(--bg-glass);backdrop-filter:blur(30px) saturate(1.4);-webkit-backdrop-filter:blur(30px) saturate(1.4);border-bottom:1px solid var(--border);padding:0 clamp(12px,3vw,24px);height:clamp(48px,8vw,56px);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.tb-l{display:flex;align-items:center;gap:clamp(8px,2vw,12px);min-width:0;flex-shrink:1;overflow:hidden}
+.tb-logo{width:clamp(28px,5vw,36px);height:clamp(28px,5vw,36px);background:var(--accent);border-radius:clamp(8px,1.5vw,10px);display:flex;align-items:center;justify-content:center;font-size:clamp(11px,2vw,15px);color:#fff;flex-shrink:0}
+.tb-inf{min-width:0;overflow:hidden}
+.tb-t{font-size:clamp(0.72rem,2vw,0.9rem);font-weight:700;color:var(--text-0);white-space:nowrap;letter-spacing:-0.2px;overflow:hidden;text-overflow:ellipsis}
+.tb-u{font-size:clamp(0.55rem,1.4vw,0.7rem);color:var(--text-3);display:flex;align-items:center;gap:5px;white-space:nowrap}
 
-/* ===== TOP BAR ===== */
-.top-bar{position:sticky;top:0;z-index:100;background:rgba(10,11,20,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:0 20px;height:60px;display:flex;align-items:center;justify-content:space-between;gap:10px}
-[data-theme="light"] .top-bar{background:rgba(255,255,255,0.88)}
-.tb-left{display:flex;align-items:center;gap:10px;min-width:0}
-.tb-logo{width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--cyan));border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:16px;color:#fff;flex-shrink:0;box-shadow:0 0 14px var(--accent-glow)}
-.tb-info{min-width:0}
-.tb-title{font-size:0.9rem;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;white-space:nowrap}
-.tb-user{font-size:0.72rem;color:var(--text-muted);display:flex;align-items:center;gap:5px;white-space:nowrap}
-.tb-right{display:flex;align-items:center;gap:5px;flex-shrink:0}
-.ib{width:38px;height:38px;border:1px solid var(--border);border-radius:10px;background:var(--bg-card);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all var(--transition);flex-shrink:0}
-.ib:hover{border-color:var(--accent);color:var(--accent);box-shadow:0 0 12px var(--accent-glow);transform:translateY(-1px)}
-.ib.danger{color:var(--red)}
-.ib.danger:hover{border-color:var(--red);color:var(--red);box-shadow:0 0 12px rgba(239,68,68,0.2)}
+/* Topbar right — desktop shows all, mobile shows hamburger */
+.tb-r{display:flex;align-items:center;gap:clamp(4px,0.8vw,6px);flex-shrink:0}
+.ib{width:clamp(30px,5vw,38px);height:clamp(30px,5vw,38px);border:1px solid var(--border);border-radius:var(--r-xs);background:transparent;color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:clamp(11px,2vw,14px);transition:all var(--tr);flex-shrink:0;text-decoration:none}
+.ib:hover{background:var(--bg-3);color:var(--text-0);border-color:var(--border-h);transform:scale(1.05)}
+.ib.dng:hover{color:var(--red);border-color:rgba(255,69,58,0.2)}
 
-/* ===== CONTAINER ===== */
-.container{max-width:1100px;margin:0 auto;padding:0 16px;position:relative;z-index:1}
+/* Hamburger */
+.hamburger{display:none;width:36px;height:36px;border:1px solid var(--border);border-radius:var(--r-xs);background:transparent;color:var(--text-1);align-items:center;justify-content:center;font-size:16px;flex-shrink:0;transition:all var(--tr)}
+.hamburger:hover{background:var(--bg-3)}
+.mob-menu{display:none;position:fixed;top:0;right:0;bottom:0;width:min(280px,80vw);background:var(--bg-1);border-left:1px solid var(--border);z-index:600;padding:20px;flex-direction:column;gap:6px;transform:translateX(100%);transition:transform 0.35s cubic-bezier(.4,0,.2,1);overflow-y:auto}
+.mob-menu.open{transform:translateX(0)}
+.mob-menu .mm-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.mob-menu .mm-h h3{font-size:0.9rem;font-weight:700;color:var(--text-0)}
+.mob-menu .mm-item{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:var(--r-xs);color:var(--text-1);font-size:0.85rem;font-weight:500;border:none;background:var(--bg-3);transition:all var(--tr);width:100%;text-align:left;text-decoration:none;cursor:pointer}
+.mob-menu .mm-item:hover{background:var(--bg-4);transform:scale(1.02)}
+.mob-menu .mm-item i{width:20px;text-align:center;color:var(--accent);font-size:14px}
+.mob-menu .mm-item.dng{color:var(--red)}
+.mob-menu .mm-item.dng i{color:var(--red)}
+.mob-ov{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:590;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.mob-ov.show{display:block}
 
-/* ===== HEADER ===== */
-.main-header{padding:28px 0 14px;text-align:center}
-.mh-logo{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:6px}
-.mh-icon{width:52px;height:52px;background:linear-gradient(135deg,var(--accent),var(--cyan));border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff;box-shadow:0 0 30px var(--accent-glow);animation:iconPulse 3s infinite}
-.main-header h1{font-size:1.8rem;font-weight:900;background:linear-gradient(135deg,var(--accent),var(--cyan),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
-.main-header .tagline{color:var(--text-secondary);font-size:0.88rem;margin-top:2px}
-.quote-box{margin-top:10px;padding:12px 20px;background:linear-gradient(135deg,rgba(124,92,252,0.05),rgba(34,211,238,0.03));border:1px solid rgba(124,92,252,0.12);border-radius:12px;display:inline-block}
-.quote-box .qt{font-style:italic;color:var(--accent);font-size:0.95rem;font-weight:600;transition:opacity 0.3s}
-.main-header .credit{font-size:0.78rem;color:var(--text-muted);margin-top:8px}
-.main-header .credit a{color:var(--cyan);font-weight:600}
+/* === CONTAINER === */
+.ctr{max-width:1100px;margin:0 auto;padding:0 clamp(12px,3vw,24px);position:relative;z-index:1}
 
-/* ===== STATS ===== */
-.stats-row{display:flex;justify-content:center;gap:10px;margin:14px 0;flex-wrap:wrap}
-.st{display:flex;align-items:center;gap:6px;padding:8px 14px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;font-size:0.78rem;color:var(--text-secondary);transition:all var(--transition)}
-.st:hover{border-color:var(--accent);transform:translateY(-1px)}
-.st i{color:var(--accent);font-size:12px}
-.sv{font-weight:800;color:var(--accent);font-size:0.95rem;margin-right:2px}
+/* === HERO === */
+.hero{padding:clamp(24px,5vw,48px) 0 clamp(16px,3vw,32px);text-align:center}
+.hero-ic{width:clamp(40px,8vw,56px);height:clamp(40px,8vw,56px);background:var(--accent);border-radius:clamp(10px,2vw,16px);display:flex;align-items:center;justify-content:center;font-size:clamp(16px,3.5vw,22px);color:#fff;margin:0 auto clamp(10px,2vw,16px)}
+.hero h1{font-size:clamp(1.2rem,4.5vw,2.2rem);font-weight:800;letter-spacing:-1px;color:var(--text-0);margin-bottom:6px}
+.hero .sub{color:var(--text-2);font-size:clamp(0.78rem,2.2vw,1rem);font-weight:400;margin-bottom:clamp(10px,2vw,16px)}
+.hero .qt-box{display:inline-block;padding:clamp(8px,1.5vw,10px) clamp(14px,3vw,24px);background:var(--accent-dim);border-radius:var(--r-sm);margin-bottom:12px;max-width:100%}
+.hero .qt{font-style:italic;color:var(--accent);font-size:clamp(0.72rem,2vw,0.9rem);font-weight:500;transition:opacity 0.4s;word-break:break-word}
+.hero .cred{font-size:clamp(0.65rem,1.6vw,0.78rem);color:var(--text-3)}
+.hero .cred a{color:var(--accent);font-weight:600}
 
-/* ===== SEARCH PANEL ===== */
-.search-panel{background:var(--bg-secondary);border:1px solid var(--border);border-radius:var(--radius);padding:24px;margin:14px 0;box-shadow:var(--shadow)}
-.search-grid{display:grid;grid-template-columns:1fr 1fr 0.7fr;gap:12px;margin-bottom:14px}
-.field label{display:flex;align-items:center;gap:5px;font-size:0.72rem;font-weight:700;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:0.6px}
-.field label i{font-size:11px;color:var(--accent)}
-.field input{width:100%;padding:12px 14px;border:1.5px solid var(--border);border-radius:var(--radius-sm);background:var(--bg-input);color:var(--text-primary);font-size:0.92rem;transition:all var(--transition);outline:none}
-.field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-glow)}
-.field input::placeholder{color:var(--text-muted)}
-.btn-row{display:flex;gap:8px;flex-wrap:wrap}
-.btn{padding:10px 18px;border:none;border-radius:var(--radius-sm);font-size:0.84rem;font-weight:700;cursor:pointer;transition:all var(--transition);display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
-.btn-primary{background:linear-gradient(135deg,var(--accent),#9f7afa);color:#fff;box-shadow:0 4px 16px var(--accent-glow)}
-.btn-primary:hover{transform:translateY(-2px);box-shadow:0 6px 24px var(--accent-glow)}
-.btn-secondary{background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border)}
-.btn-secondary:hover{border-color:var(--accent);color:var(--accent)}
-.btn-green{background:linear-gradient(135deg,#059669,#34d399);color:#fff;box-shadow:0 4px 12px rgba(52,211,153,0.2)}
-.btn-green:hover{transform:translateY(-2px)}
-.btn-danger{background:rgba(239,68,68,0.08);color:var(--red);border:1px solid rgba(239,68,68,0.15)}
-.btn-danger:hover{background:rgba(239,68,68,0.15)}
-.btn-sm{padding:7px 12px;font-size:0.76rem}
+/* === STATS === */
+.stats{display:flex;justify-content:center;gap:clamp(4px,1vw,8px);margin:0 0 clamp(16px,3vw,24px);flex-wrap:wrap}
+.st{display:flex;align-items:center;gap:clamp(4px,1vw,6px);padding:clamp(6px,1.5vw,10px) clamp(10px,2vw,16px);background:var(--bg-card);backdrop-filter:blur(12px);border:1px solid var(--border);border-radius:var(--r-sm);font-size:clamp(0.62rem,1.6vw,0.78rem);color:var(--text-2);transition:all var(--tr)}
+.st:hover{transform:scale(1.03);border-color:var(--border-h)}
+.st i{color:var(--accent);font-size:clamp(9px,1.5vw,12px)}
+.sv{font-weight:800;color:var(--text-0);font-size:clamp(0.72rem,1.8vw,0.9rem);margin-right:2px}
 
-/* ===== ACCESS BANNER ===== */
-.access-banner{background:linear-gradient(135deg,rgba(249,115,22,0.05),rgba(251,191,36,0.03));border:1px solid rgba(249,115,22,0.12);border-radius:var(--radius-sm);padding:14px 16px;margin-top:14px;display:flex;gap:12px;align-items:flex-start}
-.access-banner .ab-ic{font-size:20px;color:var(--orange);flex-shrink:0;margin-top:2px}
-.access-banner .ab-body{flex:1;min-width:0}
-.access-banner .ab-body h4{font-size:0.85rem;color:var(--orange);margin-bottom:3px;font-weight:700}
-.access-banner .ab-body p{font-size:0.78rem;color:var(--text-secondary);line-height:1.5}
-.ab-btns{display:flex;gap:6px;margin-top:8px;flex-wrap:wrap}
+/* === SEARCH PANEL === */
+.spanel{background:var(--bg-glass);backdrop-filter:blur(24px) saturate(1.3);-webkit-backdrop-filter:blur(24px) saturate(1.3);border:1px solid var(--border);border-radius:var(--r);padding:clamp(16px,3vw,28px);margin:0 0 clamp(20px,4vw,32px);box-shadow:var(--shadow)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr 0.7fr;gap:clamp(8px,2vw,14px);margin-bottom:clamp(12px,2.5vw,18px)}
+.fld label{display:flex;align-items:center;gap:5px;font-size:clamp(0.6rem,1.4vw,0.72rem);font-weight:600;color:var(--text-2);margin-bottom:clamp(4px,1vw,8px);text-transform:uppercase;letter-spacing:1px}
+.fld label i{font-size:10px;color:var(--accent)}
+.fld input{width:100%;padding:clamp(10px,2vw,14px) clamp(12px,2.5vw,16px);border:1px solid var(--border);border-radius:var(--r-xs);background:var(--bg-3);color:var(--text-1);font-size:clamp(0.82rem,2vw,0.95rem);transition:all var(--tr);outline:none}
+.fld input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+.fld input::placeholder{color:var(--text-3)}
+.brow{display:flex;gap:clamp(4px,1vw,8px);flex-wrap:wrap}
+.btn{padding:clamp(9px,2vw,12px) clamp(14px,2.5vw,20px);border:none;border-radius:var(--r-xs);font-size:clamp(0.75rem,1.8vw,0.85rem);font-weight:600;transition:all var(--tr);display:inline-flex;align-items:center;gap:6px;white-space:nowrap;letter-spacing:-0.1px}
+.btn:hover{transform:scale(1.03)}
+.btn:active{transform:scale(0.98)}
+.btn-p{background:var(--accent);color:#fff}
+.btn-p:hover{box-shadow:0 8px 24px rgba(41,151,255,0.2)}
+.btn-s{background:var(--bg-3);color:var(--text-1);border:1px solid var(--border)}
+.btn-s:hover{border-color:var(--border-h);background:var(--bg-4)}
+.btn-g{background:var(--green);color:#fff}
+.btn-g:hover{box-shadow:0 8px 24px rgba(48,209,88,0.15)}
+.btn-sm{padding:clamp(6px,1.5vw,8px) clamp(10px,2vw,14px);font-size:clamp(0.68rem,1.6vw,0.78rem)}
 
-/* ===== FILTERS ===== */
-.filter-section{margin-top:14px}
-.filter-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px}
-.filter-head h3{font-size:0.78rem;color:var(--text-secondary);text-transform:uppercase;letter-spacing:0.8px;display:flex;align-items:center;gap:6px}
-.filter-head h3 i{font-size:12px;color:var(--accent)}
-.filter-btns{display:flex;gap:4px;flex-wrap:wrap}
-.filter-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:3px;max-height:0;overflow:hidden;transition:max-height 0.4s ease}
-.filter-grid.open{max-height:2000px}
-.fi{display:flex;align-items:center;gap:7px;padding:6px 10px;border-radius:8px;cursor:pointer;font-size:0.82rem;user-select:none;transition:background var(--transition)}
-.fi:hover{background:var(--bg-hover)}
-.fi input[type="checkbox"]{accent-color:var(--accent);width:14px;height:14px;cursor:pointer;flex-shrink:0}
-.fi .badge-sm{font-size:0.6rem;padding:2px 6px;border-radius:4px;font-weight:700;margin-left:auto;white-space:nowrap}
-.b-pub{background:rgba(52,211,153,0.1);color:var(--green)}
-.b-sea{background:rgba(96,165,250,0.1);color:var(--blue)}
-.b-res{background:rgba(249,115,22,0.1);color:var(--orange)}
-.b-tool{background:rgba(251,191,36,0.1);color:var(--yellow)}
-.b-guide{background:rgba(244,114,182,0.1);color:var(--pink)}
+/* ACCESS BANNER */
+.abanner{background:var(--orange-dim);border:1px solid rgba(255,159,10,0.06);border-radius:var(--r-md);padding:clamp(12px,2.5vw,18px) clamp(14px,3vw,20px);margin-top:clamp(12px,2.5vw,18px);display:flex;gap:clamp(8px,2vw,14px);align-items:flex-start}
+.abanner .ab-i{font-size:clamp(14px,3vw,18px);color:var(--orange);flex-shrink:0;margin-top:2px}
+.abanner .ab-b{flex:1;min-width:0}
+.abanner .ab-b h4{font-size:clamp(0.78rem,2vw,0.88rem);color:var(--orange);margin-bottom:4px;font-weight:700}
+.abanner .ab-b p{font-size:clamp(0.7rem,1.8vw,0.8rem);color:var(--text-2);line-height:1.6}
+.ab-bt{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
 
-/* ===== RESULTS ===== */
-.results-area{margin:18px 0 40px}
-.results-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px}
-.results-head h2{font-size:1.05rem;font-weight:700;display:flex;align-items:center;gap:8px}
-.results-head h2 i{color:var(--accent)}
-.rcount{font-size:0.78rem;color:var(--text-muted)}
-.results-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:10px}
+/* FILTERS */
+.fsec{margin-top:clamp(12px,2.5vw,18px)}
+.fhd{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.fhd h3{font-size:clamp(0.78rem,2vw,0.88rem);color:var(--text-2);font-weight:600;display:flex;align-items:center;gap:6px}
+.fhd h3 i{font-size:12px;color:var(--accent)}
+.fhd-b{display:flex;gap:4px;flex-wrap:wrap}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:4px;max-height:0;overflow:hidden;transition:max-height 0.5s ease}
+.fgrid.open{max-height:2000px}
+.fi{display:flex;align-items:center;gap:8px;padding:clamp(6px,1.5vw,8px) clamp(8px,2vw,12px);border-radius:var(--r-xs);cursor:pointer;font-size:clamp(0.72rem,1.8vw,0.82rem);user-select:none;transition:background var(--tr)}
+.fi:hover{background:var(--bg-4)}
+.fi input[type="checkbox"]{accent-color:var(--accent);width:15px;height:15px;cursor:pointer;flex-shrink:0}
+.fi .bsm{font-size:clamp(0.55rem,1.2vw,0.62rem);padding:3px 8px;border-radius:6px;font-weight:700;margin-left:auto;white-space:nowrap;text-transform:uppercase;letter-spacing:0.5px}
+.b-pub{background:var(--green-dim);color:var(--green)}
+.b-sea{background:var(--accent-dim);color:var(--accent)}
+.b-res{background:var(--orange-dim);color:var(--orange)}
+.b-tool{background:var(--yellow-dim);color:var(--yellow)}
+.b-guide{background:rgba(191,90,242,0.1);color:var(--purple)}
 
-.rc{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;transition:all var(--transition);animation:fadeUp 0.35s ease both}
-.rc:hover{border-color:var(--accent);box-shadow:0 0 18px var(--accent-glow);transform:translateY(-2px)}
-@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-.rc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}
-.rc-name{font-weight:700;font-size:0.9rem;display:flex;align-items:center;gap:6px}
-.rc-name i{color:var(--accent);font-size:14px}
-.rc-badge{font-size:0.6rem;padding:3px 9px;border-radius:20px;font-weight:700;text-transform:uppercase;letter-spacing:0.4px}
-.rc-desc{font-size:0.78rem;color:var(--text-secondary);margin-bottom:10px;line-height:1.5}
-.rc-notice{font-size:0.74rem;color:var(--orange);background:rgba(249,115,22,0.05);padding:6px 10px;border-radius:8px;margin-bottom:8px;display:flex;align-items:center;gap:5px}
-.rc-notice i{font-size:11px;flex-shrink:0}
-.rc-actions{display:flex;gap:5px;flex-wrap:wrap}
-.cb{padding:7px 12px;border-radius:8px;font-size:0.76rem;font-weight:600;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:all var(--transition)}
-.cb-open{background:var(--accent);color:#fff}
-.cb-open:hover{background:var(--accent-hover);transform:translateY(-1px)}
-.cb-copy{background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border)}
-.cb-copy:hover{border-color:var(--accent)}
-.cb-mirror{background:rgba(34,211,238,0.07);color:var(--cyan);border:1px solid rgba(34,211,238,0.12)}
-.cb-mirror:hover{background:rgba(34,211,238,0.12)}
-.cb-alt{background:rgba(52,211,153,0.07);color:var(--green);border:1px solid rgba(52,211,153,0.12)}
-.cb-alt:hover{background:rgba(52,211,153,0.12)}
-.cb-fav{background:rgba(251,191,36,0.07);color:var(--yellow);border:1px solid rgba(251,191,36,0.12)}
-.cb-fav:hover{background:rgba(251,191,36,0.12)}
-.cb-fav.active{background:var(--yellow);color:#000}
+/* === RESULTS === */
+.rarea{margin:0 0 clamp(24px,5vw,48px)}
+.rhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:clamp(10px,2vw,16px);flex-wrap:wrap;gap:8px}
+.rhead h2{font-size:clamp(1rem,3vw,1.4rem);font-weight:700;letter-spacing:-0.5px;display:flex;align-items:center;gap:8px;color:var(--text-0);min-width:0}
+.rhead h2 i{color:var(--accent);font-size:clamp(12px,2vw,16px)}
+.rcnt{font-size:clamp(0.7rem,1.6vw,0.82rem);color:var(--text-3)}
 
-.mirror-dd{position:relative;display:inline-block}
-.mirror-list{display:none;position:absolute;bottom:110%;left:0;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:6px;min-width:260px;z-index:50;box-shadow:var(--shadow-lg)}
-.mirror-list.show{display:block}
-.ml-link{display:flex;align-items:center;gap:7px;padding:7px 10px;font-size:0.78rem;color:var(--text-primary);border-radius:6px;transition:background var(--transition)}
-.ml-link:hover{background:var(--bg-hover);opacity:1}
-.ml-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.dot-g{background:var(--green);box-shadow:0 0 5px rgba(52,211,153,0.5)}
-.dot-y{background:var(--yellow);box-shadow:0 0 5px rgba(251,191,36,0.5)}
-.dot-o{background:var(--orange);box-shadow:0 0 5px rgba(249,115,22,0.5)}
+/* CARD GRID */
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(340px,100%),1fr));gap:clamp(8px,1.5vw,12px)}
 
-/* ===== EMPTY STATE ===== */
-.empty-state{text-align:center;padding:50px 20px;color:var(--text-muted)}
-.empty-state i{font-size:3rem;color:var(--accent);margin-bottom:12px;display:block;opacity:0.5}
-.empty-state h3{font-size:1.05rem;margin-bottom:4px;color:var(--text-secondary)}
-.empty-state p{font-size:0.84rem}
+/* CARD */
+.rc{background:var(--bg-card);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--border);border-radius:var(--r-md);padding:clamp(14px,3vw,22px);transition:all var(--tr-spring);animation:cardIn 0.4s ease both;position:relative;overflow:hidden}
+.rc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--accent),transparent);opacity:0;transition:opacity var(--tr)}
+.rc:hover{transform:scale(1.02);border-color:var(--border-h);box-shadow:var(--shadow-card)}
+.rc:hover::before{opacity:0.5}
+@keyframes cardIn{from{opacity:0;transform:translateY(16px) scale(0.97)}to{opacity:1;transform:translateY(0) scale(1)}}
 
-/* ===== SIDEBAR PANELS ===== */
-.side-panel{position:fixed;top:0;height:100vh;width:340px;background:var(--bg-secondary);border:1px solid var(--border);z-index:500;transition:transform var(--transition);box-shadow:var(--shadow-lg);overflow-y:auto;padding:20px;display:flex;flex-direction:column}
-.side-panel.right{right:0;transform:translateX(100%);border-left:1px solid var(--border)}
-.side-panel.left{left:0;transform:translateX(-100%);border-right:1px solid var(--border)}
-.side-panel.open.right{transform:translateX(0)}
-.side-panel.open.left{transform:translateX(0)}
-.sp-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-shrink:0}
-.sp-header h3{font-size:0.95rem;font-weight:700;display:flex;align-items:center;gap:7px}
-.sp-header h3 i{color:var(--accent);font-size:14px}
-.sp-header-btns{display:flex;gap:4px}
-.sp-close{width:30px;height:30px;border-radius:8px;border:1px solid var(--border);background:var(--bg-card);color:var(--text-secondary);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px;transition:all var(--transition)}
-.sp-close:hover{border-color:var(--red);color:var(--red)}
-.sp-clear{padding:5px 10px;border-radius:8px;border:1px solid rgba(239,68,68,0.15);background:rgba(239,68,68,0.05);color:var(--red);cursor:pointer;font-size:0.7rem;font-weight:600;transition:all var(--transition);display:flex;align-items:center;gap:4px}
-.sp-clear:hover{background:rgba(239,68,68,0.12)}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;gap:8px}
+.rc-n{font-weight:700;font-size:clamp(0.82rem,2vw,0.95rem);display:flex;align-items:center;gap:8px;min-width:0;color:var(--text-0)}
+.rc-n i{color:var(--accent);font-size:clamp(11px,2vw,14px);flex-shrink:0}
+.rc-b{font-size:clamp(0.52rem,1.2vw,0.6rem);padding:4px 10px;border-radius:20px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;flex-shrink:0}
+.rc-d{font-size:clamp(0.72rem,1.8vw,0.82rem);color:var(--text-2);margin-bottom:clamp(8px,2vw,12px);line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rc-nt{font-size:clamp(0.68rem,1.6vw,0.78rem);color:var(--orange);background:var(--orange-dim);padding:clamp(6px,1.5vw,8px) clamp(8px,2vw,12px);border-radius:var(--r-xs);margin-bottom:10px;display:flex;align-items:center;gap:6px}
+.rc-nt i{font-size:10px;flex-shrink:0}
+.rc-a{display:flex;gap:clamp(4px,1vw,6px);flex-wrap:wrap}
 
-.hi{padding:10px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;margin-bottom:7px;cursor:pointer;transition:all var(--transition);font-size:0.8rem}
-.hi:hover{border-color:var(--accent);background:var(--bg-hover)}
-.hi-q{font-weight:700;color:var(--text-primary);margin-bottom:2px;display:flex;align-items:center;gap:5px}
-.hi-q i{color:var(--accent);font-size:11px}
-.hi-m{font-size:0.7rem;color:var(--text-muted)}
+/* Card Buttons */
+.cb{padding:clamp(6px,1.5vw,8px) clamp(10px,2vw,14px);border-radius:var(--r-xs);font-size:clamp(0.68rem,1.6vw,0.78rem);font-weight:600;border:none;display:inline-flex;align-items:center;gap:5px;transition:all var(--tr);white-space:nowrap}
+.cb:hover{transform:scale(1.05)}
+.cb:active{transform:scale(0.97)}
+.cb-o{background:var(--accent);color:#fff}
+.cb-o:hover{box-shadow:0 4px 16px rgba(41,151,255,0.2)}
+.cb-c{background:var(--bg-3);color:var(--text-1);border:1px solid var(--border)}
+.cb-c:hover{border-color:var(--border-h)}
+.cb-m{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(41,151,255,0.08)}
+.cb-a{background:var(--green-dim);color:var(--green);border:1px solid rgba(48,209,88,0.08)}
+.cb-f{background:var(--yellow-dim);color:var(--yellow);border:1px solid rgba(255,214,10,0.08)}
+.cb-f.on{background:var(--yellow);color:#000}
 
-.fi-item{padding:10px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;margin-bottom:7px;display:flex;align-items:center;gap:10px;transition:all var(--transition)}
-.fi-item:hover{border-color:var(--yellow)}
-.fi-item i{color:var(--accent);font-size:16px;flex-shrink:0}
-.fi-info{flex:1;min-width:0}
-.fi-name{font-weight:700;font-size:0.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fi-type{font-size:0.68rem;color:var(--text-muted)}
-.fi-rm{background:none;border:none;color:var(--red);cursor:pointer;font-size:12px;padding:6px;border-radius:6px;transition:all var(--transition);flex-shrink:0}
-.fi-rm:hover{background:rgba(239,68,68,0.1)}
+/* Mirror Dropdown */
+.mdd{position:relative;display:inline-block}
+.mlist{display:none;position:absolute;bottom:110%;left:0;background:var(--bg-2);border:1px solid var(--border-h);border-radius:var(--r-sm);padding:6px;min-width:min(260px,80vw);z-index:50;box-shadow:var(--shadow-lg);backdrop-filter:blur(20px)}
+.mlist.show{display:block}
+.ml{display:flex;align-items:center;gap:8px;padding:8px 10px;font-size:clamp(0.7rem,1.6vw,0.8rem);color:var(--text-1);border-radius:var(--r-xs);transition:background var(--tr)}
+.ml:hover{background:var(--bg-4);color:var(--text-0)}
+.md{width:7px;height:7px;border-radius:50%;flex-shrink:0}
+.dg{background:var(--green);box-shadow:0 0 6px rgba(48,209,88,0.4)}
+.dy{background:var(--yellow);box-shadow:0 0 6px rgba(255,214,10,0.4)}
+.do{background:var(--orange);box-shadow:0 0 6px rgba(255,159,10,0.4)}
 
-.sp-empty{text-align:center;padding:28px 10px;color:var(--text-muted);font-size:0.82rem;line-height:1.7}
-.sp-empty i{font-size:1.8rem;display:block;margin-bottom:8px;opacity:0.4}
+/* === EMPTY STATE === */
+.empty{text-align:center;padding:clamp(32px,8vw,64px) clamp(16px,4vw,24px);color:var(--text-3)}
+.empty i{font-size:clamp(2rem,6vw,3rem);color:var(--accent);margin-bottom:16px;display:block;opacity:0.25}
+.empty h3{font-size:clamp(1rem,3vw,1.3rem);margin-bottom:6px;color:var(--text-2);font-weight:700;letter-spacing:-0.3px}
+.empty p{font-size:clamp(0.78rem,2vw,0.9rem)}
 
-/* ===== MODAL ===== */
-.modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.55);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px}
-.modal-overlay.active{display:flex}
-.modal{background:var(--bg-secondary);border:1px solid var(--border);border-radius:20px;max-width:780px;width:100%;max-height:85vh;overflow-y:auto;padding:28px;box-shadow:var(--shadow-lg)}
-.modal h2{font-size:1.1rem;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+/* === SIDE PANELS === */
+.spnl{position:fixed;top:0;height:100vh;height:100dvh;width:min(340px,85vw);background:var(--bg-glass);backdrop-filter:blur(40px) saturate(1.4);-webkit-backdrop-filter:blur(40px) saturate(1.4);border:none;z-index:500;transition:transform 0.4s cubic-bezier(.4,0,.2,1);box-shadow:var(--shadow-lg);overflow-y:auto;padding:clamp(16px,3vw,24px);display:flex;flex-direction:column}
+.spnl.r{right:0;transform:translateX(100%);border-left:1px solid var(--border)}
+.spnl.l{left:0;transform:translateX(-100%);border-right:1px solid var(--border)}
+.spnl.open.r{transform:translateX(0)}
+.spnl.open.l{transform:translateX(0)}
+.sp-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-shrink:0}
+.sp-h h3{font-size:clamp(0.85rem,2vw,1rem);font-weight:700;display:flex;align-items:center;gap:8px;color:var(--text-0)}
+.sp-h h3 i{color:var(--accent);font-size:14px}
+.sp-hb{display:flex;gap:4px}
+.sp-x{width:32px;height:32px;border-radius:var(--r-xs);border:1px solid var(--border);background:transparent;color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:12px;transition:all var(--tr)}
+.sp-x:hover{border-color:var(--red);color:var(--red);background:var(--red-dim)}
+.sp-clr{padding:6px 12px;border-radius:var(--r-xs);border:1px solid rgba(255,69,58,0.1);background:var(--red-dim);color:var(--red);font-size:clamp(0.65rem,1.4vw,0.72rem);font-weight:600;transition:all var(--tr);display:flex;align-items:center;gap:4px}
+.sp-clr:hover{background:rgba(255,69,58,0.15)}
+
+.hi{padding:clamp(10px,2vw,12px) clamp(10px,2.5vw,14px);background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-xs);margin-bottom:6px;cursor:pointer;transition:all var(--tr)}
+.hi:hover{border-color:var(--border-h);transform:scale(1.02)}
+.hi-q{font-weight:600;color:var(--text-0);margin-bottom:2px;display:flex;align-items:center;gap:6px;font-size:clamp(0.72rem,1.8vw,0.82rem)}
+.hi-q i{color:var(--accent);font-size:10px}
+.hi-m{font-size:clamp(0.6rem,1.4vw,0.72rem);color:var(--text-3)}
+
+.fi-it{padding:clamp(10px,2vw,12px) clamp(10px,2.5vw,14px);background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-xs);margin-bottom:6px;display:flex;align-items:center;gap:10px;transition:all var(--tr)}
+.fi-it:hover{border-color:var(--border-h);transform:scale(1.02)}
+.fi-it>i{color:var(--accent);font-size:16px;flex-shrink:0}
+.fi-inf{flex:1;min-width:0}
+.fi-nm{font-weight:600;font-size:clamp(0.72rem,1.8vw,0.82rem);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-0)}
+.fi-tp{font-size:clamp(0.58rem,1.2vw,0.68rem);color:var(--text-3)}
+.fi-rm{background:none;border:none;color:var(--red);font-size:11px;padding:6px;border-radius:6px;transition:all var(--tr);flex-shrink:0}
+.fi-rm:hover{background:var(--red-dim)}
+.sp-e{text-align:center;padding:clamp(20px,5vw,32px) 12px;color:var(--text-3);font-size:clamp(0.72rem,1.6vw,0.82rem);line-height:1.8}
+.sp-e i{font-size:1.8rem;display:block;margin-bottom:8px;opacity:0.2}
+
+/* === MODAL === */
+.m-ov{position:fixed;inset:0;background:rgba(0,0,0,0.6);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:1000;display:none;align-items:center;justify-content:center;padding:clamp(8px,2vw,16px)}
+.m-ov.on{display:flex}
+.modal{background:var(--bg-1);border:1px solid var(--border);border-radius:var(--r);max-width:760px;width:100%;max-height:88vh;max-height:88dvh;overflow-y:auto;padding:clamp(16px,3vw,32px);box-shadow:var(--shadow-lg)}
+.modal h2{font-size:clamp(0.9rem,2.5vw,1.2rem);font-weight:700;margin-bottom:clamp(10px,2vw,16px);display:flex;align-items:center;gap:8px;letter-spacing:-0.3px;color:var(--text-0)}
 .modal h2 i{color:var(--accent)}
-.modal-close{margin-left:auto;background:none;border:1px solid var(--border);color:var(--text-secondary);font-size:14px;cursor:pointer;width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;transition:all var(--transition)}
-.modal-close:hover{background:var(--bg-input);color:var(--text-primary);border-color:var(--red)}
-.modal-tabs{display:flex;gap:2px;margin-bottom:16px;border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch}
-.modal-tab{padding:9px 16px;border:none;background:none;color:var(--text-muted);font-size:0.8rem;font-weight:600;cursor:pointer;border-bottom:2px solid transparent;transition:all var(--transition);white-space:nowrap}
-.modal-tab.active{color:var(--accent);border-bottom-color:var(--accent)}
-.modal-tab:hover{color:var(--text-primary)}
-.mtc{display:none}.mtc.active{display:block}
+.m-x{margin-left:auto;background:transparent;border:1px solid var(--border);color:var(--text-2);font-size:13px;width:32px;height:32px;border-radius:var(--r-xs);display:flex;align-items:center;justify-content:center;transition:all var(--tr);flex-shrink:0}
+.m-x:hover{background:var(--red-dim);color:var(--red);border-color:rgba(255,69,58,0.2)}
+.m-tabs{display:flex;gap:2px;margin-bottom:clamp(12px,3vw,20px);border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+.m-tabs::-webkit-scrollbar{display:none}
+.m-tab{padding:clamp(8px,1.5vw,10px) clamp(12px,2vw,18px);border:none;background:none;color:var(--text-3);font-size:clamp(0.72rem,1.6vw,0.82rem);font-weight:600;border-bottom:2px solid transparent;transition:all var(--tr);white-space:nowrap}
+.m-tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.m-tab:hover{color:var(--text-1)}
+.mtc{display:none}.mtc.on{display:block}
 
-.msi{padding:10px 0;border-bottom:1px solid var(--border)}
+.msi{padding:clamp(8px,2vw,12px) 0;border-bottom:1px solid var(--border)}
 .msi:last-child{border:none}
-.msi h4{font-size:0.85rem;margin-bottom:3px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.msi h4 i{color:var(--accent);font-size:13px}
-.msi p{font-size:0.78rem;color:var(--text-secondary);line-height:1.5}
+.msi h4{font-size:clamp(0.78rem,2vw,0.88rem);margin-bottom:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--text-0)}
+.msi h4 i{color:var(--accent);font-size:12px}
+.msi p{font-size:clamp(0.7rem,1.6vw,0.8rem);color:var(--text-2);line-height:1.6}
 
-.vc{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px;margin-bottom:10px;transition:all var(--transition)}
-.vc:hover{border-color:var(--green);box-shadow:0 0 12px rgba(52,211,153,0.08)}
-.vc h4{font-size:0.85rem;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+.vc{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-md);padding:clamp(12px,2.5vw,18px);margin-bottom:10px;transition:all var(--tr)}
+.vc:hover{border-color:var(--border-h);transform:scale(1.01)}
+.vc h4{font-size:clamp(0.78rem,2vw,0.9rem);margin-bottom:4px;display:flex;align-items:center;gap:6px;color:var(--text-0)}
 .vc h4 i{font-size:13px}
-.vc p{font-size:0.76rem;color:var(--text-secondary);margin-bottom:6px;line-height:1.5}
-.vtags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
-.vtag{font-size:0.65rem;padding:2px 7px;border-radius:5px;background:rgba(52,211,153,0.08);color:var(--green);font-weight:600}
-.vbtns{display:flex;gap:5px;flex-wrap:wrap}
-.vl{padding:6px 12px;border-radius:8px;font-size:0.74rem;font-weight:600;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:all var(--transition);background:var(--green);color:#fff}
-.vl:hover{transform:translateY(-1px);filter:brightness(1.1)}
-.vl-alt{background:var(--bg-input);color:var(--text-primary);border:1px solid var(--border)}
-.vss{margin-top:8px;padding:12px;background:var(--bg-input);border-radius:8px}
-.vss h4{font-size:0.8rem;margin-bottom:6px;color:var(--cyan)}
-.vs{display:flex;gap:7px;padding:5px 0;border-bottom:1px solid var(--border);font-size:0.78rem;align-items:flex-start}
+.vc p{font-size:clamp(0.68rem,1.6vw,0.78rem);color:var(--text-2);margin-bottom:8px;line-height:1.6}
+.vtags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.vtag{font-size:clamp(0.58rem,1.2vw,0.65rem);padding:3px 8px;border-radius:6px;background:var(--green-dim);color:var(--green);font-weight:600}
+.vbtns{display:flex;gap:6px;flex-wrap:wrap}
+.vl{padding:clamp(6px,1.5vw,8px) clamp(10px,2vw,14px);border-radius:var(--r-xs);font-size:clamp(0.68rem,1.6vw,0.78rem);font-weight:600;border:none;display:inline-flex;align-items:center;gap:4px;transition:all var(--tr);background:var(--accent);color:#fff}
+.vl:hover{transform:scale(1.05)}
+.vl-a{background:var(--bg-3);color:var(--text-1);border:1px solid var(--border)}
+.vss{margin-top:8px;padding:clamp(10px,2vw,14px);background:var(--bg-3);border-radius:var(--r-xs)}
+.vss h4{font-size:clamp(0.7rem,1.6vw,0.8rem);margin-bottom:6px;color:var(--accent)}
+.vs{display:flex;gap:8px;padding:5px 0;border-bottom:1px solid var(--border);font-size:clamp(0.68rem,1.6vw,0.78rem);align-items:flex-start}
 .vs:last-child{border:none}
-.vsn{width:22px;height:22px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:800;flex-shrink:0}
-.vst{line-height:1.5;color:var(--text-secondary)}
-.vst strong{color:var(--text-primary)}
+.vsn{width:20px;height:20px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:0.62rem;font-weight:800;flex-shrink:0}
+.vst{line-height:1.5;color:var(--text-2)}
+.vst strong{color:var(--text-1)}
 
-.dns-item{padding:10px;border-radius:8px;background:var(--bg-input);font-size:0.78rem;text-align:center;border:1px solid var(--border);transition:all var(--transition);cursor:pointer}
-.dns-item:hover{border-color:var(--yellow);transform:translateY(-1px)}
-.dns-item strong{display:block;margin-bottom:2px;color:var(--text-primary);font-size:0.8rem}
-.dns-item code{color:var(--yellow);font-size:0.8rem;font-weight:600}
+.dns-i{padding:clamp(8px,2vw,12px);border-radius:var(--r-xs);background:var(--bg-3);font-size:clamp(0.68rem,1.6vw,0.78rem);text-align:center;border:1px solid var(--border);transition:all var(--tr);cursor:pointer}
+.dns-i:hover{border-color:var(--border-h);transform:scale(1.03)}
+.dns-i strong{display:block;margin-bottom:2px;color:var(--text-0);font-size:clamp(0.7rem,1.6vw,0.8rem)}
+.dns-i code{color:var(--accent);font-size:clamp(0.7rem,1.6vw,0.82rem);font-weight:600}
 
-.ts{margin-top:10px;padding:12px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm)}
-.ts h4{font-size:0.84rem;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.ts{margin-top:10px;padding:clamp(10px,2.5vw,14px);background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-md)}
+.ts h4{font-size:clamp(0.78rem,2vw,0.88rem);margin-bottom:6px;display:flex;align-items:center;gap:6px;color:var(--text-0)}
 .ts h4 i{font-size:12px}
 .tsl{list-style:none}
-.tsl li{font-size:0.78rem;color:var(--text-secondary);padding:5px 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:6px;line-height:1.5}
+.tsl li{font-size:clamp(0.7rem,1.6vw,0.8rem);color:var(--text-2);padding:6px 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:6px;line-height:1.6}
 .tsl li:last-child{border:none}
-.tsl li i{color:var(--accent);font-size:10px;margin-top:4px;flex-shrink:0}
+.tsl li i{color:var(--accent);font-size:8px;margin-top:6px;flex-shrink:0}
 
-/* ===== FOOTER ===== */
-footer{text-align:center;padding:24px 16px;border-top:1px solid var(--border);margin-top:20px}
-.disclaimer{font-size:0.72rem;color:var(--text-muted);max-width:660px;margin:0 auto 10px;line-height:1.7;background:rgba(249,115,22,0.04);padding:12px 16px;border-radius:var(--radius-sm);border:1px solid rgba(249,115,22,0.1)}
-.disclaimer i{color:var(--orange);margin-right:3px}
-.footer-quotes{margin-top:10px;padding:10px 18px;background:var(--accent-soft);border:1px solid rgba(124,92,252,0.1);border-radius:var(--radius-sm);display:inline-block}
-.footer-quotes p{font-size:0.78rem;color:var(--accent);font-style:italic;font-weight:600;margin:3px 0}
-.footer-brand{font-size:0.76rem;color:var(--text-muted);margin-top:10px}
-.footer-brand a{color:var(--cyan);font-weight:600}
+/* === FOOTER === */
+footer{text-align:center;padding:clamp(20px,4vw,32px) clamp(12px,3vw,24px);border-top:1px solid var(--border);margin-top:24px}
+.disc{font-size:clamp(0.62rem,1.5vw,0.75rem);color:var(--text-3);max-width:640px;margin:0 auto 12px;line-height:1.8;background:var(--orange-dim);padding:clamp(10px,2.5vw,16px) clamp(12px,3vw,20px);border-radius:var(--r-md);border:1px solid rgba(255,159,10,0.06)}
+.disc i{color:var(--orange);margin-right:3px}
+.fq{margin-top:12px;padding:clamp(8px,2vw,12px) clamp(14px,3vw,20px);background:var(--accent-dim);border:1px solid rgba(41,151,255,0.06);border-radius:var(--r-sm);display:inline-block;max-width:100%}
+.fq p{font-size:clamp(0.65rem,1.5vw,0.78rem);color:var(--accent);font-style:italic;font-weight:500;margin:3px 0;word-break:break-word}
+.fbr{font-size:clamp(0.65rem,1.5vw,0.78rem);color:var(--text-3);margin-top:12px}
+.fbr a{color:var(--accent);font-weight:600}
 
-/* ===== TOAST ===== */
-.toast-c{position:fixed;bottom:20px;right:20px;z-index:2000;display:flex;flex-direction:column;gap:7px;max-width:340px}
-.toast{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:11px 16px;font-size:0.8rem;box-shadow:var(--shadow);animation:toastIn 0.3s ease;display:flex;align-items:center;gap:8px;line-height:1.4}
-@keyframes toastIn{from{opacity:0;transform:translateX(30px) scale(0.95)}to{opacity:1;transform:translateX(0) scale(1)}}
-
-.spinner{display:inline-block;width:16px;height:16px;border:2px solid var(--border);border-top:2px solid var(--accent);border-radius:50%;animation:spin 0.7s linear infinite}
+/* === TOAST === */
+.tc{position:fixed;bottom:clamp(8px,2vw,20px);right:clamp(8px,2vw,20px);z-index:2000;display:flex;flex-direction:column;gap:6px;max-width:min(340px,calc(100vw - 24px));left:auto}
+.tst{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-sm);padding:clamp(8px,2vw,12px) clamp(10px,2.5vw,16px);font-size:clamp(0.72rem,1.6vw,0.82rem);box-shadow:var(--shadow);animation:tIn 0.4s cubic-bezier(.25,.46,.45,.94);display:flex;align-items:center;gap:8px;line-height:1.5;backdrop-filter:blur(20px);color:var(--text-1);word-break:break-word}
+@keyframes tIn{from{opacity:0;transform:translateY(12px) scale(0.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid var(--border);border-top:2px solid var(--accent);border-radius:50%;animation:spin 0.7s linear infinite;flex-shrink:0}
 @keyframes spin{to{transform:rotate(360deg)}}
-
 .session-t{font-variant-numeric:tabular-nums}
+.pov{position:fixed;inset:0;background:rgba(0,0,0,0.3);z-index:490;display:none;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.pov.show{display:block}
 
-/* ===== OVERLAY for sidebars on mobile ===== */
-.panel-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.4);z-index:490;display:none}
-.panel-overlay.show{display:block}
+/* ===== RESPONSIVE BREAKPOINTS ===== */
 
-/* ===== RESPONSIVE ===== */
-@media(max-width:768px){
-  .search-grid{grid-template-columns:1fr}
-  .results-grid{grid-template-columns:1fr}
-  .top-bar{height:auto;padding:8px 12px;flex-wrap:wrap}
-  .tb-right{gap:4px}
-  .ib{width:34px;height:34px;font-size:12px}
-  .main-header h1{font-size:1.4rem}
-  .mh-icon{width:42px;height:42px;font-size:20px}
-  .stats-row{gap:6px}
-  .st{padding:6px 10px;font-size:0.72rem}
-  .sv{font-size:0.85rem}
-  .search-panel{padding:16px}
-  .btn{padding:9px 14px;font-size:0.78rem}
-  .btn-row{gap:6px}
-  .side-panel{width:min(300px,85vw)}
-  .modal{padding:20px;border-radius:16px;max-height:90vh}
-  .login-card{padding:28px 20px;border-radius:20px}
-  .login-card h1{font-size:1.35rem}
-  .filter-grid{grid-template-columns:1fr 1fr}
-  .container{padding:0 12px}
-  .rc{padding:14px}
-  .rc-actions{gap:4px}
-  .cb{padding:6px 10px;font-size:0.72rem}
-  .toast-c{bottom:12px;right:12px;left:12px;max-width:none}
+/* Large tablets / small laptops */
+@media(max-width:900px){
+  .sgrid{grid-template-columns:1fr 1fr}
 }
-@media(max-width:480px){
-  .tb-title{font-size:0.8rem}
-  .tb-user{font-size:0.65rem}
-  .filter-grid{grid-template-columns:1fr}
-  .main-header h1{font-size:1.2rem}
-  .main-header .tagline{font-size:0.78rem}
-  .btn-row{flex-direction:column}
+
+/* Tablets */
+@media(max-width:768px){
+  .sgrid{grid-template-columns:1fr}
+  
+  /* Hide desktop topbar buttons, show hamburger */
+  .tb-r .ib-desk{display:none}
+  .hamburger{display:flex}
+  
+  .fgrid{grid-template-columns:1fr 1fr}
+}
+
+/* Large phones */
+@media(max-width:600px){
+  .brow{flex-direction:column}
   .btn{width:100%;justify-content:center}
-  .filter-btns{width:100%}
-  .filter-btns .btn-sm{flex:1;justify-content:center}
+  .fhd{flex-direction:column;align-items:flex-start}
+  .fhd-b{width:100%;overflow-x:auto;flex-wrap:nowrap;gap:4px;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none}
+  .fhd-b::-webkit-scrollbar{display:none}
+  .fhd-b .btn-sm{flex-shrink:0}
+  .fgrid{grid-template-columns:1fr}
+  .rc:hover{transform:none}
+  .abanner{flex-direction:column;text-align:center}
+  .abanner .ab-i{margin:0 auto}
+  .abanner .ab-b{text-align:left}
+  .tc{left:clamp(8px,2vw,12px);right:clamp(8px,2vw,12px);max-width:none}
+}
+
+/* Small phones */
+@media(max-width:400px){
+  .stats{gap:4px}
+  .st{padding:6px 8px}
+  .ab-bt{flex-direction:column}
+  .ab-bt .btn{width:100%}
+  .rc-a{gap:3px}
+  .cb{padding:6px 8px;gap:3px;font-size:0.68rem}
+}
+
+/* Very small / Galaxy Fold */
+@media(max-width:320px){
+  .hero h1{letter-spacing:-0.5px}
+  .st{font-size:0.6rem;padding:5px 6px}
+  .sv{font-size:0.68rem}
+  .stats{gap:3px}
+  .spanel{padding:12px}
+  .rc{padding:12px}
+  .login-card{padding:16px 12px}
+}
+
+/* Landscape phones */
+@media(max-height:500px) and (orientation:landscape){
+  .login-overlay{align-items:flex-start;padding-top:10px}
+  .login-card{max-width:500px}
+  .l-icon{width:40px;height:40px;font-size:16px;margin-bottom:8px}
+  .login-card h1{font-size:1.2rem;margin-bottom:2px}
+  .login-card .l-qt{margin-bottom:10px}
+  .l-notice{padding:8px 10px;margin-bottom:10px;font-size:0.65rem}
+  .l-field{margin-bottom:8px}
+  .l-field input{padding:8px 12px}
+  .l-btn{padding:10px}
+  .l-foot{margin-top:10px}
+  .hero{padding:16px 0 12px}
+  .topbar{height:44px}
+}
+
+/* Large screens */
+@media(min-width:1400px){
+  .ctr{max-width:1280px}
+  .rgrid{grid-template-columns:repeat(3,1fr)}
+}
+
+/* 4K+ */
+@media(min-width:2000px){
+  body{font-size:18px}
+  .ctr{max-width:1600px}
+  .rgrid{grid-template-columns:repeat(4,1fr)}
+  .sgrid{grid-template-columns:1fr 1fr 0.7fr}
+}
+
+/* Print */
+@media print{
+  .topbar,.hamburger,.mob-menu,.mob-ov,.pov,.tc,.login-overlay,.spotlight{display:none!important}
+  .app{display:block!important;opacity:1!important}
+  body{background:#fff;color:#000}
+  .rc{break-inside:avoid;border:1px solid #ddd;box-shadow:none}
+}
+
+/* Reduced motion */
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:0.01ms!important;animation-iteration-count:1!important;transition-duration:0.01ms!important}
+}
+
+/* Touch devices */
+@media(hover:none){
+  .rc:hover{transform:none;box-shadow:none}
+  .rc:active{transform:scale(0.98)}
+  .cb:hover{transform:none}
+  .cb:active{transform:scale(0.95)}
+  .btn:hover{transform:none}
+  .btn:active{transform:scale(0.97)}
+  .ib:hover{transform:none;background:transparent}
+  .ib:active{background:var(--bg-3)}
 }
 </style>
 </head>
 <body>
+<div class="spotlight"></div>
 
 <!-- LOGIN -->
-<div class="login-overlay" id="loginOverlay">
+<div class="login-overlay" id="logO">
   <div class="login-bg"><div class="orb"></div><div class="orb"></div><div class="orb"></div></div>
   <div class="login-card">
-    <div class="login-icon"><i class="fa-solid fa-book-open"></i></div>
+    <div class="l-icon"><i class="fa-solid fa-book-open"></i></div>
     <h1>Universal Book Finder</h1>
-    <p class="login-tagline">Search 35+ Book Platforms Instantly</p>
-    <p class="login-quote">"Breaking the Chains — Knowledge Belongs to Everyone"</p>
+    <p class="l-tag">Search 35+ Platforms Instantly</p>
+    <p class="l-qt">"You must have valid credentials provided by Owaisism"</p>
 
-    <div class="login-access-notice">
-      <i class="fa-solid fa-shield-halved"></i> <strong>Restricted Access Platform</strong><br><br>
-      You must have <strong>valid credentials provided by Owaisism</strong> to access this platform. Unauthorized access is not permitted.<br><br>
-      <i class="fa-solid fa-quote-left" style="font-size:10px"></i> <em>"To access this platform, get permission from the creator — Knowledge should be free, but the gate must be earned."</em><br><br>
-      <a href="https://t.me/Owaisusuf" target="_blank" class="tg-link"><i class="fa-brands fa-telegram"></i> Contact @Owaisusuf on Telegram for access</a>
+    <div class="l-notice">
+      <i class="fa-solid fa-shield-halved"></i> <strong>Restricted Access</strong><br>
+      You must have <strong>valid credentials provided by Owaisism</strong> to access this platform.<br>
+      <a href="https://t.me/Owaisusuf" target="_blank" class="tg-l"><i class="fa-brands fa-telegram"></i> Contact @Owaisusuf for access</a>
     </div>
 
-    <div class="login-error" id="loginError"></div>
+    <div class="l-err" id="lErr"></div>
 
-    <div class="login-field">
+    <div class="l-field">
       <label><i class="fa-solid fa-user"></i> Username</label>
-      <input type="text" id="loginUsername" placeholder="Enter your username" autocomplete="off" autofocus>
+      <input type="text" id="lU" placeholder="Enter username" autocomplete="off" autofocus>
     </div>
-    <div class="login-field">
+    <div class="l-field">
       <label><i class="fa-solid fa-key"></i> Password</label>
-      <div class="pw-toggle">
-        <input type="password" id="loginPassword" placeholder="Enter your password" autocomplete="off">
-        <button type="button" onclick="togglePw()" id="pwBtn"><i class="fa-solid fa-eye"></i></button>
+      <div class="pw-tog">
+        <input type="password" id="lP" placeholder="Enter password" autocomplete="off">
+        <button type="button" onclick="togPw()" id="pwB"><i class="fa-solid fa-eye"></i></button>
       </div>
     </div>
 
-    <button class="login-btn" id="loginBtn" onclick="handleLogin()"><i class="fa-solid fa-right-to-bracket"></i> Access Platform</button>
-    <div class="login-attempts" id="loginAttempts"></div>
+    <button class="l-btn" id="lBtn" onclick="doLogin()"><i class="fa-solid fa-right-to-bracket"></i> Access Platform</button>
+    <div class="l-att" id="lAtt"></div>
 
-    <div class="login-footer">
-      <p>Made with <i class="fa-solid fa-heart" style="color:var(--red);font-size:10px"></i> by <strong>Owaisism</strong></p>
-      <p style="margin-top:4px"><a href="https://t.me/Owaisusuf" target="_blank" class="tg-link-footer"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></p>
+    <div class="l-foot">
+      <p>Made with <i class="fa-solid fa-heart" style="color:var(--red);font-size:9px"></i> by <strong>Owaisism</strong></p>
+      <p><a href="https://t.me/Owaisusuf" target="_blank" class="tg-f"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></p>
     </div>
   </div>
 </div>
 
 <!-- APP -->
-<div class="app-wrapper" id="appWrapper">
-  <div class="bg-grid"></div>
-
-  <div class="top-bar">
-    <div class="tb-left">
+<div class="app" id="app">
+  <div class="topbar">
+    <div class="tb-l">
       <div class="tb-logo"><i class="fa-solid fa-book-open"></i></div>
-      <div class="tb-info">
-        <div class="tb-title">Universal Book Finder</div>
-        <div class="tb-user"><i class="fa-solid fa-circle" style="font-size:6px;color:var(--green)"></i> freeaccess · <span class="session-t" id="sessionTimer">00:00</span></div>
+      <div class="tb-inf">
+        <div class="tb-t">Universal Book Finder</div>
+        <div class="tb-u"><i class="fa-solid fa-circle" style="font-size:5px;color:var(--green)"></i> freeaccess · <span class="session-t" id="sTimer">00:00</span></div>
       </div>
     </div>
-    <div class="tb-right">
-      <button class="ib" onclick="toggleFavorites()" title="Favorites"><i class="fa-solid fa-star"></i></button>
-      <button class="ib" onclick="toggleHistory()" title="Search History"><i class="fa-solid fa-clock-rotate-left"></i></button>
-      <button class="ib" onclick="toggleTheme()" title="Toggle Theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
-      <button class="ib" onclick="openModal('sources')" title="Source Directory"><i class="fa-solid fa-circle-info"></i></button>
-      <button class="ib" onclick="openModal('vpn')" title="VPN & Access Guide"><i class="fa-solid fa-shield-halved"></i></button>
-      <a href="https://t.me/Owaisusuf" target="_blank" class="ib" title="Contact @Owaisusuf" style="text-decoration:none"><i class="fa-brands fa-telegram"></i></a>
-      <button class="ib danger" onclick="handleLogout()" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+    <div class="tb-r">
+      <button class="ib ib-desk" onclick="togFavP()" title="Favorites"><i class="fa-solid fa-star"></i></button>
+      <button class="ib ib-desk" onclick="togHistP()" title="History"><i class="fa-solid fa-clock-rotate-left"></i></button>
+      <button class="ib ib-desk" onclick="togTheme()" title="Theme"><i class="fa-solid fa-circle-half-stroke"></i></button>
+      <button class="ib ib-desk" onclick="openM('sources')" title="Sources"><i class="fa-solid fa-circle-info"></i></button>
+      <button class="ib ib-desk" onclick="openM('vpn')" title="VPN"><i class="fa-solid fa-shield-halved"></i></button>
+      <a href="https://t.me/Owaisusuf" target="_blank" class="ib ib-desk" title="@Owaisusuf"><i class="fa-brands fa-telegram"></i></a>
+      <button class="ib ib-desk dng" onclick="doLogout()" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+      <button class="hamburger" id="hbBtn" onclick="togMobMenu()"><i class="fa-solid fa-bars"></i></button>
     </div>
   </div>
 
-  <header class="main-header">
-    <div class="container">
-      <div class="mh-logo">
-        <div class="mh-icon"><i class="fa-solid fa-book-open"></i></div>
-        <h1>Universal Book Finder</h1>
-      </div>
-      <p class="tagline">Search 35+ public book platforms from one place</p>
-      <div class="quote-box">
-        <p class="qt" id="rotatingQuote">"Breaking the Chains — Knowledge Belongs to Everyone"</p>
-      </div>
-      <p class="credit">Made with <i class="fa-solid fa-heart" style="color:var(--red);font-size:10px"></i> by <strong>Owaisism</strong> · <a href="https://t.me/Owaisusuf" target="_blank"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></p>
+  <!-- Mobile Menu -->
+  <div class="mob-ov" id="mobOv" onclick="closeMobMenu()"></div>
+  <div class="mob-menu" id="mobMenu">
+    <div class="mm-h">
+      <h3>Menu</h3>
+      <button class="sp-x" onclick="closeMobMenu()"><i class="fa-solid fa-xmark"></i></button>
     </div>
-  </header>
+    <button class="mm-item" onclick="closeMobMenu();togFavP()"><i class="fa-solid fa-star"></i> Favorites</button>
+    <button class="mm-item" onclick="closeMobMenu();togHistP()"><i class="fa-solid fa-clock-rotate-left"></i> History</button>
+    <button class="mm-item" onclick="closeMobMenu();togTheme()"><i class="fa-solid fa-circle-half-stroke"></i> Toggle Theme</button>
+    <button class="mm-item" onclick="closeMobMenu();openM('sources')"><i class="fa-solid fa-circle-info"></i> All Sources</button>
+    <button class="mm-item" onclick="closeMobMenu();openM('vpn')"><i class="fa-solid fa-shield-halved"></i> VPN Guide</button>
+    <a href="https://t.me/Owaisusuf" target="_blank" class="mm-item" style="text-decoration:none"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a>
+    <button class="mm-item dng" onclick="closeMobMenu();doLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+  </div>
 
-  <div class="container">
-    <div class="stats-row">
-      <div class="st"><i class="fa-solid fa-database"></i> <span class="sv" id="statSources">35</span> Sources</div>
-      <div class="st"><i class="fa-solid fa-magnifying-glass"></i> <span class="sv" id="statSearches">0</span> Searches</div>
-      <div class="st"><i class="fa-solid fa-star"></i> <span class="sv" id="statFavs">0</span> Favorites</div>
-      <div class="st"><i class="fa-solid fa-signal"></i> <span class="sv" style="color:var(--green)">Active</span></div>
+  <section class="hero">
+    <div class="ctr">
+      <div class="hero-ic"><i class="fa-solid fa-book-open"></i></div>
+      <h1>Universal Book Finder</h1>
+      <p class="sub">Search 35+ public book platforms from one place</p>
+      <div class="qt-box">
+        <p class="qt" id="rQt">"Breaking the Chains — Knowledge Belongs to Everyone"</p>
+      </div>
+      <p class="cred">Made by <strong>Owaisism</strong> · <a href="https://t.me/Owaisusuf" target="_blank"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></p>
+    </div>
+  </section>
+
+  <div class="ctr">
+    <div class="stats">
+      <div class="st"><i class="fa-solid fa-database"></i> <span class="sv" id="sS">35</span> Sources</div>
+      <div class="st"><i class="fa-solid fa-magnifying-glass"></i> <span class="sv" id="sSe">0</span> Searches</div>
+      <div class="st"><i class="fa-solid fa-star"></i> <span class="sv" id="sFa">0</span> Favs</div>
+      <div class="st"><i class="fa-solid fa-signal"></i> <span class="sv" style="color:var(--green)">Live</span></div>
     </div>
 
-    <div class="search-panel">
-      <div class="search-grid">
-        <div class="field">
+    <div class="spanel">
+      <div class="sgrid">
+        <div class="fld">
           <label><i class="fa-solid fa-book"></i> Book Title</label>
-          <input type="text" id="titleInput" placeholder="e.g. The Great Gatsby">
+          <input type="text" id="tI" placeholder="e.g. The Great Gatsby" enterkeyhint="search">
         </div>
-        <div class="field">
+        <div class="fld">
           <label><i class="fa-solid fa-pen-nib"></i> Author</label>
-          <input type="text" id="authorInput" placeholder="e.g. F. Scott Fitzgerald">
+          <input type="text" id="aI" placeholder="e.g. F. Scott Fitzgerald" enterkeyhint="search">
         </div>
-        <div class="field">
-          <label><i class="fa-solid fa-barcode"></i> ISBN (optional)</label>
-          <input type="text" id="isbnInput" placeholder="e.g. 9780743273565">
+        <div class="fld">
+          <label><i class="fa-solid fa-barcode"></i> ISBN</label>
+          <input type="text" id="iI" placeholder="e.g. 9780743273565" enterkeyhint="search">
         </div>
       </div>
-      <div class="btn-row">
-        <button class="btn btn-primary" onclick="performSearch()"><i class="fa-solid fa-magnifying-glass"></i> Search All Selected</button>
-        <button class="btn btn-secondary" onclick="openAllLinks()"><i class="fa-solid fa-up-right-from-square"></i> Open All in Tabs</button>
-        <button class="btn btn-green" onclick="openModal('vpn')"><i class="fa-solid fa-shield-halved"></i> VPN Guide</button>
-        <button class="btn btn-secondary" onclick="clearSearch()"><i class="fa-solid fa-xmark"></i> Clear</button>
+      <div class="brow">
+        <button class="btn btn-p" onclick="doSearch()"><i class="fa-solid fa-magnifying-glass"></i> Search All</button>
+        <button class="btn btn-s" onclick="openAllT()"><i class="fa-solid fa-up-right-from-square"></i> Open All Tabs</button>
+        <button class="btn btn-g" onclick="openM('vpn')"><i class="fa-solid fa-shield-halved"></i> VPN Guide</button>
+        <button class="btn btn-s" onclick="clrSearch()"><i class="fa-solid fa-xmark"></i> Clear</button>
       </div>
 
-      <div class="access-banner">
-        <i class="fa-solid fa-bolt ab-ic"></i>
-        <div class="ab-body">
-          <h4><i class="fa-solid fa-triangle-exclamation"></i> Can't Access Some Sites?</h4>
-          <p>Many sites are <strong>blocked by ISPs</strong>. Use VPN, DNS changes, or Tor for instant access to all sources.</p>
-          <div class="ab-btns">
-            <button class="btn btn-sm btn-green" onclick="openModal('vpn')"><i class="fa-solid fa-book-open"></i> VPN Guide</button>
-            <button class="btn btn-sm btn-secondary" onclick="openModal('dns')"><i class="fa-solid fa-globe"></i> Change DNS</button>
-            <button class="btn btn-sm btn-secondary" onclick="openModal('troubleshoot')"><i class="fa-solid fa-wrench"></i> Troubleshoot</button>
+      <div class="abanner">
+        <i class="fa-solid fa-bolt ab-i"></i>
+        <div class="ab-b">
+          <h4>Can't Access Some Sites?</h4>
+          <p>Many sites are <strong>blocked by ISPs</strong>. Use VPN, DNS, or Tor for access.</p>
+          <div class="ab-bt">
+            <button class="btn btn-sm btn-p" onclick="openM('vpn')"><i class="fa-solid fa-shield-halved"></i> VPN</button>
+            <button class="btn btn-sm btn-s" onclick="openM('dns')"><i class="fa-solid fa-globe"></i> DNS</button>
+            <button class="btn btn-sm btn-s" onclick="openM('ts')"><i class="fa-solid fa-wrench"></i> Fix</button>
           </div>
         </div>
       </div>
 
-      <div class="filter-section">
-        <div class="filter-head">
-          <h3><i class="fa-solid fa-filter"></i> Source Filters (<span id="filterCount">35</span> selected)</h3>
-          <div class="filter-btns">
-            <button class="btn btn-sm btn-secondary" onclick="toggleFilters()"><i class="fa-solid fa-eye"></i> Toggle</button>
-            <button class="btn btn-sm btn-secondary" onclick="selectAllSrc()"><i class="fa-solid fa-check-double"></i> All</button>
-            <button class="btn btn-sm btn-secondary" onclick="deselectAllSrc()"><i class="fa-solid fa-xmark"></i> None</button>
-            <button class="btn btn-sm btn-secondary" onclick="selectByType('public')"><i class="fa-solid fa-globe"></i> Public</button>
-            <button class="btn btn-sm btn-secondary" onclick="selectByType('search')"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+      <div class="fsec">
+        <div class="fhd">
+          <h3><i class="fa-solid fa-filter"></i> Sources (<span id="fCnt">35</span>)</h3>
+          <div class="fhd-b">
+            <button class="btn btn-sm btn-s" onclick="togFG()"><i class="fa-solid fa-eye"></i> Toggle</button>
+            <button class="btn btn-sm btn-s" onclick="selAll()"><i class="fa-solid fa-check-double"></i> All</button>
+            <button class="btn btn-sm btn-s" onclick="selNone()"><i class="fa-solid fa-xmark"></i> None</button>
+            <button class="btn btn-sm btn-s" onclick="selType('public')"><i class="fa-solid fa-globe"></i> Public</button>
+            <button class="btn btn-sm btn-s" onclick="selType('search')"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
           </div>
         </div>
-        <div class="filter-grid" id="filterGrid"></div>
+        <div class="fgrid" id="fGrid"></div>
       </div>
     </div>
 
-    <div class="results-area" id="resultsArea">
-      <div class="empty-state">
+    <div class="rarea" id="rArea">
+      <div class="empty">
         <i class="fa-solid fa-book-open-reader"></i>
         <h3>Ready to Find Your Next Book</h3>
-        <p>Enter a title, author, or ISBN to search across 35+ platforms instantly</p>
+        <p>Enter a title, author, or ISBN to search 35+ platforms</p>
       </div>
     </div>
   </div>
 
   <footer>
-    <div class="disclaimer">
-      <i class="fa-solid fa-scale-balanced"></i> <strong>Legal Disclaimer:</strong> This tool does not host or distribute books. It provides search and index links only. Users are responsible for complying with copyright laws in their jurisdiction. No files are downloaded, scraped, or distributed through this application.
+    <div class="disc">
+      <i class="fa-solid fa-scale-balanced"></i> <strong>Disclaimer:</strong> This tool does not host or distribute books. It provides search and index links only. Users are responsible for complying with copyright laws in their jurisdiction.
     </div>
-    <div class="footer-quotes">
+    <div class="fq">
       <p>"Breaking the Chains — Knowledge Belongs to Everyone"</p>
       <p>"You must have valid credentials provided by Owaisism"</p>
     </div>
-    <p class="footer-brand">Universal Book Finder v5.0 — Made by <strong>Owaisism</strong> · <a href="https://t.me/Owaisusuf" target="_blank"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></p>
+    <p class="fbr">Universal Book Finder v8.0 — Made by <strong>Owaisism</strong> · <a href="https://t.me/Owaisusuf" target="_blank"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></p>
   </footer>
 </div>
 
-<!-- PANEL OVERLAY -->
-<div class="panel-overlay" id="panelOverlay" onclick="closeAllPanels()"></div>
+<!-- OVERLAY -->
+<div class="pov" id="pOv" onclick="closeP()"></div>
 
-<!-- HISTORY PANEL -->
-<div class="side-panel right" id="historyPanel">
-  <div class="sp-header">
-    <h3><i class="fa-solid fa-clock-rotate-left"></i> Search History</h3>
-    <div class="sp-header-btns">
-      <button class="sp-clear" onclick="clearHistory()"><i class="fa-solid fa-trash-can"></i> Clear All</button>
-      <button class="sp-close" onclick="toggleHistory()"><i class="fa-solid fa-xmark"></i></button>
+<!-- HISTORY -->
+<div class="spnl r" id="hPnl">
+  <div class="sp-h">
+    <h3><i class="fa-solid fa-clock-rotate-left"></i> History</h3>
+    <div class="sp-hb">
+      <button class="sp-clr" onclick="clrHist()"><i class="fa-solid fa-trash-can"></i> Clear</button>
+      <button class="sp-x" onclick="togHistP()"><i class="fa-solid fa-xmark"></i></button>
     </div>
   </div>
-  <div id="historyList" style="flex:1;overflow-y:auto"></div>
+  <div id="hList" style="flex:1;overflow-y:auto"></div>
 </div>
 
-<!-- FAVORITES PANEL -->
-<div class="side-panel left" id="favoritesPanel">
-  <div class="sp-header">
+<!-- FAVORITES -->
+<div class="spnl l" id="fPnl">
+  <div class="sp-h">
     <h3><i class="fa-solid fa-star"></i> Favorites</h3>
-    <div class="sp-header-btns">
-      <button class="sp-clear" onclick="clearFavorites()"><i class="fa-solid fa-trash-can"></i> Clear All</button>
-      <button class="sp-close" onclick="toggleFavorites()"><i class="fa-solid fa-xmark"></i></button>
+    <div class="sp-hb">
+      <button class="sp-clr" onclick="clrFavs()"><i class="fa-solid fa-trash-can"></i> Clear</button>
+      <button class="sp-x" onclick="togFavP()"><i class="fa-solid fa-xmark"></i></button>
     </div>
   </div>
-  <div id="favoritesList" style="flex:1;overflow-y:auto"></div>
+  <div id="fList" style="flex:1;overflow-y:auto"></div>
 </div>
 
 <!-- MODAL -->
-<div class="modal-overlay" id="modalOverlay" onclick="closeModalOut(event)">
-  <div class="modal" id="mainModal"></div>
+<div class="m-ov" id="mOv" onclick="mClose(event)">
+  <div class="modal" id="mM"></div>
 </div>
 
-<div class="toast-c" id="toastC"></div>
+<div class="tc" id="tC"></div>
 
 <script>
-/* ═══════════════════════════════════
-   AUTH
-   ═══════════════════════════════════ */
-const AUTH={username:"freeaccess",password:"saiwo@#391",maxAttempts:5,lockout:60000};
-let loginAttempts=0,lockoutUntil=0,sessionStart=null,sessionInterval=null,searchCount=0;
+/* === AUTH === */
+const A={u:"freeaccess",p:"saiwo@#391",mx:5,lk:60000};
+let la=0,lu=0,ss=null,si=null,sc=0;
 
-function checkSession(){
-  const s=localStorage.getItem("ubf-s");
-  if(s){try{const d=JSON.parse(s);if(Date.now()-d.t<864e5&&d.a){grantAccess(true);return}}catch(e){}}
-  showLogin();
-}
-function showLogin(){document.getElementById("loginOverlay").classList.remove("hidden");document.getElementById("appWrapper").classList.remove("visible");document.getElementById("loginUsername").focus()}
-function togglePw(){const p=document.getElementById("loginPassword"),b=document.getElementById("pwBtn");if(p.type==="password"){p.type="text";b.innerHTML='<i class="fa-solid fa-eye-slash"></i>'}else{p.type="password";b.innerHTML='<i class="fa-solid fa-eye"></i>'}}
+function chkS(){const s=localStorage.getItem("ubf-s");if(s){try{const d=JSON.parse(s);if(Date.now()-d.t<864e5&&d.a){grant(true);return}}catch(e){}}showL()}
+function showL(){document.getElementById("logO").classList.remove("hidden");document.getElementById("app").classList.remove("on");const u=document.getElementById("lU");if(u)setTimeout(()=>u.focus(),100)}
+function togPw(){const p=document.getElementById("lP"),b=document.getElementById("pwB");if(p.type==="password"){p.type="text";b.innerHTML='<i class="fa-solid fa-eye-slash"></i>'}else{p.type="password";b.innerHTML='<i class="fa-solid fa-eye"></i>'}}
 
-function handleLogin(){
+function doLogin(){
   const now=Date.now();
-  if(now<lockoutUntil){showLoginError('<i class="fa-solid fa-lock"></i> Too many attempts. Wait '+Math.ceil((lockoutUntil-now)/1000)+'s.');return}
-  const u=document.getElementById("loginUsername").value.trim(),p=document.getElementById("loginPassword").value;
-  if(!u||!p){showLoginError('<i class="fa-solid fa-triangle-exclamation"></i> Please enter both username and password.');return}
-  const btn=document.getElementById("loginBtn");btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Verifying...';
+  if(now<lu){lErr('<i class="fa-solid fa-lock"></i> Locked. Wait '+Math.ceil((lu-now)/1000)+'s.');return}
+  const u=document.getElementById("lU").value.trim(),p=document.getElementById("lP").value;
+  if(!u||!p){lErr('<i class="fa-solid fa-triangle-exclamation"></i> Enter both fields.');return}
+  const btn=document.getElementById("lBtn");btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Verifying...';
   setTimeout(()=>{
-    if(u===AUTH.username&&p===AUTH.password){
-      loginAttempts=0;localStorage.setItem("ubf-s",JSON.stringify({a:true,t:Date.now(),u:u}));grantAccess(false);
-    }else{
-      loginAttempts++;const r=AUTH.maxAttempts-loginAttempts;
-      if(loginAttempts>=AUTH.maxAttempts){
-        lockoutUntil=Date.now()+AUTH.lockout;showLoginError('<i class="fa-solid fa-lock"></i> Account locked! Too many attempts. Wait 60 seconds.');loginAttempts=0;
-        let c=60;const ci=setInterval(()=>{c--;if(c<=0){clearInterval(ci);document.getElementById("loginAttempts").textContent="";lockoutUntil=0}else document.getElementById("loginAttempts").innerHTML='<i class="fa-solid fa-lock" style="font-size:10px"></i> Locked for '+c+'s'},1000);
-      }else showLoginError('<i class="fa-solid fa-circle-xmark"></i> Invalid credentials. '+r+' attempt'+(r!==1?'s':'')+' remaining.');
-      btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-right-to-bracket"></i> Access Platform';document.getElementById("loginAttempts").textContent='Attempts: '+loginAttempts+'/'+AUTH.maxAttempts;
+    if(u===A.u&&p===A.p){la=0;localStorage.setItem("ubf-s",JSON.stringify({a:true,t:Date.now(),u:u}));grant(false)}
+    else{la++;const r=A.mx-la;
+      if(la>=A.mx){lu=Date.now()+A.lk;lErr('<i class="fa-solid fa-lock"></i> Locked! Wait 60s.');la=0;
+        let c=60;const ci=setInterval(()=>{c--;if(c<=0){clearInterval(ci);document.getElementById("lAtt").textContent="";lu=0}else document.getElementById("lAtt").innerHTML='<i class="fa-solid fa-lock" style="font-size:8px"></i> '+c+'s'},1000);
+      }else lErr('<i class="fa-solid fa-circle-xmark"></i> Invalid credentials. '+r+' attempts left.');
+      btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-right-to-bracket"></i> Access Platform';document.getElementById("lAtt").textContent=la+'/'+A.mx;
     }
   },700);
 }
-function showLoginError(msg){const el=document.getElementById("loginError");el.innerHTML=msg;el.style.display="block";el.style.animation="none";el.offsetHeight;el.style.animation="shake 0.4s ease"}
-function grantAccess(resumed){
-  document.getElementById("loginOverlay").classList.add("hidden");const app=document.getElementById("appWrapper");app.style.display="block";setTimeout(()=>app.classList.add("visible"),30);
-  if(!resumed)sessionStart=Date.now();else{const s=JSON.parse(localStorage.getItem("ubf-s")||"{}");sessionStart=s.t||Date.now()}
-  startSessionTimer();loadFavorites();loadHistory();searchCount=parseInt(localStorage.getItem("ubf-sc")||"0");updateStats();
-  toast(resumed?'<i class="fa-solid fa-rotate"></i> Session restored. Welcome back!':'<i class="fa-solid fa-check-circle"></i> Welcome! Access granted by Owaisism.');
+function lErr(m){const e=document.getElementById("lErr");e.innerHTML=m;e.style.display="block";e.style.animation="none";e.offsetHeight;e.style.animation="shake 0.4s ease"}
+function grant(r){
+  document.getElementById("logO").classList.add("hidden");const a=document.getElementById("app");a.style.display="block";setTimeout(()=>a.classList.add("on"),30);
+  if(!r)ss=Date.now();else{const s=JSON.parse(localStorage.getItem("ubf-s")||"{}");ss=s.t||Date.now()}
+  startT();loadFav();loadHist();sc=parseInt(localStorage.getItem("ubf-sc")||"0");updSt();
+  toast(r?'<i class="fa-solid fa-rotate"></i> Session restored.':'<i class="fa-solid fa-check-circle"></i> Welcome! Access granted.');
 }
-function handleLogout(){if(!confirm("Logout from Universal Book Finder?"))return;localStorage.removeItem("ubf-s");clearInterval(sessionInterval);document.getElementById("appWrapper").classList.remove("visible");setTimeout(()=>{document.getElementById("appWrapper").style.display="none";document.getElementById("loginOverlay").classList.remove("hidden");document.getElementById("loginUsername").value="";document.getElementById("loginPassword").value="";document.getElementById("loginError").style.display="none";document.getElementById("loginAttempts").textContent=""},300)}
-function startSessionTimer(){clearInterval(sessionInterval);sessionInterval=setInterval(()=>{const e=Date.now()-sessionStart,h=Math.floor(e/36e5),m=Math.floor((e%36e5)/6e4),s=Math.floor((e%6e4)/1e3);const d=h>0?`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;const el=document.getElementById("sessionTimer");if(el)el.textContent=d},1000)}
-document.addEventListener("DOMContentLoaded",()=>{["loginUsername","loginPassword"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("keydown",e=>{if(e.key==="Enter")handleLogin()})})});
+function doLogout(){if(!confirm("Logout?"))return;localStorage.removeItem("ubf-s");clearInterval(si);document.getElementById("app").classList.remove("on");setTimeout(()=>{document.getElementById("app").style.display="none";document.getElementById("logO").classList.remove("hidden");document.getElementById("lU").value="";document.getElementById("lP").value="";document.getElementById("lErr").style.display="none";document.getElementById("lAtt").textContent=""},300)}
+function startT(){clearInterval(si);si=setInterval(()=>{const e=Date.now()-ss,h=Math.floor(e/36e5),m=Math.floor((e%36e5)/6e4),s=Math.floor((e%6e4)/1e3);const el=document.getElementById("sTimer");if(el)el.textContent=h>0?`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`},1000)}
+document.addEventListener("DOMContentLoaded",()=>{["lU","lP"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()})})});
 
-/* ═══════════════════════════════════
-   SOURCES
-   ═══════════════════════════════════ */
-const SOURCES=[
-  {id:"annas",name:"Anna's Archive",icon:"fa-solid fa-book",type:"public",desc:"Largest open library search engine. Aggregates Sci-Hub, LibGen, Z-Lib shadow copies, and more.",searchUrl:q=>`https://annas-archive.org/search?q=${q}`,mirrors:[{l:"annas-archive.org",u:q=>`https://annas-archive.org/search?q=${q}`,s:"g"},{l:"annas-archive.se",u:q=>`https://annas-archive.se/search?q=${q}`,s:"g"},{l:"annas-archive.li",u:q=>`https://annas-archive.li/search?q=${q}`,s:"g"},{l:"annas-archive.gs",u:q=>`https://annas-archive.gs/search?q=${q}`,s:"y"}]},
-  {id:"libgen",name:"Library Genesis",icon:"fa-solid fa-book-bookmark",type:"public",desc:"One of the oldest and largest free book repositories with millions of titles.",searchUrl:q=>`https://libgen.rs/search.php?req=${q}&open=0&res=25&view=simple&phrase=1&column=def`,mirrors:[{l:"libgen.rs",u:q=>`https://libgen.rs/search.php?req=${q}&open=0&res=25&view=simple&phrase=1&column=def`,s:"g"},{l:"libgen.is",u:q=>`https://libgen.is/search.php?req=${q}&open=0&res=25&view=simple&phrase=1&column=def`,s:"g"},{l:"libgen.st",u:q=>`https://libgen.st/search.php?req=${q}&open=0&res=25&view=simple&phrase=1&column=def`,s:"g"},{l:"libgen.li",u:q=>`https://libgen.li/search.php?req=${q}&open=0&res=25&view=simple&phrase=1&column=def`,s:"y"},{l:"libgen.gs",u:q=>`https://libgen.gs/search.php?req=${q}&open=0&res=25&view=simple&phrase=1&column=def`,s:"y"}]},
-  {id:"zlib",name:"Z-Library",icon:"fa-solid fa-z",type:"search",desc:"World's largest ebook library. Search link only — no content fetched.",searchUrl:q=>`https://z-library.sk/s/${q}`,mirrors:[{l:"z-library.sk",u:q=>`https://z-library.sk/s/${q}`,s:"g"},{l:"zlibrary-global.se",u:q=>`https://zlibrary-global.se/s/${q}`,s:"g"},{l:"singlelogin.re",u:q=>`https://singlelogin.re/s/${q}`,s:"g"},{l:"z-lib.gs",u:q=>`https://z-lib.gs/s/${q}`,s:"y"},{l:"z-lib.io",u:q=>`https://z-lib.io/s/${q}`,s:"y"},{l:"z-library.rs",u:q=>`https://z-library.rs/s/${q}`,s:"y"}]},
-  {id:"ia",name:"Internet Archive",icon:"fa-solid fa-landmark",type:"public",desc:"Non-profit digital library with millions of free books and lending library.",searchUrl:q=>`https://archive.org/search?query=${q}&and%5B%5D=mediatype%3A%22texts%22`,mirrors:[]},
-  {id:"ol",name:"Open Library",icon:"fa-solid fa-book-open",type:"public",desc:"Part of Internet Archive. Catalogues every book ever published with lending access.",searchUrl:q=>`https://openlibrary.org/search?q=${q}`,mirrors:[]},
-  {id:"gut",name:"Project Gutenberg",icon:"fa-solid fa-scroll",type:"public",desc:"Over 70,000 free public domain ebooks. One of the oldest digital libraries.",searchUrl:q=>`https://www.gutenberg.org/ebooks/search/?query=${q}`,mirrors:[]},
-  {id:"std",name:"Standard Ebooks",icon:"fa-solid fa-gem",type:"public",desc:"Beautifully formatted free public domain ebooks with modern typography.",searchUrl:q=>`https://standardebooks.org/ebooks?query=${q}`,mirrors:[]},
-  {id:"many",name:"ManyBooks",icon:"fa-solid fa-layer-group",type:"public",desc:"Over 50,000 free ebooks in multiple formats with curated collections.",searchUrl:q=>`https://manybooks.net/search-book?search=${q}`,mirrors:[]},
-  {id:"welib",name:"WeLib",icon:"fa-solid fa-w",type:"public",desc:"Free book search aggregating multiple sources for easy discovery.",searchUrl:q=>`https://welib.org/search/${q}`,mirrors:[{l:"welib.org",u:q=>`https://welib.org/search/${q}`,s:"g"}]},
-  {id:"ebb",name:"eBookBB",icon:"fa-solid fa-rss",type:"public",desc:"Free ebook index with daily updated listings across multiple genres.",searchUrl:q=>`https://ebookbb.com/?s=${q}`,mirrors:[]},
-  {id:"ibp",name:"iBookPile",icon:"fa-solid fa-boxes-stacked",type:"public",desc:"Free ebook download index with curated collections of popular titles.",searchUrl:q=>`https://ibookpile.net/?s=${q}`,mirrors:[]},
-  {id:"lib3",name:"Liber3",icon:"fa-brands fa-ethereum",type:"public",desc:"Decentralized free ebook library built on ENS (Ethereum Name Service).",searchUrl:q=>`https://liber3.eth.limo/search?q=${q}`,mirrors:[{l:"liber3.eth.limo",u:q=>`https://liber3.eth.limo/search?q=${q}`,s:"g"},{l:"liber3.eth.link",u:q=>`https://liber3.eth.link/search?q=${q}`,s:"y"}]},
-  {id:"bsee",name:"BookSee",icon:"fa-solid fa-eye",type:"public",desc:"Electronic library with millions of books. Search by title, author, or ISBN.",searchUrl:q=>`https://en.booksee.org/s/?q=${q}`,mirrors:[{l:"en.booksee.org",u:q=>`https://en.booksee.org/s/?q=${q}`,s:"g"},{l:"booksee.org",u:q=>`https://booksee.org/s/?q=${q}`,s:"y"}]},
-  {id:"eboz",name:"eBookoz",icon:"fa-solid fa-earth-oceania",type:"public",desc:"Ebook search and discovery with links to free digital books.",searchUrl:q=>`https://ebookoz.com/?s=${q}`,mirrors:[]},
-  {id:"dpg",name:"dpgroup",icon:"fa-solid fa-people-group",type:"public",desc:"Digital publishing group with ebook search and sharing resources.",searchUrl:q=>`https://dpgroup.org/?s=${q}`,mirrors:[]},
-  {id:"lland",name:"Library Land",icon:"fa-solid fa-tree-city",type:"public",desc:"Public library discovery with search across multiple free book sources.",searchUrl:q=>`https://libraryland.me/search?q=${q}`,mirrors:[]},
-  {id:"bfrom",name:"BookFrom.net",icon:"fa-solid fa-book-journal-whills",type:"public",desc:"Free online book reading platform with search and genre browsing.",searchUrl:q=>`https://www.bookfrom.net/search/?q=${q}`,mirrors:[]},
-  {id:"n12",name:"Novel12",icon:"fa-solid fa-feather-pointed",type:"public",desc:"Free novel reading site with a large catalogue of fiction works.",searchUrl:q=>`https://novel12.com/?s=${q}`,mirrors:[]},
-  {id:"rofb",name:"ReadOnlineFreeBook",icon:"fa-solid fa-glasses",type:"public",desc:"Read popular books online for free directly in your browser.",searchUrl:q=>`https://www.readonlinefreebook.com/?s=${q}`,mirrors:[]},
-  {id:"fbb",name:"FreeBannedBooks",icon:"fa-solid fa-ban",type:"public",desc:"Preserving access to historically banned and challenged books.",searchUrl:q=>`https://freebannedbooks.com/?s=${q}`,mirrors:[]},
-  {id:"shelf",name:"Shelfmark",icon:"fa-solid fa-bookmark",type:"public",desc:"Book discovery and cataloguing tool for your reading list.",searchUrl:q=>`https://shelfmark.io/search?q=${q}`,mirrors:[]},
-  {id:"rfe",name:"r/FreeEBOOKS",icon:"fa-brands fa-reddit-alien",type:"public",desc:"Reddit community sharing free and legal ebook resources daily.",searchUrl:q=>`https://www.reddit.com/r/FreeEBOOKS/search/?q=${q}&restrict_sr=1`,mirrors:[]},
-  {id:"rcse",name:"Reading CSE",icon:"fa-solid fa-magnifying-glass-chart",type:"public",desc:"Custom search engine aggregating multiple free book sources.",searchUrl:q=>`https://cse.google.com/cse?cx=011394183039475424659:5bfyqg89ers&q=${q}`,mirrors:[]},
-  {id:"bsg",name:"Book Search Guide",icon:"fa-solid fa-map",type:"guide",desc:"Comprehensive guide to finding books online across all platforms.",searchUrl:q=>`https://www.google.com/search?q=how+to+find+free+ebooks+${q}`,mirrors:[]},
-  {id:"oslum",name:"Open Slum",icon:"fa-solid fa-chart-line",type:"public",desc:"Index and uptime monitoring for open library platforms.",notice:"Provides index/uptime info only.",searchUrl:q=>`https://openslum.org/?q=${q}`,mirrors:[]},
-  {id:"tfbl",name:"The Free Book Library",icon:"fa-solid fa-user-secret",type:"restricted",desc:"Decentralized book library on the I2P anonymity network.",notice:"Requires I2P network. Will NOT work in regular browsers.",searchUrl:q=>`#`,mirrors:[]},
-  {id:"bvk",name:"Bookstagram (VK)",icon:"fa-brands fa-vk",type:"search",desc:"VK communities sharing book recommendations and ebook links.",searchUrl:q=>`https://vk.com/search?c%5Bq%5D=${q}&c%5Bsection%5D=auto`,mirrors:[]},
-  {id:"natg",name:"NovelsArchive (TG)",icon:"fa-brands fa-telegram",type:"search",desc:"Telegram channel archiving novel collections searchable online.",notice:"Opens Telegram. Requires Telegram app.",searchUrl:q=>`https://t.me/s/NovelsArchive?q=${q}`,mirrors:[]},
-  {id:"bmtg",name:"BooksMania (TG)",icon:"fa-brands fa-telegram",type:"search",desc:"Telegram channel for book sharing and requests across genres.",notice:"Opens Telegram. Requires Telegram app.",searchUrl:q=>`https://t.me/s/BooksMania?q=${q}`,mirrors:[]},
-  {id:"babot",name:"BookArticlesBot (TG)",icon:"fa-solid fa-robot",type:"search",desc:"Telegram bot for searching books and articles automatically.",notice:"Opens Telegram bot. Requires Telegram app.",searchUrl:q=>`https://t.me/BookArticlesBot`,mirrors:[]},
-  {id:"irc",name:"IRC Book Tools",icon:"fa-solid fa-terminal",type:"guide",desc:"Guide to using IRC channels (#ebooks on IRCHighway) for finding books.",notice:"Guide link only. IRC requires a dedicated client.",searchUrl:q=>`https://www.google.com/search?q=IRC+ebook+download+guide+irchighway+${q}`,mirrors:[]},
-  {id:"mob",name:"Mobilism",icon:"fa-solid fa-mobile-screen-button",type:"restricted",desc:"Forum-based community for ebooks. Requires free registration.",notice:"Requires free account registration.",searchUrl:q=>`https://forum.mobilism.org/search.php?keywords=${q}&fid%5B%5D=19&sr=topics&sf=titleonly`,mirrors:[{l:"forum.mobilism.org",u:q=>`https://forum.mobilism.org/search.php?keywords=${q}&fid%5B%5D=19&sr=topics&sf=titleonly`,s:"g"},{l:"forum.mobilism.me",u:q=>`https://forum.mobilism.me/search.php?keywords=${q}&fid%5B%5D=19&sr=topics&sf=titleonly`,s:"g"}]},
-  {id:"mam",name:"MyAnonaMouse",icon:"fa-solid fa-lock",type:"restricted",desc:"Private torrent tracker for ebooks and audiobooks. Invite-only.",notice:"Invite-only. Must get invitation from an existing member.",searchUrl:q=>`https://www.myanonamouse.net/tor/browse.php?searchType=all&searchIn=torrents&cat%5B%5D=0&searchstr=${q}`,mirrors:[]},
-  {id:"flib",name:"Flibusta",icon:"fa-solid fa-language",type:"restricted",desc:"Large Russian-language online library. May need Tor/VPN for access.",notice:"Primarily Russian. Often requires Tor or VPN.",searchUrl:q=>`https://flibusta.is/booksearch?ask=${q}`,mirrors:[{l:"flibusta.is",u:q=>`https://flibusta.is/booksearch?ask=${q}`,s:"y"},{l:"flibusta.site",u:q=>`https://flibusta.site/booksearch?ask=${q}`,s:"y"},{l:"flibusta (Tor)",u:q=>`http://flibustaongezhld6dibs2dps6vm4nvqg2kp7vgowbu76tzopgnhazqd.onion/booksearch?ask=${q}`,s:"o"}]},
-  {id:"cal",name:"Calibre",icon:"fa-solid fa-gears",type:"tool",desc:"Free open-source ebook management. Convert formats and organize your library.",notice:"Desktop software — download and install locally.",searchUrl:q=>`https://calibre-ebook.com/`,mirrors:[]}
+/* === MOBILE MENU === */
+function togMobMenu(){const m=document.getElementById("mobMenu"),o=document.getElementById("mobOv");m.classList.toggle("open");o.classList.toggle("show",m.classList.contains("open"));if(m.classList.contains("open"))document.body.style.overflow="hidden";else document.body.style.overflow=""}
+function closeMobMenu(){document.getElementById("mobMenu").classList.remove("open");document.getElementById("mobOv").classList.remove("show");document.body.style.overflow=""}
+
+/* === SOURCES === */
+const S=[
+  {id:"annas",n:"Anna's Archive",ic:"fa-solid fa-book",tp:"public",d:"Largest open library search engine. Aggregates multiple sources.",su:q=>`https://annas-archive.org/search?q=${q}`,mr:[{l:"annas-archive.org",u:q=>`https://annas-archive.org/search?q=${q}`,s:"g"},{l:"annas-archive.se",u:q=>`https://annas-archive.se/search?q=${q}`,s:"g"},{l:"annas-archive.li",u:q=>`https://annas-archive.li/search?q=${q}`,s:"g"},{l:"annas-archive.gs",u:q=>`https://annas-archive.gs/search?q=${q}`,s:"y"}]},
+  {id:"libgen",n:"Library Genesis",ic:"fa-solid fa-book-bookmark",tp:"public",d:"One of the oldest free book repositories with millions of titles.",su:q=>`https://libgen.rs/search.php?req=${q}&open=0&res=25&view=simple&phrase=1&column=def`,mr:[{l:"libgen.rs",u:q=>`https://libgen.rs/search.php?req=${q}&open=0&res=25&view=simple&phrase=1&column=def`,s:"g"},{l:"libgen.is",u:q=>`https://libgen.is/search.php?req=${q}&open=0&res=25&view=simple&phrase=1&column=def`,s:"g"},{l:"libgen.st",u:q=>`https://libgen.st/search.php?req=${q}&open=0&res=25&view=simple&phrase=1&column=def`,s:"g"},{l:"libgen.li",u:q=>`https://libgen.li/search.php?req=${q}&open=0&res=25&view=simple&phrase=1&column=def`,s:"y"}]},
+  {id:"zlib",n:"Z-Library",ic:"fa-solid fa-z",tp:"search",d:"World's largest ebook library. Search link only.",su:q=>`https://z-library.sk/s/${q}`,mr:[{l:"z-library.sk",u:q=>`https://z-library.sk/s/${q}`,s:"g"},{l:"zlibrary-global.se",u:q=>`https://zlibrary-global.se/s/${q}`,s:"g"},{l:"singlelogin.re",u:q=>`https://singlelogin.re/s/${q}`,s:"g"},{l:"z-lib.io",u:q=>`https://z-lib.io/s/${q}`,s:"y"},{l:"z-library.rs",u:q=>`https://z-library.rs/s/${q}`,s:"y"}]},
+  {id:"ia",n:"Internet Archive",ic:"fa-solid fa-landmark",tp:"public",d:"Non-profit digital library with millions of free books.",su:q=>`https://archive.org/search?query=${q}&and%5B%5D=mediatype%3A%22texts%22`,mr:[]},
+  {id:"ol",n:"Open Library",ic:"fa-solid fa-book-open",tp:"public",d:"Catalogues every book ever published with lending access.",su:q=>`https://openlibrary.org/search?q=${q}`,mr:[]},
+  {id:"gut",n:"Project Gutenberg",ic:"fa-solid fa-scroll",tp:"public",d:"Over 70,000 free public domain ebooks.",su:q=>`https://www.gutenberg.org/ebooks/search/?query=${q}`,mr:[]},
+  {id:"std",n:"Standard Ebooks",ic:"fa-solid fa-gem",tp:"public",d:"Beautifully formatted free public domain ebooks.",su:q=>`https://standardebooks.org/ebooks?query=${q}`,mr:[]},
+  {id:"many",n:"ManyBooks",ic:"fa-solid fa-layer-group",tp:"public",d:"Over 50,000 free ebooks in multiple formats.",su:q=>`https://manybooks.net/search-book?search=${q}`,mr:[]},
+  {id:"welib",n:"WeLib",ic:"fa-solid fa-w",tp:"public",d:"Free book search aggregating multiple sources.",su:q=>`https://welib.org/search/${q}`,mr:[{l:"welib.org",u:q=>`https://welib.org/search/${q}`,s:"g"}]},
+  {id:"ebb",n:"eBookBB",ic:"fa-solid fa-rss",tp:"public",d:"Free ebook index with daily updated listings.",su:q=>`https://ebookbb.com/?s=${q}`,mr:[]},
+  {id:"ibp",n:"iBookPile",ic:"fa-solid fa-boxes-stacked",tp:"public",d:"Free ebook download index with curated collections.",su:q=>`https://ibookpile.net/?s=${q}`,mr:[]},
+  {id:"lib3",n:"Liber3",ic:"fa-brands fa-ethereum",tp:"public",d:"Decentralized free ebook library on ENS.",su:q=>`https://liber3.eth.limo/search?q=${q}`,mr:[{l:"liber3.eth.limo",u:q=>`https://liber3.eth.limo/search?q=${q}`,s:"g"},{l:"liber3.eth.link",u:q=>`https://liber3.eth.link/search?q=${q}`,s:"y"}]},
+  {id:"bsee",n:"BookSee",ic:"fa-solid fa-eye",tp:"public",d:"Electronic library with millions of books.",su:q=>`https://en.booksee.org/s/?q=${q}`,mr:[{l:"en.booksee.org",u:q=>`https://en.booksee.org/s/?q=${q}`,s:"g"},{l:"booksee.org",u:q=>`https://booksee.org/s/?q=${q}`,s:"y"}]},
+  {id:"eboz",n:"eBookoz",ic:"fa-solid fa-earth-oceania",tp:"public",d:"Ebook search and discovery platform.",su:q=>`https://ebookoz.com/?s=${q}`,mr:[]},
+  {id:"dpg",n:"dpgroup",ic:"fa-solid fa-people-group",tp:"public",d:"Digital publishing group with ebook resources.",su:q=>`https://dpgroup.org/?s=${q}`,mr:[]},
+  {id:"lland",n:"Library Land",ic:"fa-solid fa-tree-city",tp:"public",d:"Public library discovery across free sources.",su:q=>`https://libraryland.me/search?q=${q}`,mr:[]},
+  {id:"bfrom",n:"BookFrom.net",ic:"fa-solid fa-book-journal-whills",tp:"public",d:"Free online book reading platform.",su:q=>`https://www.bookfrom.net/search/?q=${q}`,mr:[]},
+  {id:"n12",n:"Novel12",ic:"fa-solid fa-feather-pointed",tp:"public",d:"Free novel reading site with fiction catalogue.",su:q=>`https://novel12.com/?s=${q}`,mr:[]},
+  {id:"rofb",n:"ReadOnlineFreeBook",ic:"fa-solid fa-glasses",tp:"public",d:"Read books online free in your browser.",su:q=>`https://www.readonlinefreebook.com/?s=${q}`,mr:[]},
+  {id:"fbb",n:"FreeBannedBooks",ic:"fa-solid fa-ban",tp:"public",d:"Access to historically banned and challenged books.",su:q=>`https://freebannedbooks.com/?s=${q}`,mr:[]},
+  {id:"shelf",n:"Shelfmark",ic:"fa-solid fa-bookmark",tp:"public",d:"Book discovery and cataloguing tool.",su:q=>`https://shelfmark.io/search?q=${q}`,mr:[]},
+  {id:"rfe",n:"r/FreeEBOOKS",ic:"fa-brands fa-reddit-alien",tp:"public",d:"Reddit community sharing free ebook resources.",su:q=>`https://www.reddit.com/r/FreeEBOOKS/search/?q=${q}&restrict_sr=1`,mr:[]},
+  {id:"rcse",n:"Reading CSE",ic:"fa-solid fa-magnifying-glass-chart",tp:"public",d:"Custom search engine for free book sources.",su:q=>`https://cse.google.com/cse?cx=011394183039475424659:5bfyqg89ers&q=${q}`,mr:[]},
+  {id:"bsg",n:"Book Search Guide",ic:"fa-solid fa-map",tp:"guide",d:"Guide to finding books online.",su:q=>`https://www.google.com/search?q=how+to+find+free+ebooks+${q}`,mr:[]},
+  {id:"oslum",n:"Open Slum",ic:"fa-solid fa-chart-line",tp:"public",d:"Index and uptime monitoring for open libraries.",nt:"Index/uptime info only.",su:q=>`https://openslum.org/?q=${q}`,mr:[]},
+  {id:"tfbl",n:"The Free Book Library",ic:"fa-solid fa-user-secret",tp:"restricted",d:"Decentralized book library on I2P network.",nt:"Requires I2P. Won't work in regular browsers.",su:q=>`#`,mr:[]},
+  {id:"bvk",n:"Bookstagram (VK)",ic:"fa-brands fa-vk",tp:"search",d:"VK communities sharing book recommendations.",su:q=>`https://vk.com/search?c%5Bq%5D=${q}&c%5Bsection%5D=auto`,mr:[]},
+  {id:"natg",n:"NovelsArchive (TG)",ic:"fa-brands fa-telegram",tp:"search",d:"Telegram channel archiving novel collections.",nt:"Requires Telegram app.",su:q=>`https://t.me/s/NovelsArchive?q=${q}`,mr:[]},
+  {id:"bmtg",n:"BooksMania (TG)",ic:"fa-brands fa-telegram",tp:"search",d:"Telegram channel for book sharing.",nt:"Requires Telegram app.",su:q=>`https://t.me/s/BooksMania?q=${q}`,mr:[]},
+  {id:"babot",n:"BookArticlesBot (TG)",ic:"fa-solid fa-robot",tp:"search",d:"Telegram bot for searching books automatically.",nt:"Requires Telegram app.",su:q=>`https://t.me/BookArticlesBot`,mr:[]},
+  {id:"irc",n:"IRC Book Tools",ic:"fa-solid fa-terminal",tp:"guide",d:"Guide to IRC channels for finding books.",nt:"IRC requires a dedicated client.",su:q=>`https://www.google.com/search?q=IRC+ebook+download+guide+irchighway+${q}`,mr:[]},
+  {id:"mob",n:"Mobilism",ic:"fa-solid fa-mobile-screen-button",tp:"restricted",d:"Forum community for ebooks. Free registration required.",nt:"Requires free account.",su:q=>`https://forum.mobilism.org/search.php?keywords=${q}&fid%5B%5D=19&sr=topics&sf=titleonly`,mr:[{l:"forum.mobilism.org",u:q=>`https://forum.mobilism.org/search.php?keywords=${q}&fid%5B%5D=19&sr=topics&sf=titleonly`,s:"g"},{l:"forum.mobilism.me",u:q=>`https://forum.mobilism.me/search.php?keywords=${q}&fid%5B%5D=19&sr=topics&sf=titleonly`,s:"g"}]},
+  {id:"mam",n:"MyAnonaMouse",ic:"fa-solid fa-lock",tp:"restricted",d:"Private tracker for ebooks. Invite-only.",nt:"Invite-only access.",su:q=>`https://www.myanonamouse.net/tor/browse.php?searchType=all&searchIn=torrents&cat%5B%5D=0&searchstr=${q}`,mr:[]},
+  {id:"flib",n:"Flibusta",ic:"fa-solid fa-language",tp:"restricted",d:"Large Russian-language online library.",nt:"Russian. Often requires Tor/VPN.",su:q=>`https://flibusta.is/booksearch?ask=${q}`,mr:[{l:"flibusta.is",u:q=>`https://flibusta.is/booksearch?ask=${q}`,s:"y"},{l:"flibusta.site",u:q=>`https://flibusta.site/booksearch?ask=${q}`,s:"y"},{l:"flibusta (Tor)",u:q=>`http://flibustaongezhld6dibs2dps6vm4nvqg2kp7vgowbu76tzopgnhazqd.onion/booksearch?ask=${q}`,s:"o"}]},
+  {id:"cal",n:"Calibre",ic:"fa-solid fa-gears",tp:"tool",d:"Free ebook management software.",nt:"Desktop software — install locally.",su:q=>`https://calibre-ebook.com/`,mr:[]}
 ];
 
-/* ═══════ QUOTES ═══════ */
-const QUOTES=[
-  '"Breaking the Chains — Knowledge Belongs to Everyone"',
-  '"You must have valid credentials provided by Owaisism to access"',
-  '"Every book you don\'t read is a world you never enter"',
-  '"The only cost of wisdom should be the time to read"',
-  '"Knowledge is the one treasure that multiplies when shared"',
-  '"A room without books is a body without a soul" — Cicero',
-  '"Built by Owaisism — For the love of reading"',
-  '"Access must be earned, but knowledge must be free"'
-];
+/* === QUOTES === */
+const QS=['"Breaking the Chains — Knowledge Belongs to Everyone"','"You must have valid credentials provided by Owaisism"','"Every book you don\'t read is a world you never enter"','"The only cost of wisdom should be the time to read"','"Knowledge multiplies when shared"','"A room without books is a body without a soul"','"Built by Owaisism — For the love of reading"','"Access must be earned, but knowledge must be free"'];
 let qi=0;
-setInterval(()=>{qi=(qi+1)%QUOTES.length;const el=document.getElementById("rotatingQuote");if(el){el.style.opacity="0";setTimeout(()=>{el.textContent=QUOTES[qi];el.style.opacity="1"},280)}},5500);
+setInterval(()=>{qi=(qi+1)%QS.length;const e=document.getElementById("rQt");if(e){e.style.opacity="0";setTimeout(()=>{e.textContent=QS[qi];e.style.opacity="1"},350)}},6000);
 
-/* ═══════ STATE ═══════ */
-let selectedSrc=new Set(SOURCES.map(s=>s.id)),lastResults=[],favorites=new Set(),history=[];
+/* === STATE === */
+let sel=new Set(S.map(s=>s.id)),lr=[],favs=new Set(),hist=[];
 
-/* ═══════ THEME ═══════ */
-function toggleTheme(){const h=document.documentElement;h.setAttribute("data-theme",h.getAttribute("data-theme")==="dark"?"light":"dark");localStorage.setItem("ubf-th",h.getAttribute("data-theme"))}
+/* === THEME === */
+function togTheme(){const h=document.documentElement;h.setAttribute("data-theme",h.getAttribute("data-theme")==="dark"?"light":"dark");localStorage.setItem("ubf-th",h.getAttribute("data-theme"))}
 (function(){const s=localStorage.getItem("ubf-th");if(s)document.documentElement.setAttribute("data-theme",s)})();
 
-/* ═══════ FILTERS ═══════ */
-function renderFilters(){
-  const g=document.getElementById("filterGrid");
+/* === FILTERS === */
+function renderF(){
+  const g=document.getElementById("fGrid");
   const bm={public:"b-pub",search:"b-sea",restricted:"b-res",tool:"b-tool",guide:"b-guide"};
-  g.innerHTML=SOURCES.map(s=>{
-    const bc=bm[s.type]||"b-pub";const lb=s.type.charAt(0).toUpperCase()+s.type.slice(1);
-    return `<label class="fi"><input type="checkbox" ${selectedSrc.has(s.id)?"checked":""} onchange="togSrc('${s.id}',this.checked)"><span><i class="${s.icon}" style="font-size:11px;margin-right:3px;color:var(--accent)"></i> ${s.name}</span><span class="badge-sm ${bc}">${lb}</span></label>`;
+  g.innerHTML=S.map(s=>{
+    const bc=bm[s.tp]||"b-pub",lb=s.tp.charAt(0).toUpperCase()+s.tp.slice(1);
+    return `<label class="fi"><input type="checkbox" ${sel.has(s.id)?"checked":""} onchange="togS('${s.id}',this.checked)"><span><i class="${s.ic}" style="font-size:10px;margin-right:3px;color:var(--accent)"></i> ${s.n}</span><span class="bsm ${bc}">${lb}</span></label>`;
   }).join("");
-  updFC();
+  ufC();
 }
-function toggleFilters(){document.getElementById("filterGrid").classList.toggle("open")}
-function togSrc(id,c){if(c)selectedSrc.add(id);else selectedSrc.delete(id);updFC()}
-function selectAllSrc(){selectedSrc=new Set(SOURCES.map(s=>s.id));renderFilters();toast('<i class="fa-solid fa-check"></i> All sources selected')}
-function deselectAllSrc(){selectedSrc.clear();renderFilters();toast('<i class="fa-solid fa-xmark"></i> All sources deselected')}
-function selectByType(t){selectedSrc.clear();SOURCES.filter(s=>s.type===t).forEach(s=>selectedSrc.add(s.id));renderFilters();toast('<i class="fa-solid fa-check"></i> Selected '+selectedSrc.size+' '+t+' sources')}
-function updFC(){const el=document.getElementById("filterCount");if(el)el.textContent=selectedSrc.size}
+function togFG(){document.getElementById("fGrid").classList.toggle("open")}
+function togS(id,c){if(c)sel.add(id);else sel.delete(id);ufC()}
+function selAll(){sel=new Set(S.map(s=>s.id));renderF();toast('<i class="fa-solid fa-check"></i> All selected')}
+function selNone(){sel.clear();renderF();toast('<i class="fa-solid fa-xmark"></i> All deselected')}
+function selType(t){sel.clear();S.filter(s=>s.tp===t).forEach(s=>sel.add(s.id));renderF();toast('<i class="fa-solid fa-check"></i> '+sel.size+' '+t+' sources')}
+function ufC(){const e=document.getElementById("fCnt");if(e)e.textContent=sel.size}
 
-/* ═══════ SEARCH ═══════ */
-function buildQ(){const t=document.getElementById("titleInput").value.trim(),a=document.getElementById("authorInput").value.trim(),i=document.getElementById("isbnInput").value.trim();if(!t&&!a&&!i)return null;return[t,a,i].filter(Boolean).join(" ")}
-function performSearch(){
-  const q=buildQ();if(!q){toast('<i class="fa-solid fa-triangle-exclamation"></i> Enter a book title, author, or ISBN.');return}
-  const enc=encodeURIComponent(q),res=SOURCES.filter(s=>selectedSrc.has(s.id));
+/* === SEARCH === */
+function bQ(){const t=document.getElementById("tI").value.trim(),a=document.getElementById("aI").value.trim(),i=document.getElementById("iI").value.trim();if(!t&&!a&&!i)return null;return[t,a,i].filter(Boolean).join(" ")}
+function doSearch(){
+  const q=bQ();if(!q){toast('<i class="fa-solid fa-triangle-exclamation"></i> Enter a title, author, or ISBN.');return}
+  const enc=encodeURIComponent(q),res=S.filter(s=>sel.has(s.id));
   if(!res.length){toast('<i class="fa-solid fa-triangle-exclamation"></i> No sources selected.');return}
-  lastResults=res.map(s=>({...s,url:s.searchUrl(enc),mirrorUrls:(s.mirrors||[]).map(m=>({label:m.l,url:m.u(enc),status:m.s||"y"}))}));
-  renderResults(lastResults,q);addHistory(q,res.length);searchCount++;localStorage.setItem("ubf-sc",searchCount.toString());updateStats();
-  toast('<i class="fa-solid fa-check-circle"></i> Found '+res.length+' sources for "'+esc(q)+'"');
+  lr=res.map(s=>({...s,url:s.su(enc),mUrls:(s.mr||[]).map(m=>({label:m.l,url:m.u(enc),st:m.s||"y"}))}));
+  renderR(lr,q);addH(q,res.length);sc++;localStorage.setItem("ubf-sc",sc.toString());updSt();
+  toast('<i class="fa-solid fa-check-circle"></i> '+res.length+' sources for "'+esc(q)+'"');
 }
-function renderResults(res,q){
-  const a=document.getElementById("resultsArea");
-  const bm={public:{c:"b-pub",t:"Public"},search:{c:"b-sea",t:"Search Only"},restricted:{c:"b-res",t:"Restricted"},tool:{c:"b-tool",t:"Tool"},guide:{c:"b-guide",t:"Guide"}};
-  let h=`<div class="results-head"><h2><i class="fa-solid fa-magnifying-glass"></i> Results for "${esc(q)}"</h2><span class="rcount">${res.length} sources</span></div><div class="results-grid">`;
+function renderR(res,q){
+  const a=document.getElementById("rArea");
+  const bm={public:{c:"b-pub",t:"Public"},search:{c:"b-sea",t:"Search"},restricted:{c:"b-res",t:"Restricted"},tool:{c:"b-tool",t:"Tool"},guide:{c:"b-guide",t:"Guide"}};
+  let h=`<div class="rhead"><h2><i class="fa-solid fa-magnifying-glass"></i> Results for "${esc(q)}"</h2><span class="rcnt">${res.length} sources</span></div><div class="rgrid">`;
   res.forEach((r,i)=>{
-    const b=bm[r.type]||bm.public,d=i*0.03,hm=r.mirrorUrls&&r.mirrorUrls.length>1,iF=favorites.has(r.id);
-    const su=r.url.replace(/'/g,"\\'"),sn=r.name.replace(/'/g,"\\'");
-    h+=`<div class="rc" style="animation-delay:${d}s"><div class="rc-top"><div class="rc-name"><i class="${r.icon}"></i>${esc(r.name)}</div><span class="rc-badge ${b.c}">${b.t}</span></div>`;
-    h+=`<p class="rc-desc">${esc(r.desc)}</p>`;
-    if(r.notice)h+=`<div class="rc-notice"><i class="fa-solid fa-triangle-exclamation"></i> ${esc(r.notice)}</div>`;
-    h+=`<div class="rc-actions">`;
+    const b=bm[r.tp]||bm.public,dl=i*0.03,hm=r.mUrls&&r.mUrls.length>1,iF=favs.has(r.id);
+    const su=r.url.replace(/'/g,"\\'"),sn=r.n.replace(/'/g,"\\'");
+    h+=`<div class="rc" style="animation-delay:${dl}s"><div class="rc-top"><div class="rc-n"><i class="${r.ic}"></i>${esc(r.n)}</div><span class="rc-b ${b.c}">${b.t}</span></div>`;
+    h+=`<p class="rc-d">${esc(r.d)}</p>`;
+    if(r.nt)h+=`<div class="rc-nt"><i class="fa-solid fa-triangle-exclamation"></i> ${esc(r.nt)}</div>`;
+    h+=`<div class="rc-a">`;
     if(r.url!=="#"){
-      h+=`<button class="cb cb-open" onclick="openLnk('${su}')"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</button>`;
-      h+=`<button class="cb cb-copy" onclick="copyLnk('${su}')"><i class="fa-solid fa-copy"></i> Copy</button>`;
-    }else h+=`<button class="cb cb-open" disabled style="opacity:0.4;cursor:not-allowed"><i class="fa-solid fa-lock"></i> N/A</button>`;
+      h+=`<button class="cb cb-o" onclick="oL('${su}')"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</button>`;
+      h+=`<button class="cb cb-c" onclick="cL('${su}')"><i class="fa-solid fa-copy"></i> Copy</button>`;
+    }else h+=`<button class="cb cb-o" disabled style="opacity:0.3;cursor:not-allowed"><i class="fa-solid fa-lock"></i> N/A</button>`;
     if(hm){
-      h+=`<div class="mirror-dd"><button class="cb cb-mirror" onclick="togMirror(this)"><i class="fa-solid fa-clone"></i> ${r.mirrorUrls.length} Mirrors</button><div class="mirror-list">${r.mirrorUrls.map(m=>{
-        const sc={g:"dot-g",y:"dot-y",o:"dot-o"}[m.status]||"dot-y";
-        return `<a class="ml-link" href="${esc(m.url)}" target="_blank" rel="noopener"><span class="ml-dot ${sc}"></span>${esc(m.label)}</a>`;
+      h+=`<div class="mdd"><button class="cb cb-m" onclick="togMir(this)"><i class="fa-solid fa-clone"></i> ${r.mUrls.length}</button><div class="mlist">${r.mUrls.map(m=>{
+        const sc={g:"dg",y:"dy",o:"do"}[m.st]||"dy";
+        return `<a class="ml" href="${esc(m.url)}" target="_blank" rel="noopener"><span class="md ${sc}"></span>${esc(m.label)}</a>`;
       }).join("")}</div></div>`;
     }
-    if(r.url!=="#")h+=`<button class="cb cb-alt" onclick="altAccess('${su}','${sn}')"><i class="fa-solid fa-rotate"></i> Alt</button>`;
-    h+=`<button class="cb cb-fav ${iF?'active':''}" onclick="togFav('${r.id}',this)"><i class="fa-solid fa-star"></i></button>`;
+    if(r.url!=="#")h+=`<button class="cb cb-a" onclick="altA('${su}','${sn}')"><i class="fa-solid fa-rotate"></i> Alt</button>`;
+    h+=`<button class="cb cb-f ${iF?'on':''}" onclick="togFav('${r.id}',this)"><i class="fa-solid fa-star"></i></button>`;
     h+=`</div></div>`;
   });
   h+=`</div>`;a.innerHTML=h;a.scrollIntoView({behavior:"smooth",block:"start"});
 }
 
-/* ═══════ HELPERS ═══════ */
-function esc(s){if(!s)return '';const d=document.createElement('div');d.textContent=s;return d.innerHTML}
-function openLnk(u){try{window.open(u,"_blank","noopener,noreferrer")}catch(e){toast('<i class="fa-solid fa-circle-xmark"></i> Popup blocked. Allow popups.')}}
-function openAllLinks(){
-  const q=buildQ();if(!q){toast('<i class="fa-solid fa-triangle-exclamation"></i> Enter a search query first.');return}
-  const enc=encodeURIComponent(q),src=SOURCES.filter(s=>selectedSrc.has(s.id));let o=0;
-  src.forEach(s=>{const u=s.searchUrl(enc);if(u&&u!=="#"){try{window.open(u,"_blank","noopener,noreferrer");o++}catch(e){}}});
-  if(o>0){toast('<i class="fa-solid fa-rocket"></i> Opened '+o+' tabs.');if(!lastResults.length)performSearch()}else toast('<i class="fa-solid fa-triangle-exclamation"></i> No valid sources.')
+/* === HELPERS === */
+function esc(s){if(!s)return'';const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function oL(u){try{window.open(u,"_blank","noopener,noreferrer")}catch(e){toast('<i class="fa-solid fa-circle-xmark"></i> Popup blocked.')}}
+function openAllT(){
+  const q=bQ();if(!q){toast('<i class="fa-solid fa-triangle-exclamation"></i> Enter query first.');return}
+  const enc=encodeURIComponent(q),src=S.filter(s=>sel.has(s.id));let o=0;
+  src.forEach(s=>{const u=s.su(enc);if(u&&u!=="#"){try{window.open(u,"_blank","noopener,noreferrer");o++}catch(e){}}});
+  if(o>0){toast('<i class="fa-solid fa-rocket"></i> Opened '+o+' tabs.');if(!lr.length)doSearch()}else toast('<i class="fa-solid fa-triangle-exclamation"></i> No sources.')
 }
-function copyLnk(u){const d=decodeURIComponent(u);navigator.clipboard.writeText(d).then(()=>toast('<i class="fa-solid fa-copy"></i> Link copied!')).catch(()=>{const t=document.createElement("textarea");t.value=d;document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);toast('<i class="fa-solid fa-copy"></i> Link copied!')})}
-function copyTxt(t){navigator.clipboard.writeText(t).then(()=>toast('<i class="fa-solid fa-copy"></i> Copied: '+t)).catch(()=>toast('<i class="fa-solid fa-xmark"></i> Copy failed'))}
-function togMirror(b){const l=b.nextElementSibling;document.querySelectorAll(".mirror-list.show").forEach(el=>{if(el!==l)el.classList.remove("show")});l.classList.toggle("show")}
-document.addEventListener("click",e=>{if(!e.target.closest(".mirror-dd"))document.querySelectorAll(".mirror-list.show").forEach(el=>el.classList.remove("show"))});
-function clearSearch(){document.getElementById("titleInput").value="";document.getElementById("authorInput").value="";document.getElementById("isbnInput").value="";lastResults=[];document.getElementById("resultsArea").innerHTML=`<div class="empty-state"><i class="fa-solid fa-book-open-reader"></i><h3>Ready to Find Your Next Book</h3><p>Enter a title, author, or ISBN to search across 35+ platforms instantly</p></div>`;toast('<i class="fa-solid fa-broom"></i> Search cleared.')}
-function altAccess(url,name){
+function cL(u){const d=decodeURIComponent(u);navigator.clipboard.writeText(d).then(()=>toast('<i class="fa-solid fa-copy"></i> Copied!')).catch(()=>{const t=document.createElement("textarea");t.value=d;document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);toast('<i class="fa-solid fa-copy"></i> Copied!')})}
+function cTxt(t){navigator.clipboard.writeText(t).then(()=>toast('<i class="fa-solid fa-copy"></i> '+t)).catch(()=>toast('<i class="fa-solid fa-xmark"></i> Failed'))}
+function togMir(b){const l=b.nextElementSibling;document.querySelectorAll(".mlist.show").forEach(e=>{if(e!==l)e.classList.remove("show")});l.classList.toggle("show")}
+document.addEventListener("click",e=>{if(!e.target.closest(".mdd"))document.querySelectorAll(".mlist.show").forEach(e=>e.classList.remove("show"))});
+function clrSearch(){document.getElementById("tI").value="";document.getElementById("aI").value="";document.getElementById("iI").value="";lr=[];document.getElementById("rArea").innerHTML=`<div class="empty"><i class="fa-solid fa-book-open-reader"></i><h3>Ready to Find Your Next Book</h3><p>Enter a title, author, or ISBN to search 35+ platforms</p></div>`;toast('<i class="fa-solid fa-broom"></i> Cleared.')}
+function altA(url,name){
   const d=decodeURIComponent(url),arc=`https://web.archive.org/web/*/${d}`,gc=`https://webcache.googleusercontent.com/search?q=cache:${d}`;
-  const m=document.getElementById("mainModal");
-  m.innerHTML=`<h2><i class="fa-solid fa-rotate" style="color:var(--accent)"></i> Alt Access: ${esc(name)}<button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button></h2>
-  <p style="color:var(--text-secondary);font-size:0.82rem;margin-bottom:14px">If the main link doesn't work, try these alternatives:</p>
+  const m=document.getElementById("mM");
+  m.innerHTML=`<h2><i class="fa-solid fa-rotate"></i> Alt Access<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2>
   <div style="display:flex;flex-direction:column;gap:10px">
-    <div class="vc"><h4><i class="fa-solid fa-link" style="color:var(--accent)"></i> Direct Link</h4><p style="word-break:break-all">${esc(d)}</p><div class="vbtns"><button class="vl" onclick="openLnk('${url}')"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</button><button class="vl vl-alt" onclick="copyLnk('${url}')"><i class="fa-solid fa-copy"></i> Copy</button></div></div>
-    <div class="vc"><h4><i class="fa-solid fa-box-archive" style="color:var(--blue)"></i> Wayback Machine</h4><p>Check for archived version.</p><div class="vbtns"><button class="vl" onclick="openLnk('${arc}')"><i class="fa-solid fa-clock-rotate-left"></i> Check Archive</button></div></div>
-    <div class="vc"><h4><i class="fa-brands fa-google" style="color:var(--yellow)"></i> Google Cache</h4><p>View cached version if available.</p><div class="vbtns"><button class="vl" onclick="openLnk('${gc}')"><i class="fa-solid fa-magnifying-glass"></i> Open Cache</button></div></div>
-    <div class="vc" style="border-color:rgba(52,211,153,0.2)"><h4 style="color:var(--green)"><i class="fa-solid fa-shield-halved"></i> Still Can't Access?</h4>
-      <ul style="font-size:0.78rem;color:var(--text-secondary);padding-left:18px;line-height:1.9;margin:6px 0"><li><strong>Change DNS</strong> to 1.1.1.1</li><li><strong>Install WARP</strong> — free one-click VPN</li><li><strong>Use ProtonVPN</strong> — unlimited free tier</li><li><strong>Use Tor Browser</strong> — maximum access</li></ul>
-      <div class="vbtns"><button class="vl" onclick="openLnk('https://protonvpn.com/free-vpn')"><i class="fa-solid fa-download"></i> ProtonVPN</button><button class="vl vl-alt" onclick="openLnk('https://www.torproject.org/download/')"><i class="fa-solid fa-user-secret"></i> Tor</button></div>
+    <div class="vc"><h4><i class="fa-solid fa-link" style="color:var(--accent)"></i> Direct Link</h4><p style="word-break:break-all;font-size:0.72rem">${esc(d)}</p><div class="vbtns"><button class="vl" onclick="oL('${url}')"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</button><button class="vl vl-a" onclick="cL('${url}')"><i class="fa-solid fa-copy"></i> Copy</button></div></div>
+    <div class="vc"><h4><i class="fa-solid fa-box-archive" style="color:var(--accent)"></i> Wayback Machine</h4><div class="vbtns"><button class="vl" onclick="oL('${arc}')"><i class="fa-solid fa-clock-rotate-left"></i> Archive</button></div></div>
+    <div class="vc"><h4><i class="fa-brands fa-google" style="color:var(--accent)"></i> Google Cache</h4><div class="vbtns"><button class="vl" onclick="oL('${gc}')"><i class="fa-solid fa-magnifying-glass"></i> Cache</button></div></div>
+    <div class="vc"><h4><i class="fa-solid fa-shield-halved" style="color:var(--green)"></i> Still blocked?</h4>
+      <ul style="font-size:0.78rem;color:var(--text-2);padding-left:18px;line-height:2;margin:6px 0"><li>Change DNS to 1.1.1.1</li><li>Install WARP</li><li>Use ProtonVPN</li><li>Use Tor Browser</li></ul>
+      <div class="vbtns"><button class="vl" onclick="oL('https://protonvpn.com/free-vpn')"><i class="fa-solid fa-download"></i> ProtonVPN</button><button class="vl vl-a" onclick="oL('https://www.torproject.org/download/')"><i class="fa-solid fa-user-secret"></i> Tor</button></div>
     </div>
   </div>`;
-  document.getElementById("modalOverlay").classList.add("active");document.body.style.overflow="hidden";
+  document.getElementById("mOv").classList.add("on");document.body.style.overflow="hidden";
 }
 
-/* ═══════ FAVORITES ═══════ */
-function togFav(id,btn){if(favorites.has(id)){favorites.delete(id);btn.classList.remove("active");toast('<i class="fa-solid fa-star"></i> Removed from favorites')}else{favorites.add(id);btn.classList.add("active");toast('<i class="fa-solid fa-star"></i> Added to favorites')}saveFavs();updateStats()}
-function saveFavs(){localStorage.setItem("ubf-fav",JSON.stringify([...favorites]))}
-function loadFavorites(){try{favorites=new Set(JSON.parse(localStorage.getItem("ubf-fav")||"[]"))}catch(e){favorites=new Set()}renderFavList()}
-function renderFavList(){
-  const el=document.getElementById("favoritesList");if(!el)return;
-  if(!favorites.size){el.innerHTML=`<div class="sp-empty"><i class="fa-regular fa-star"></i><br>No favorites yet.<br>Click <i class="fa-solid fa-star" style="color:var(--yellow);font-size:10px"></i> on any result to save it.</div>`;return}
-  el.innerHTML=[...favorites].map(id=>{const s=SOURCES.find(x=>x.id===id);if(!s)return '';return `<div class="fi-item"><i class="${s.icon}"></i><div class="fi-info"><div class="fi-name">${esc(s.name)}</div><div class="fi-type">${s.type}</div></div><button class="fi-rm" onclick="removeFav('${id}')"><i class="fa-solid fa-xmark"></i></button></div>`}).join("");
+/* === FAVORITES === */
+function togFav(id,btn){if(favs.has(id)){favs.delete(id);btn.classList.remove("on");toast('<i class="fa-solid fa-star"></i> Removed')}else{favs.add(id);btn.classList.add("on");toast('<i class="fa-solid fa-star"></i> Added')}saveFav();updSt()}
+function saveFav(){localStorage.setItem("ubf-fav",JSON.stringify([...favs]))}
+function loadFav(){try{favs=new Set(JSON.parse(localStorage.getItem("ubf-fav")||"[]"))}catch(e){favs=new Set()}renFavL()}
+function renFavL(){
+  const e=document.getElementById("fList");if(!e)return;
+  if(!favs.size){e.innerHTML=`<div class="sp-e"><i class="fa-regular fa-star"></i><br>No favorites yet.</div>`;return}
+  e.innerHTML=[...favs].map(id=>{const s=S.find(x=>x.id===id);if(!s)return'';return `<div class="fi-it"><i class="${s.ic}"></i><div class="fi-inf"><div class="fi-nm">${esc(s.n)}</div><div class="fi-tp">${s.tp}</div></div><button class="fi-rm" onclick="rmFav('${id}')"><i class="fa-solid fa-xmark"></i></button></div>`}).join("");
 }
-function removeFav(id){favorites.delete(id);saveFavs();renderFavList();updateStats();toast('<i class="fa-solid fa-star"></i> Removed from favorites')}
-function clearFavorites(){if(!favorites.size)return;if(!confirm("Clear all favorites?"))return;favorites.clear();saveFavs();renderFavList();updateStats();toast('<i class="fa-solid fa-trash-can"></i> All favorites cleared')}
-function toggleFavorites(){const p=document.getElementById("favoritesPanel"),o=document.getElementById("panelOverlay");p.classList.toggle("open");document.getElementById("historyPanel").classList.remove("open");o.classList.toggle("show",p.classList.contains("open"))}
+function rmFav(id){favs.delete(id);saveFav();renFavL();updSt();toast('<i class="fa-solid fa-star"></i> Removed')}
+function clrFavs(){if(!favs.size)return;if(!confirm("Clear all favorites?"))return;favs.clear();saveFav();renFavL();updSt();toast('<i class="fa-solid fa-trash-can"></i> Favorites cleared')}
+function togFavP(){const p=document.getElementById("fPnl"),o=document.getElementById("pOv");p.classList.toggle("open");document.getElementById("hPnl").classList.remove("open");o.classList.toggle("show",p.classList.contains("open"))}
 
-/* ═══════ HISTORY ═══════ */
-function addHistory(q,c){history.unshift({q,c,t:Date.now()});if(history.length>50)history.pop();saveHist();renderHistList()}
-function saveHist(){localStorage.setItem("ubf-h",JSON.stringify(history))}
-function loadHistory(){try{history=JSON.parse(localStorage.getItem("ubf-h")||"[]")}catch(e){history=[]}renderHistList()}
-function renderHistList(){
-  const el=document.getElementById("historyList");if(!el)return;
-  if(!history.length){el.innerHTML=`<div class="sp-empty"><i class="fa-regular fa-clock"></i><br>No search history yet.<br>Your searches will appear here.</div>`;return}
-  el.innerHTML=history.map((h,i)=>{const d=new Date(h.t).toLocaleString();return `<div class="hi" onclick="reSearch('${esc(h.q).replace(/'/g,"\\'")}')"><div class="hi-q"><i class="fa-solid fa-magnifying-glass"></i> ${esc(h.q)}</div><div class="hi-m">${h.c} sources · ${d}</div></div>`}).join("");
+/* === HISTORY === */
+function addH(q,c){hist.unshift({q,c,t:Date.now()});if(hist.length>50)hist.pop();saveH();renHL()}
+function saveH(){localStorage.setItem("ubf-h",JSON.stringify(hist))}
+function loadHist(){try{hist=JSON.parse(localStorage.getItem("ubf-h")||"[]")}catch(e){hist=[]}renHL()}
+function renHL(){
+  const e=document.getElementById("hList");if(!e)return;
+  if(!hist.length){e.innerHTML=`<div class="sp-e"><i class="fa-regular fa-clock"></i><br>No history yet.</div>`;return}
+  e.innerHTML=hist.map(h=>{const d=new Date(h.t).toLocaleString();return `<div class="hi" onclick="reSr('${esc(h.q).replace(/'/g,"\\'")}')"><div class="hi-q"><i class="fa-solid fa-magnifying-glass"></i> ${esc(h.q)}</div><div class="hi-m">${h.c} sources · ${d}</div></div>`}).join("");
 }
-function reSearch(q){document.getElementById("titleInput").value=q;document.getElementById("authorInput").value="";document.getElementById("isbnInput").value="";closeAllPanels();performSearch()}
-function clearHistory(){if(!history.length)return;if(!confirm("Clear all search history?"))return;history=[];saveHist();renderHistList();toast('<i class="fa-solid fa-trash-can"></i> History cleared')}
-function toggleHistory(){const p=document.getElementById("historyPanel"),o=document.getElementById("panelOverlay");p.classList.toggle("open");document.getElementById("favoritesPanel").classList.remove("open");o.classList.toggle("show",p.classList.contains("open"))}
-function closeAllPanels(){document.getElementById("historyPanel").classList.remove("open");document.getElementById("favoritesPanel").classList.remove("open");document.getElementById("panelOverlay").classList.remove("show")}
+function reSr(q){document.getElementById("tI").value=q;document.getElementById("aI").value="";document.getElementById("iI").value="";closeP();doSearch()}
+function clrHist(){if(!hist.length)return;if(!confirm("Clear all history?"))return;hist=[];saveH();renHL();toast('<i class="fa-solid fa-trash-can"></i> History cleared')}
+function togHistP(){const p=document.getElementById("hPnl"),o=document.getElementById("pOv");p.classList.toggle("open");document.getElementById("fPnl").classList.remove("open");o.classList.toggle("show",p.classList.contains("open"))}
+function closeP(){document.getElementById("hPnl").classList.remove("open");document.getElementById("fPnl").classList.remove("open");document.getElementById("pOv").classList.remove("show")}
 
-/* ═══════ STATS ═══════ */
-function updateStats(){const e1=document.getElementById("statSources"),e2=document.getElementById("statSearches"),e3=document.getElementById("statFavs");if(e1)e1.textContent=SOURCES.length;if(e2)e2.textContent=searchCount;if(e3)e3.textContent=favorites.size}
+/* === STATS === */
+function updSt(){const a=document.getElementById("sS"),b=document.getElementById("sSe"),c=document.getElementById("sFa");if(a)a.textContent=S.length;if(b)b.textContent=sc;if(c)c.textContent=favs.size}
 
-/* ═══════ MODALS ═══════ */
-function openModal(t){const m=document.getElementById("mainModal");if(t==="sources")renderSrcModal(m);else if(t==="vpn")renderVPNModal(m);else if(t==="dns")renderDNSModal(m);else if(t==="troubleshoot")renderTSModal(m);document.getElementById("modalOverlay").classList.add("active");document.body.style.overflow="hidden"}
-function renderSrcModal(m){
-  const bm={public:{c:"b-pub",t:"Public"},search:{c:"b-sea",t:"Search Only"},restricted:{c:"b-res",t:"Restricted"},tool:{c:"b-tool",t:"Tool"},guide:{c:"b-guide",t:"Guide"}};
-  let h=`<h2><i class="fa-solid fa-circle-info"></i> Source Directory (${SOURCES.length})<button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button></h2><p style="color:var(--text-secondary);font-size:0.82rem;margin-bottom:14px">Complete list of all available platforms with access details.</p>`;
-  SOURCES.forEach(s=>{const b=bm[s.type]||bm.public;h+=`<div class="msi"><h4><i class="${s.icon}" style="color:var(--accent)"></i> ${esc(s.name)} <span class="badge-sm ${b.c}" style="margin-left:4px">${b.t}</span></h4><p>${esc(s.desc)}</p>${s.notice?`<p style="color:var(--orange);margin-top:3px;font-size:0.74rem"><i class="fa-solid fa-triangle-exclamation" style="font-size:10px"></i> ${esc(s.notice)}</p>`:""}${s.mirrors&&s.mirrors.length?`<p style="color:var(--cyan);font-size:0.72rem;margin-top:2px"><i class="fa-solid fa-clone" style="font-size:10px"></i> ${s.mirrors.length} mirror(s) available</p>`:""}</div>`});
+/* === MODALS === */
+function openM(t){const m=document.getElementById("mM");if(t==="sources")rSrcM(m);else if(t==="vpn")rVpnM(m);else if(t==="dns")rDnsM(m);else if(t==="ts")rTsM(m);document.getElementById("mOv").classList.add("on");document.body.style.overflow="hidden"}
+function rSrcM(m){
+  const bm={public:{c:"b-pub",t:"Public"},search:{c:"b-sea",t:"Search"},restricted:{c:"b-res",t:"Restricted"},tool:{c:"b-tool",t:"Tool"},guide:{c:"b-guide",t:"Guide"}};
+  let h=`<h2><i class="fa-solid fa-circle-info"></i> All Sources (${S.length})<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2>`;
+  S.forEach(s=>{const b=bm[s.tp]||bm.public;h+=`<div class="msi"><h4><i class="${s.ic}"></i> ${esc(s.n)} <span class="bsm ${b.c}">${b.t}</span></h4><p>${esc(s.d)}</p>${s.nt?`<p style="color:var(--orange);font-size:0.72rem;margin-top:3px"><i class="fa-solid fa-triangle-exclamation" style="font-size:9px"></i> ${esc(s.nt)}</p>`:""}${s.mr&&s.mr.length?`<p style="color:var(--accent);font-size:0.7rem;margin-top:2px"><i class="fa-solid fa-clone" style="font-size:9px"></i> ${s.mr.length} mirror(s)</p>`:""}</div>`});
   m.innerHTML=h;
 }
-function renderVPNModal(m){
-  m.innerHTML=`<h2><i class="fa-solid fa-shield-halved"></i> VPN & Access Guide<button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button></h2>
-  <p style="color:var(--text-secondary);font-size:0.82rem;margin-bottom:14px">Follow these steps to access ALL sources without restrictions.</p>
-  <div class="modal-tabs">
-    <button class="modal-tab active" onclick="swTab(this,'tv')"><i class="fa-solid fa-shield-halved"></i> VPN</button>
-    <button class="modal-tab" onclick="swTab(this,'td')"><i class="fa-solid fa-globe"></i> DNS</button>
-    <button class="modal-tab" onclick="swTab(this,'tt')"><i class="fa-solid fa-user-secret"></i> Tor</button>
-    <button class="modal-tab" onclick="swTab(this,'tp')"><i class="fa-solid fa-lightbulb"></i> Tips</button>
+function rVpnM(m){
+  m.innerHTML=`<h2><i class="fa-solid fa-shield-halved"></i> VPN & Access<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2>
+  <div class="m-tabs">
+    <button class="m-tab on" onclick="swT(this,'tv')"><i class="fa-solid fa-shield-halved"></i> VPN</button>
+    <button class="m-tab" onclick="swT(this,'td')"><i class="fa-solid fa-globe"></i> DNS</button>
+    <button class="m-tab" onclick="swT(this,'tt')"><i class="fa-solid fa-user-secret"></i> Tor</button>
+    <button class="m-tab" onclick="swT(this,'tp')"><i class="fa-solid fa-lightbulb"></i> Tips</button>
   </div>
-  <div class="mtc active" id="tv">
-    <h3 style="font-size:0.9rem;margin-bottom:10px;color:var(--green)"><i class="fa-solid fa-lock-open"></i> Free VPN Options</h3>
-    <div class="vc"><h4><i class="fa-solid fa-shield" style="color:var(--green)"></i> ProtonVPN — Best Free</h4><p>Unlimited data, no ads, no logs. Built by CERN scientists.</p><div class="vtags"><span class="vtag">Unlimited</span><span class="vtag">No Logs</span><span class="vtag">No Ads</span></div><div class="vbtns"><button class="vl" onclick="openLnk('https://protonvpn.com/free-vpn')"><i class="fa-solid fa-download"></i> Get Free</button><button class="vl vl-alt" onclick="openLnk('https://protonvpn.com/download')"><i class="fa-solid fa-display"></i> All Platforms</button></div>
-      <div class="vss"><h4><i class="fa-solid fa-list-ol"></i> Setup:</h4><div class="vs"><span class="vsn">1</span><span class="vst">Go to <strong>protonvpn.com/free-vpn</strong></span></div><div class="vs"><span class="vsn">2</span><span class="vst">Create free account with email</span></div><div class="vs"><span class="vsn">3</span><span class="vst">Download for your device</span></div><div class="vs"><span class="vsn">4</span><span class="vst">Install, sign in, click <strong>"Quick Connect"</strong></span></div></div>
-    </div>
-    <div class="vc"><h4><i class="fa-solid fa-wind" style="color:var(--blue)"></i> Windscribe — 10GB Free</h4><p>10GB monthly, built-in ad blocker, 10+ countries.</p><div class="vtags"><span class="vtag">10GB/Mo</span><span class="vtag">Ad Block</span></div><div class="vbtns"><button class="vl" onclick="openLnk('https://windscribe.com/signup')"><i class="fa-solid fa-download"></i> Get Free</button></div></div>
-    <div class="vc"><h4><i class="fa-solid fa-fist-raised" style="color:var(--purple)"></i> RiseupVPN — No Signup</h4><p>100% free, no signup, no logs. Privacy collective.</p><div class="vtags"><span class="vtag">No Signup</span><span class="vtag">Free Forever</span></div><div class="vbtns"><button class="vl" onclick="openLnk('https://riseup.net/en/vpn')"><i class="fa-solid fa-download"></i> Download</button></div></div>
-    <div class="vc"><h4><i class="fa-solid fa-network-wired" style="color:var(--orange)"></i> OpenVPN + VPNGate</h4><p>Open-source VPN client with free academic configs.</p><div class="vtags"><span class="vtag">Open Source</span><span class="vtag">Manual</span></div><div class="vbtns"><button class="vl" onclick="openLnk('https://openvpn.net/community-downloads/')"><i class="fa-solid fa-download"></i> OpenVPN</button><button class="vl vl-alt" onclick="openLnk('https://www.vpngate.net/en/')"><i class="fa-solid fa-globe"></i> VPNGate</button></div>
-      <div class="vss"><h4><i class="fa-solid fa-list-ol"></i> Setup:</h4><div class="vs"><span class="vsn">1</span><span class="vst">Download <strong>OpenVPN Connect</strong></span></div><div class="vs"><span class="vsn">2</span><span class="vst">Go to <strong>vpngate.net</strong> — pick a server</span></div><div class="vs"><span class="vsn">3</span><span class="vst">Download the <strong>.ovpn</strong> config</span></div><div class="vs"><span class="vsn">4</span><span class="vst">Import into OpenVPN → <strong>Connect</strong></span></div></div>
-    </div>
-    <div class="vc"><h4><i class="fa-brands fa-cloudflare" style="color:var(--cyan)"></i> Cloudflare WARP</h4><p>One-click DNS + lightweight VPN. Works everywhere including mobile.</p><div class="vtags"><span class="vtag">Free</span><span class="vtag">One Click</span><span class="vtag">Mobile</span></div><div class="vbtns"><button class="vl" onclick="openLnk('https://1.1.1.1/')"><i class="fa-solid fa-download"></i> Get WARP</button></div></div>
+  <div class="mtc on" id="tv">
+    <div class="vc"><h4><i class="fa-solid fa-shield" style="color:var(--green)"></i> ProtonVPN</h4><p>Unlimited bandwidth, no ads, no logs.</p><div class="vtags"><span class="vtag">Unlimited</span><span class="vtag">No Logs</span></div><div class="vbtns"><button class="vl" onclick="oL('https://protonvpn.com/free-vpn')"><i class="fa-solid fa-download"></i> Get Free</button></div>
+      <div class="vss"><h4>Setup Steps</h4><div class="vs"><span class="vsn">1</span><span class="vst">Go to <strong>protonvpn.com</strong></span></div><div class="vs"><span class="vsn">2</span><span class="vst">Create free account</span></div><div class="vs"><span class="vsn">3</span><span class="vst">Download & install</span></div><div class="vs"><span class="vsn">4</span><span class="vst">Click <strong>Quick Connect</strong></span></div></div></div>
+    <div class="vc"><h4><i class="fa-solid fa-wind" style="color:var(--accent)"></i> Windscribe</h4><p>10GB/mo free with ad blocker.</p><div class="vtags"><span class="vtag">10GB/Mo</span></div><div class="vbtns"><button class="vl" onclick="oL('https://windscribe.com/signup')"><i class="fa-solid fa-download"></i> Free</button></div></div>
+    <div class="vc"><h4><i class="fa-brands fa-cloudflare" style="color:var(--cyan)"></i> Cloudflare WARP</h4><p>One-click DNS + VPN solution.</p><div class="vtags"><span class="vtag">Free</span><span class="vtag">One Click</span></div><div class="vbtns"><button class="vl" onclick="oL('https://1.1.1.1/')"><i class="fa-solid fa-download"></i> WARP</button></div></div>
   </div>
   <div class="mtc" id="td">
-    <h3 style="font-size:0.9rem;margin-bottom:10px;color:var(--yellow)"><i class="fa-solid fa-globe"></i> Change DNS to Bypass ISP Blocks</h3>
-    <p style="font-size:0.82rem;color:var(--text-secondary);margin-bottom:12px">Fastest way to unblock sites — no software needed.</p>
-    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:7px;margin-bottom:12px">
-      <div class="dns-item" onclick="copyTxt('1.1.1.1')"><strong>Cloudflare</strong><code>1.1.1.1</code></div>
-      <div class="dns-item" onclick="copyTxt('8.8.8.8')"><strong>Google</strong><code>8.8.8.8</code></div>
-      <div class="dns-item" onclick="copyTxt('9.9.9.9')"><strong>Quad9</strong><code>9.9.9.9</code></div>
-      <div class="dns-item" onclick="copyTxt('208.67.222.222')"><strong>OpenDNS</strong><code>208.67.222.222</code></div>
-      <div class="dns-item" onclick="copyTxt('94.140.14.14')"><strong>AdGuard</strong><code>94.140.14.14</code></div>
-      <div class="dns-item" onclick="copyTxt('76.76.2.0')"><strong>ControlD</strong><code>76.76.2.0</code></div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(120px,100%),1fr));gap:6px;margin-bottom:12px">
+      <div class="dns-i" onclick="cTxt('1.1.1.1')"><strong>Cloudflare</strong><code>1.1.1.1</code></div>
+      <div class="dns-i" onclick="cTxt('8.8.8.8')"><strong>Google</strong><code>8.8.8.8</code></div>
+      <div class="dns-i" onclick="cTxt('9.9.9.9')"><strong>Quad9</strong><code>9.9.9.9</code></div>
+      <div class="dns-i" onclick="cTxt('208.67.222.222')"><strong>OpenDNS</strong><code>208.67.222.222</code></div>
+      <div class="dns-i" onclick="cTxt('94.140.14.14')"><strong>AdGuard</strong><code>94.140.14.14</code></div>
+      <div class="dns-i" onclick="cTxt('76.76.2.0')"><strong>ControlD</strong><code>76.76.2.0</code></div>
     </div>
-    <div class="vc"><h4><i class="fa-solid fa-desktop" style="color:var(--cyan)"></i> How to Change DNS</h4>
-      <div class="vss"><h4>Windows:</h4><div class="vs"><span class="vsn">1</span><span class="vst"><strong>Settings → Network → Change adapter options</strong></span></div><div class="vs"><span class="vsn">2</span><span class="vst">Right-click → <strong>Properties → TCP/IPv4</strong></span></div><div class="vs"><span class="vsn">3</span><span class="vst">Enter <strong>1.1.1.1</strong> and <strong>1.0.0.1</strong></span></div></div>
-      <div class="vss" style="margin-top:6px"><h4>Android:</h4><div class="vs"><span class="vsn">1</span><span class="vst"><strong>Settings → Network → Private DNS</strong></span></div><div class="vs"><span class="vsn">2</span><span class="vst">Enter: <strong>one.one.one.one</strong></span></div></div>
-      <div class="vss" style="margin-top:6px"><h4>iPhone:</h4><div class="vs"><span class="vsn">1</span><span class="vst"><strong>Settings → Wi-Fi → (i) → Configure DNS → Manual</strong></span></div><div class="vs"><span class="vsn">2</span><span class="vst">Add <strong>1.1.1.1</strong> and <strong>1.0.0.1</strong></span></div></div>
+    <div class="vc"><h4><i class="fa-solid fa-desktop" style="color:var(--accent)"></i> How to Change DNS</h4>
+      <div class="vss"><h4>Windows</h4><div class="vs"><span class="vsn">1</span><span class="vst"><strong>Settings → Network → Adapter</strong></span></div><div class="vs"><span class="vsn">2</span><span class="vst"><strong>Properties → TCP/IPv4</strong></span></div><div class="vs"><span class="vsn">3</span><span class="vst">Enter <strong>1.1.1.1</strong> & <strong>1.0.0.1</strong></span></div></div>
+      <div class="vss" style="margin-top:6px"><h4>Android</h4><div class="vs"><span class="vsn">1</span><span class="vst"><strong>Settings → Private DNS</strong></span></div><div class="vs"><span class="vsn">2</span><span class="vst">Enter <strong>one.one.one.one</strong></span></div></div>
+      <div class="vss" style="margin-top:6px"><h4>iOS</h4><div class="vs"><span class="vsn">1</span><span class="vst"><strong>Wi-Fi → (i) → DNS → Manual</strong></span></div><div class="vs"><span class="vsn">2</span><span class="vst">Add <strong>1.1.1.1</strong></span></div></div>
     </div>
   </div>
   <div class="mtc" id="tt">
-    <h3 style="font-size:0.9rem;margin-bottom:10px;color:var(--pink)"><i class="fa-solid fa-user-secret"></i> Tor Browser — Maximum Access</h3>
-    <div class="vc"><h4><i class="fa-solid fa-user-secret" style="color:var(--pink)"></i> Tor Browser</h4><p>Encrypted routing. Access .onion sites and bypass all blocks.</p><div class="vtags"><span class="vtag">Free</span><span class="vtag">Anonymous</span><span class="vtag">.onion</span></div><div class="vbtns"><button class="vl" onclick="openLnk('https://www.torproject.org/download/')"><i class="fa-solid fa-download"></i> Download Tor</button></div>
-      <div class="vss"><h4><i class="fa-solid fa-list-ol"></i> Setup:</h4><div class="vs"><span class="vsn">1</span><span class="vst">Download from <strong>torproject.org</strong></span></div><div class="vs"><span class="vsn">2</span><span class="vst">Install like a normal browser</span></div><div class="vs"><span class="vsn">3</span><span class="vst">Open and click <strong>"Connect"</strong></span></div><div class="vs"><span class="vsn">4</span><span class="vst">If blocked: <strong>Configure → select bridge</strong></span></div></div>
-    </div>
-    <div class="vc"><h4><i class="fa-solid fa-network-wired" style="color:var(--cyan)"></i> I2P Network</h4><p>For "The Free Book Library" source. Separate anonymity network.</p><div class="vbtns"><button class="vl" onclick="openLnk('https://geti2p.net/en/download')"><i class="fa-solid fa-download"></i> Get I2P</button></div></div>
+    <div class="vc"><h4><i class="fa-solid fa-user-secret" style="color:var(--accent)"></i> Tor Browser</h4><p>Maximum anonymity and access to blocked sites.</p><div class="vtags"><span class="vtag">Free</span><span class="vtag">Anonymous</span></div><div class="vbtns"><button class="vl" onclick="oL('https://www.torproject.org/download/')"><i class="fa-solid fa-download"></i> Download Tor</button></div></div>
+    <div class="vc"><h4><i class="fa-solid fa-network-wired" style="color:var(--accent)"></i> I2P Network</h4><p>Required for The Free Book Library.</p><div class="vbtns"><button class="vl" onclick="oL('https://geti2p.net/en/download')"><i class="fa-solid fa-download"></i> Get I2P</button></div></div>
   </div>
   <div class="mtc" id="tp">
-    <h3 style="font-size:0.9rem;margin-bottom:10px;color:var(--cyan)"><i class="fa-solid fa-lightbulb"></i> Access Priority Stack</h3>
-    <div class="vc"><div class="vss"><div class="vs"><span class="vsn">1</span><span class="vst"><strong>Change DNS</strong> to 1.1.1.1 — fixes ~60% of blocks</span></div><div class="vs"><span class="vsn">2</span><span class="vst"><strong>Install WARP</strong> — fixes ~80%</span></div><div class="vs"><span class="vsn">3</span><span class="vst"><strong>ProtonVPN Free</strong> — fixes ~95%</span></div><div class="vs"><span class="vsn">4</span><span class="vst"><strong>Tor Browser</strong> — fixes ~99%</span></div></div></div>
-    <div class="vc"><h4><i class="fa-solid fa-mobile-screen" style="color:var(--green)"></i> Mobile Quick Fix</h4><p>Android: Install <strong>1.1.1.1 WARP</strong> app. iOS: Use <strong>ProtonVPN</strong> from App Store.</p><div class="vbtns" style="margin-top:4px"><button class="vl" onclick="openLnk('https://apps.apple.com/app/id1423538627')"><i class="fa-brands fa-apple"></i> iOS WARP</button><button class="vl vl-alt" onclick="openLnk('https://play.google.com/store/apps/details?id=com.cloudflare.onedotonedotonedotone')"><i class="fa-brands fa-google-play"></i> Android</button></div></div>
-    <div class="vc"><h4><i class="fa-solid fa-clone" style="color:var(--cyan)"></i> Mirror Strategy</h4><p><span class="ml-dot dot-g" style="display:inline-block;vertical-align:middle"></span> Green = likely working · <span class="ml-dot dot-y" style="display:inline-block;vertical-align:middle"></span> Yellow = maybe · <span class="ml-dot dot-o" style="display:inline-block;vertical-align:middle"></span> Orange = needs VPN</p></div>
-    <div class="vc"><h4><i class="fa-brands fa-telegram" style="color:var(--cyan)"></i> Need Help?</h4><p>Contact the creator for any access issues.</p><div class="vbtns" style="margin-top:4px"><a href="https://t.me/Owaisusuf" target="_blank" class="vl" style="text-decoration:none"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></div></div>
+    <div class="vc"><h4><i class="fa-solid fa-list-ol" style="color:var(--accent)"></i> Access Priority</h4><div class="vss"><div class="vs"><span class="vsn">1</span><span class="vst"><strong>Change DNS</strong> — fixes ~60%</span></div><div class="vs"><span class="vsn">2</span><span class="vst"><strong>Install WARP</strong> — fixes ~80%</span></div><div class="vs"><span class="vsn">3</span><span class="vst"><strong>ProtonVPN</strong> — fixes ~95%</span></div><div class="vs"><span class="vsn">4</span><span class="vst"><strong>Tor Browser</strong> — fixes ~99%</span></div></div></div>
+    <div class="vc"><h4><i class="fa-brands fa-telegram" style="color:var(--accent)"></i> Need Help?</h4><p>Contact the creator directly.</p><div class="vbtns"><a href="https://t.me/Owaisusuf" target="_blank" class="vl" style="text-decoration:none"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></div></div>
   </div>`;
 }
-function renderDNSModal(m){m.innerHTML=`<h2><i class="fa-solid fa-globe"></i> Quick DNS Setup<button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button></h2><p style="color:var(--text-secondary);font-size:0.82rem;margin-bottom:12px">Change DNS to bypass ISP blocks instantly.</p><div class="vc"><h4><i class="fa-brands fa-cloudflare" style="color:var(--cyan)"></i> Easiest: Install WARP</h4><p>One-click DNS + VPN.</p><div class="vbtns"><button class="vl" onclick="openLnk('https://1.1.1.1/')"><i class="fa-solid fa-download"></i> Get WARP</button></div></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:7px;margin-top:10px"><div class="dns-item" onclick="copyTxt('1.1.1.1')"><strong>Cloudflare</strong><code>1.1.1.1</code></div><div class="dns-item" onclick="copyTxt('8.8.8.8')"><strong>Google</strong><code>8.8.8.8</code></div><div class="dns-item" onclick="copyTxt('9.9.9.9')"><strong>Quad9</strong><code>9.9.9.9</code></div><div class="dns-item" onclick="copyTxt('208.67.222.222')"><strong>OpenDNS</strong><code>208.67.222.222</code></div></div>`}
-function renderTSModal(m){m.innerHTML=`<h2><i class="fa-solid fa-wrench"></i> Troubleshooting<button class="modal-close" onclick="closeModal()"><i class="fa-solid fa-xmark"></i></button></h2>
-  <div class="ts"><h4 style="color:var(--red)"><i class="fa-solid fa-ban"></i> "This site can't be reached"</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i>ISP blocking. <strong>Change DNS</strong> to 1.1.1.1 or use VPN.</li><li><i class="fa-solid fa-chevron-right"></i>Try a <strong>mirror link</strong> from the <i class="fa-solid fa-clone"></i> button.</li><li><i class="fa-solid fa-chevron-right"></i>Try <strong>Alt Access</strong> for Wayback/Google Cache.</li></ul></div>
-  <div class="ts"><h4 style="color:var(--orange)"><i class="fa-solid fa-lock"></i> SSL Certificate Error</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i>Check your system <strong>date/time</strong>.</li><li><i class="fa-solid fa-chevron-right"></i>Clear browser cache and retry.</li><li><i class="fa-solid fa-chevron-right"></i>Try a different mirror.</li></ul></div>
-  <div class="ts"><h4 style="color:var(--yellow)"><i class="fa-solid fa-hourglass-half"></i> Site loads but search fails</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i>Site may be overloaded. Wait and retry.</li><li><i class="fa-solid fa-chevron-right"></i>Ensure <strong>JavaScript is enabled</strong>.</li></ul></div>
-  <div class="ts"><h4 style="color:var(--pink)"><i class="fa-solid fa-user-secret"></i> .onion links don't work</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i>Only work in <strong>Tor Browser</strong>.</li></ul></div>
-  <div class="ts"><h4 style="color:var(--blue)"><i class="fa-solid fa-window-maximize"></i> Pop-ups blocked</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i>Click blocked popup icon in address bar → <strong>"Always allow"</strong></li></ul></div>
-  <div class="ts"><h4 style="color:var(--cyan)"><i class="fa-brands fa-telegram"></i> Still stuck?</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i>Contact <a href="https://t.me/Owaisusuf" target="_blank"><strong>@Owaisusuf</strong></a> on Telegram for help.</li></ul></div>`}
+function rDnsM(m){m.innerHTML=`<h2><i class="fa-solid fa-globe"></i> Quick DNS<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2><div class="vc"><h4><i class="fa-brands fa-cloudflare" style="color:var(--accent)"></i> Cloudflare WARP</h4><p>Easiest one-click solution.</p><div class="vbtns"><button class="vl" onclick="oL('https://1.1.1.1/')"><i class="fa-solid fa-download"></i> Get WARP</button></div></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(min(120px,100%),1fr));gap:6px;margin-top:10px"><div class="dns-i" onclick="cTxt('1.1.1.1')"><strong>Cloudflare</strong><code>1.1.1.1</code></div><div class="dns-i" onclick="cTxt('8.8.8.8')"><strong>Google</strong><code>8.8.8.8</code></div><div class="dns-i" onclick="cTxt('9.9.9.9')"><strong>Quad9</strong><code>9.9.9.9</code></div></div>`}
+function rTsM(m){m.innerHTML=`<h2><i class="fa-solid fa-wrench"></i> Troubleshoot<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2>
+  <div class="ts"><h4 style="color:var(--red)"><i class="fa-solid fa-ban"></i> Can't reach site</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i><strong>Change DNS</strong> to 1.1.1.1</li><li><i class="fa-solid fa-chevron-right"></i>Try a <strong>mirror link</strong></li><li><i class="fa-solid fa-chevron-right"></i>Use <strong>Alt Access</strong> button</li></ul></div>
+  <div class="ts"><h4 style="color:var(--orange)"><i class="fa-solid fa-lock"></i> SSL Error</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i>Check your <strong>date & time</strong></li><li><i class="fa-solid fa-chevron-right"></i>Clear browser cache</li></ul></div>
+  <div class="ts"><h4 style="color:var(--accent)"><i class="fa-solid fa-window-maximize"></i> Popups blocked</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i>Allow popups for this site</li></ul></div>
+  <div class="ts"><h4 style="color:var(--accent)"><i class="fa-brands fa-telegram"></i> Need Help?</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i><a href="https://t.me/Owaisusuf" target="_blank"><strong>Contact @Owaisusuf</strong></a></li></ul></div>`}
 
-function swTab(btn,id){btn.closest(".modal").querySelectorAll(".modal-tab").forEach(t=>t.classList.remove("active"));btn.closest(".modal").querySelectorAll(".mtc").forEach(c=>c.classList.remove("active"));btn.classList.add("active");document.getElementById(id).classList.add("active")}
-function closeModal(){document.getElementById("modalOverlay").classList.remove("active");document.body.style.overflow=""}
-function closeModalOut(e){if(e.target===document.getElementById("modalOverlay"))closeModal()}
+function swT(b,id){b.closest(".modal").querySelectorAll(".m-tab").forEach(t=>t.classList.remove("on"));b.closest(".modal").querySelectorAll(".mtc").forEach(c=>c.classList.remove("on"));b.classList.add("on");document.getElementById(id).classList.add("on")}
+function clsM(){document.getElementById("mOv").classList.remove("on");document.body.style.overflow=""}
+function mClose(e){if(e.target===document.getElementById("mOv"))clsM()}
 
-/* ═══════ TOAST ═══════ */
-function toast(msg){const c=document.getElementById("toastC"),t=document.createElement("div");t.className="toast";t.innerHTML=msg;c.appendChild(t);setTimeout(()=>{t.style.transition="opacity 0.3s";t.style.opacity="0";setTimeout(()=>t.remove(),300)},3200)}
+/* === TOAST === */
+function toast(m){const c=document.getElementById("tC"),t=document.createElement("div");t.className="tst";t.innerHTML=m;c.appendChild(t);setTimeout(()=>{t.style.transition="opacity 0.4s,transform 0.4s";t.style.opacity="0";t.style.transform="translateY(8px) scale(0.95)";setTimeout(()=>t.remove(),400)},3000)}
 
-/* ═══════ KEYBOARD ═══════ */
+/* === KEYBOARD === */
 document.addEventListener("keydown",e=>{
-  if(e.key==="Enter"&&!e.target.closest(".modal")&&!e.target.closest(".login-overlay")&&document.getElementById("appWrapper").classList.contains("visible"))performSearch();
-  if(e.key==="Escape"){closeModal();closeAllPanels()}
+  if(e.key==="Enter"&&!e.target.closest(".modal")&&!e.target.closest(".login-overlay")&&document.getElementById("app").classList.contains("on"))doSearch();
+  if(e.key==="Escape"){clsM();closeP();closeMobMenu()}
 });
 
-/* ═══════ INIT ═══════ */
-renderFilters();checkSession();
+/* === RESIZE — auto close mobile menu on desktop === */
+let rto;
+window.addEventListener("resize",()=>{clearTimeout(rto);rto=setTimeout(()=>{if(window.innerWidth>768)closeMobMenu()},150)});
+
+/* === INIT === */
+renderF();chkS();
 </script>
 </body>
 </html>
