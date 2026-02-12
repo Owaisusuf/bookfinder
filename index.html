@@ -21,7 +21,6 @@
   --tr:.3s cubic-bezier(.4,0,.2,1);--tr-spring:.5s cubic-bezier(.25,.46,.45,.94);
   --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
 }
-
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
 body{font-family:var(--font);background:var(--bg-0);color:var(--text-1);min-height:100vh;min-height:100dvh;overflow-x:hidden;line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased}
@@ -85,13 +84,15 @@ img{max-width:100%;height:auto}
 .ib{width:36px;height:36px;border:1px solid var(--border);border-radius:var(--r-xs);color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:13px;transition:var(--tr);flex-shrink:0;text-decoration:none}
 .ib:hover{background:var(--bg-3);color:var(--text-0);border-color:var(--border-h)}
 .ib.dng:hover{color:var(--red);border-color:rgba(255,69,58,.2)}
+.ib.warp-btn{border-color:rgba(41,151,255,.2);color:var(--accent)}
+.ib.warp-btn:hover{background:var(--accent-dim);border-color:var(--accent)}
 .tb-desk{display:flex;align-items:center;gap:6px}
 
 /* ===== HAMBURGER ===== */
 .hamburger{display:none;width:38px;height:38px;border:1px solid var(--border);border-radius:var(--r-xs);color:var(--text-1);align-items:center;justify-content:center;font-size:17px;flex-shrink:0;transition:var(--tr);background:transparent}
 .hamburger:hover{background:var(--bg-3)}
 
-/* ===== MOBILE OVERLAY + MENU ===== */
+/* ===== MOBILE MENU ===== */
 .mob-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
 .mob-overlay.open{opacity:1;visibility:visible}
 .mob-menu{position:fixed;top:0;right:0;bottom:0;width:280px;max-width:82vw;background:var(--bg-1);border-left:1px solid var(--border);z-index:510;padding:20px;display:flex;flex-direction:column;gap:6px;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);overflow-y:auto;-webkit-overflow-scrolling:touch}
@@ -107,6 +108,8 @@ img{max-width:100%;height:auto}
 .mm-item i{width:22px;text-align:center;color:var(--accent);font-size:15px;flex-shrink:0}
 .mm-item.dng{color:var(--red)}
 .mm-item.dng i{color:var(--red)}
+.mm-item.warp-m{color:var(--cyan)}
+.mm-item.warp-m i{color:var(--cyan)}
 
 /* ===== CONTAINER ===== */
 .ctr{max-width:1100px;margin:0 auto;padding:0 20px}
@@ -120,6 +123,29 @@ img{max-width:100%;height:auto}
 .hero .qt{font-style:italic;color:var(--accent);font-size:.88rem;font-weight:500;transition:opacity .4s;word-break:break-word}
 .hero .cred{font-size:.78rem;color:var(--text-3)}
 .hero .cred a{color:var(--accent);font-weight:600}
+
+/* ===== DNS PROTECTION BANNER ===== */
+.dns-banner{background:linear-gradient(135deg,rgba(41,151,255,.08),rgba(100,210,255,.05));border:1px solid rgba(41,151,255,.12);border-radius:var(--r);padding:24px;margin:0 0 22px;position:relative;overflow:hidden}
+.dns-banner.dismissed{display:none}
+.dns-b-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}
+.dns-b-head h3{font-size:1rem;font-weight:700;color:var(--text-0);display:flex;align-items:center;gap:8px}
+.dns-b-head h3 i{color:var(--cyan);font-size:16px}
+.dns-b-head .dns-status{font-size:.72rem;padding:5px 12px;border-radius:20px;font-weight:700;display:flex;align-items:center;gap:5px}
+.dns-status.active{background:var(--green-dim);color:var(--green)}
+.dns-status.inactive{background:var(--orange-dim);color:var(--orange)}
+.dns-b-dismiss{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:8px;border:1px solid var(--border);color:var(--text-3);display:flex;align-items:center;justify-content:center;font-size:11px;transition:var(--tr)}
+.dns-b-dismiss:hover{background:var(--red-dim);color:var(--red);border-color:rgba(255,69,58,.2)}
+.dns-b-body{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+.dns-card{background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px;cursor:pointer;transition:var(--tr);text-align:center}
+.dns-card:hover{border-color:var(--accent);background:var(--bg-4);transform:translateY(-1px)}
+.dns-card:active{transform:scale(.98)}
+.dns-card .dc-icon{font-size:20px;margin-bottom:6px;color:var(--accent)}
+.dns-card h4{font-size:.82rem;font-weight:700;color:var(--text-0);margin-bottom:2px}
+.dns-card code{font-size:.82rem;color:var(--cyan);font-weight:700;font-family:var(--font)}
+.dns-card p{font-size:.68rem;color:var(--text-3);margin-top:4px}
+.dns-b-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.dns-b-foot{font-size:.72rem;color:var(--text-3);display:flex;align-items:center;gap:5px}
+.dns-b-foot i{color:var(--accent);font-size:10px}
 
 /* ===== STATS ===== */
 .stats{display:flex;justify-content:center;gap:8px;margin:0 0 22px;flex-wrap:wrap}
@@ -146,6 +172,8 @@ img{max-width:100%;height:auto}
 .btn-s:hover{border-color:var(--border-h);background:var(--bg-4)}
 .btn-g{background:var(--green);color:#fff}
 .btn-sm{padding:8px 14px;font-size:.78rem}
+.btn-warp{background:rgba(100,210,255,.12);color:var(--cyan);border:1px solid rgba(100,210,255,.15)}
+.btn-warp:hover{background:rgba(100,210,255,.2);border-color:rgba(100,210,255,.3)}
 
 /* ACCESS BANNER */
 .abanner{background:var(--orange-dim);border:1px solid rgba(255,159,10,.06);border-radius:var(--r-md);padding:18px 20px;margin-top:18px;display:flex;gap:14px;align-items:flex-start}
@@ -180,8 +208,9 @@ img{max-width:100%;height:auto}
 .rhead h2 i{color:var(--accent);font-size:15px}
 .rcnt{font-size:.82rem;color:var(--text-3)}
 .rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
-.rc{background:var(--bg-1);border:1px solid var(--border);border-radius:var(--r-md);padding:22px;transition:all var(--tr-spring);animation:cardIn .4s ease both;position:relative;overflow:hidden}
+.rc{background:var(--bg-1);border:1px solid var(--border);border-radius:var(--r-md);padding:22px;transition:all var(--tr-spring);animation:cardIn .4s ease both;position:relative;overflow:visible}
 .rc:hover{border-color:var(--border-h);box-shadow:var(--shadow-card);transform:translateY(-2px)}
+.rc:has(.mlist.show){z-index:10}
 @keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 .rc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;gap:8px}
 .rc-n{font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:8px;min-width:0;color:var(--text-0);overflow:hidden}
@@ -197,19 +226,34 @@ img{max-width:100%;height:auto}
 .cb:active{transform:scale(.96)}
 .cb-o{background:var(--accent);color:#fff}
 .cb-c{background:var(--bg-3);color:var(--text-1);border:1px solid var(--border)}
-.cb-m{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(41,151,255,.08)}
+.cb-m{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(41,151,255,.15)}
+.cb-m:hover{background:rgba(41,151,255,.2);border-color:rgba(41,151,255,.25)}
 .cb-a{background:var(--green-dim);color:var(--green);border:1px solid rgba(48,209,88,.08)}
 .cb-f{background:var(--yellow-dim);color:var(--yellow);border:1px solid rgba(255,214,10,.08)}
 .cb-f.on{background:var(--yellow);color:#000}
+.cb-proxy{background:rgba(100,210,255,.1);color:var(--cyan);border:1px solid rgba(100,210,255,.1)}
+.cb-proxy:hover{background:rgba(100,210,255,.18)}
 
 /* Mirror Dropdown */
 .mdd{position:relative;display:inline-block}
-.mlist{display:none;position:absolute;bottom:calc(100% + 6px);left:0;background:var(--bg-2);border:1px solid var(--border-h);border-radius:var(--r-sm);padding:6px;min-width:220px;max-width:calc(100vw - 40px);z-index:50;box-shadow:var(--shadow-lg)}
+.mlist{display:none;position:absolute;bottom:calc(100% + 8px);left:0;background:var(--bg-1);border:1px solid var(--border-h);border-radius:var(--r-sm);padding:8px;min-width:300px;max-width:calc(100vw - 40px);z-index:999;box-shadow:0 -8px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)}
 .mlist.show{display:block}
-.ml{display:flex;align-items:center;gap:8px;padding:9px 12px;font-size:.8rem;color:var(--text-1);border-radius:var(--r-xs);transition:background var(--tr)}
-.ml:hover{background:var(--bg-4);color:var(--text-0)}
-.md{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.dg{background:var(--green)}.dy{background:var(--yellow)}.do{background:var(--orange)}
+.mlist-title{font-size:.72rem;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:1px;padding:8px 12px 10px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.mlist-title i{font-size:10px;color:var(--accent)}
+.ml{display:flex;align-items:center;gap:12px;padding:12px 14px;font-size:.86rem;color:var(--text-1);border-radius:var(--r-xs);transition:all var(--tr);text-decoration:none;border:1px solid transparent;margin:2px 0}
+.ml:hover{background:var(--bg-4);color:var(--text-0);border-color:var(--border-h);opacity:1}
+.ml-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ml-domain{font-weight:700;font-size:.88rem;color:var(--text-0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml-status{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.ml-status.s-g{color:var(--green)}
+.ml-status.s-y{color:var(--yellow)}
+.ml-status.s-o{color:var(--orange)}
+.md{width:10px;height:10px;border-radius:50%;flex-shrink:0;border:2px solid transparent}
+.dg{background:var(--green);border-color:rgba(48,209,88,.3)}
+.dy{background:var(--yellow);border-color:rgba(255,214,10,.3)}
+.do{background:var(--orange);border-color:rgba(255,159,10,.3)}
+.ml-arrow{color:var(--text-3);font-size:12px;flex-shrink:0;transition:var(--tr)}
+.ml:hover .ml-arrow{color:var(--accent);transform:translateX(2px)}
 
 /* ===== EMPTY STATE ===== */
 .empty{text-align:center;padding:52px 20px;color:var(--text-3)}
@@ -278,8 +322,8 @@ img{max-width:100%;height:auto}
 .vtags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
 .vtag{font-size:.65rem;padding:4px 10px;border-radius:6px;background:var(--green-dim);color:var(--green);font-weight:600}
 .vbtns{display:flex;gap:8px;flex-wrap:wrap}
-.vl{padding:8px 14px;border-radius:var(--r-xs);font-size:.78rem;font-weight:600;border:none;display:inline-flex;align-items:center;gap:5px;transition:var(--tr);background:var(--accent);color:#fff}
-.vl:hover{transform:scale(1.04)}
+.vl{padding:8px 14px;border-radius:var(--r-xs);font-size:.78rem;font-weight:600;border:none;display:inline-flex;align-items:center;gap:5px;transition:var(--tr);background:var(--accent);color:#fff;text-decoration:none}
+.vl:hover{transform:scale(1.04);opacity:1}
 .vl-a{background:var(--bg-3);color:var(--text-1);border:1px solid var(--border)}
 .vss{margin-top:10px;padding:14px;background:var(--bg-3);border-radius:var(--r-xs)}
 .vss h4{font-size:.8rem;margin-bottom:8px;color:var(--accent)}
@@ -318,10 +362,52 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
 @keyframes spin{to{transform:rotate(360deg)}}
 .session-t{font-variant-numeric:tabular-nums}
 
-/* ==================================
-   RESPONSIVE
-   ================================== */
+/* ===== DNS SCAN ===== */
+.scan-panel{display:none;background:var(--bg-1);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin:0 0 22px}
+.scan-panel.visible{display:block}
+.scan-panel h3{font-size:1rem;font-weight:700;color:var(--text-0);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.scan-panel h3 i{color:var(--cyan);font-size:15px}
+.scan-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.scan-head h3{margin-bottom:0}
+.scan-close{width:32px;height:32px;border-radius:var(--r-xs);border:1px solid var(--border);color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:12px;transition:var(--tr);flex-shrink:0}
+.scan-close:hover{background:var(--red-dim);color:var(--red);border-color:rgba(255,69,58,.2)}
+.scan-prog{margin-bottom:16px}
+.scan-bar-wrap{height:4px;background:var(--bg-3);border-radius:4px;overflow:hidden;margin:8px 0}
+.scan-bar{height:100%;background:var(--accent);border-radius:4px;width:0;transition:width .3s}
+.scan-stats{display:flex;gap:14px;font-size:.78rem;flex-wrap:wrap}
+.scan-stats span{display:flex;align-items:center;gap:4px}
+.scan-list{display:grid;gap:4px;max-height:400px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.scan-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:var(--r-xs);gap:10px;transition:var(--tr);border:1px solid var(--border)}
+.scan-item:hover{background:var(--bg-3);border-color:var(--border-h)}
+.scan-item-l{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.scan-item-l i{font-size:13px;color:var(--accent);flex-shrink:0}
+.scan-item-text{display:flex;flex-direction:column;min-width:0}
+.scan-domain{font-weight:700;font-size:.82rem;color:var(--text-0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scan-name{font-size:.68rem;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scan-item-r{display:flex;align-items:center;gap:6px;flex-shrink:0;flex-wrap:wrap}
+.scan-badge{font-size:.66rem;font-weight:700;padding:4px 10px;border-radius:20px;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.scan-badge.s-ok{background:var(--green-dim);color:var(--green)}
+.scan-badge.s-warn{background:var(--yellow-dim);color:var(--yellow)}
+.scan-badge.s-fail{background:var(--red-dim);color:var(--red)}
+.scan-badge.s-check{background:var(--accent-dim);color:var(--accent)}
+.scan-ip{font-size:.66rem;color:var(--text-3);font-family:'Courier New',monospace}
+.scan-proxy-btn{padding:4px 10px;border-radius:6px;font-size:.68rem;font-weight:600;background:rgba(100,210,255,.1);color:var(--cyan);border:1px solid rgba(100,210,255,.1);cursor:pointer;transition:var(--tr);white-space:nowrap}
+.scan-proxy-btn:hover{background:rgba(100,210,255,.2)}
+.scan-done{margin-top:12px;padding:12px 16px;border-radius:var(--r-xs);font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:6px}
+.scan-done.good{background:var(--green-dim);color:var(--green)}
+.scan-done.mixed{background:var(--orange-dim);color:var(--orange)}
+.scan-done.stopped{background:var(--accent-dim);color:var(--accent)}
+.btn-stop{background:var(--red);color:#fff;border:none}
+.btn-stop:hover{box-shadow:0 6px 20px rgba(255,69,58,.25);background:#e03030}
+.btn-stop:disabled{opacity:.5;cursor:not-allowed}
+.scan-head-r{display:flex;align-items:center;gap:6px}
+@media(max-width:600px){
+  .scan-panel{padding:16px}
+  .scan-item{flex-direction:column;align-items:flex-start;gap:6px}
+  .scan-item-r{width:100%;justify-content:flex-start}
+}
 
+/* ===== RESPONSIVE ===== */
 @media(max-width:768px){
   .tb-desk{display:none!important}
   .hamburger{display:flex!important}
@@ -341,8 +427,9 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
   .modal{padding:22px;border-radius:var(--r-md)}
   .modal h2{font-size:1rem}
   .stats{gap:6px}
+  .dns-banner{padding:18px}
+  .dns-b-body{grid-template-columns:1fr 1fr}
 }
-
 @media(max-width:600px){
   body{font-size:14px}
   .brow{flex-direction:column}
@@ -373,13 +460,17 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
   .disc{font-size:.7rem;padding:14px 16px}
   .fq p{font-size:.72rem}
   .fbr{font-size:.7rem}
+  .dns-b-body{grid-template-columns:1fr}
+  .dns-b-actions{flex-direction:column}
+  .dns-b-actions .btn{width:100%}
 }
-
 @media(max-width:400px){
   .ab-bt{flex-direction:column}
   .ab-bt .btn{width:100%}
   .rc-a{gap:4px}
   .cb{padding:7px 10px;font-size:.72rem;gap:3px}
+  .mlist{min-width:0;width:calc(100vw - 56px);left:auto;right:-10px;max-width:calc(100vw - 30px)}
+  .ml-domain{font-size:.78rem}
   .hero h1{font-size:1.35rem;letter-spacing:-.5px}
   .hero .qt{font-size:.78rem}
   .hero .cred{font-size:.7rem}
@@ -388,8 +479,9 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
   .login-card{padding:22px 16px}
   .l-icon{width:44px;height:44px;font-size:18px;margin-bottom:12px;border-radius:12px}
   .login-card h1{font-size:1.2rem}
+  .dns-banner{padding:14px}
+  .dns-card{padding:10px}
 }
-
 @media(max-width:320px){
   .login-card{padding:18px 14px;border-radius:16px}
   .l-icon{width:40px;height:40px;font-size:16px;margin-bottom:10px;border-radius:10px}
@@ -410,7 +502,6 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
   .ctr{padding:0 10px}
   .topbar{padding:0 10px;height:46px}
 }
-
 @media(max-height:500px) and (orientation:landscape){
   .login-overlay{align-items:flex-start;padding-top:12px}
   .login-card{max-width:480px;padding:18px 22px}
@@ -425,7 +516,6 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
   .hero{padding:16px 0 10px}
   .topbar{height:44px}
 }
-
 @media(min-width:1400px){
   .ctr{max-width:1280px}
   .rgrid{grid-template-columns:repeat(3,1fr)}
@@ -435,9 +525,8 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
   .ctr{max-width:1600px}
   .rgrid{grid-template-columns:repeat(4,1fr)}
 }
-
 @media print{
-  .topbar,.hamburger,.mob-menu,.mob-overlay,.panel-overlay,.tc,.login-overlay{display:none!important}
+  .topbar,.hamburger,.mob-menu,.mob-overlay,.panel-overlay,.tc,.login-overlay,.dns-banner{display:none!important}
   .app{display:block!important;opacity:1!important}
   body{background:#fff;color:#000}
   .rc{break-inside:avoid;border:1px solid #ddd;box-shadow:none}
@@ -460,17 +549,14 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
   <div class="login-card">
     <div class="l-icon"><i class="fa-solid fa-book-open"></i></div>
     <h1>Universal Book Finder</h1>
-    <p class="l-tag">Search 35+ Platforms Instantly</p>
+    <p class="l-tag">Search 39+ Platforms Instantly</p>
     <p class="l-qt">"You must have valid credentials provided by Owaisism"</p>
-
     <div class="l-notice">
       <i class="fa-solid fa-shield-halved"></i> <strong>Restricted Access</strong><br>
       You must have <strong>valid credentials provided by Owaisism</strong> to access this platform.<br>
       <a href="https://t.me/Owaisusuf" target="_blank" rel="noopener" class="tg-l"><i class="fa-brands fa-telegram"></i> Contact @Owaisusuf for access</a>
     </div>
-
     <div class="l-err" id="lErr"></div>
-
     <div class="l-field">
       <label><i class="fa-solid fa-user"></i> Username</label>
       <input type="text" id="lU" placeholder="Enter username" autocomplete="off" autofocus>
@@ -482,10 +568,8 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
         <button type="button" onclick="togPw()" id="pwB"><i class="fa-solid fa-eye"></i></button>
       </div>
     </div>
-
     <button class="l-btn" id="lBtn" onclick="doLogin()"><i class="fa-solid fa-right-to-bracket"></i> Access Platform</button>
     <div class="l-att" id="lAtt"></div>
-
     <div class="l-foot">
       <p>Made with <i class="fa-solid fa-heart" style="color:var(--red);font-size:9px"></i> by <strong>Owaisism</strong></p>
       <p><a href="https://t.me/Owaisusuf" target="_blank" rel="noopener" class="tg-f"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></p>
@@ -507,10 +591,11 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
     </div>
     <div class="tb-r">
       <div class="tb-desk">
+        <button class="ib warp-btn" onclick="openDnsWizard()" title="DNS Protection"><i class="fa-solid fa-shield-halved"></i></button>
         <button class="ib" onclick="togFavP()" title="Favorites"><i class="fa-solid fa-star"></i></button>
         <button class="ib" onclick="togHistP()" title="History"><i class="fa-solid fa-clock-rotate-left"></i></button>
         <button class="ib" onclick="openM('sources')" title="Sources"><i class="fa-solid fa-circle-info"></i></button>
-        <button class="ib" onclick="openM('vpn')" title="VPN"><i class="fa-solid fa-shield-halved"></i></button>
+        <button class="ib" onclick="openM('vpn')" title="VPN"><i class="fa-solid fa-globe"></i></button>
         <a href="https://t.me/Owaisusuf" target="_blank" rel="noopener" class="ib" title="@Owaisusuf"><i class="fa-brands fa-telegram"></i></a>
         <button class="ib dng" onclick="doLogout()" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
       </div>
@@ -520,16 +605,17 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
 
   <!-- MOBILE OVERLAY -->
   <div class="mob-overlay" id="mobOv" onclick="closeMobMenu()"></div>
-  <!-- MOBILE MENU -->
   <div class="mob-menu" id="mobMenu">
     <div class="mm-h">
       <h3><i class="fa-solid fa-grip"></i> Menu</h3>
       <button class="mm-close" onclick="closeMobMenu()"><i class="fa-solid fa-xmark"></i></button>
     </div>
+    <button class="mm-item warp-m" onclick="closeMobMenu();openDnsWizard()"><i class="fa-solid fa-shield-halved"></i> DNS Protection (1.1.1.1)</button>
+    <button class="mm-item warp-m" onclick="closeMobMenu();DNS.toggleScan()"><i class="fa-solid fa-satellite-dish"></i> Scan Sites (DoH Check)</button>
     <button class="mm-item" onclick="closeMobMenu();togFavP()"><i class="fa-solid fa-star"></i> Favorites</button>
     <button class="mm-item" onclick="closeMobMenu();togHistP()"><i class="fa-solid fa-clock-rotate-left"></i> History</button>
     <button class="mm-item" onclick="closeMobMenu();openM('sources')"><i class="fa-solid fa-circle-info"></i> All Sources</button>
-    <button class="mm-item" onclick="closeMobMenu();openM('vpn')"><i class="fa-solid fa-shield-halved"></i> VPN Guide</button>
+    <button class="mm-item" onclick="closeMobMenu();openM('vpn')"><i class="fa-solid fa-globe"></i> VPN Guide</button>
     <a href="https://t.me/Owaisusuf" target="_blank" rel="noopener" class="mm-item" onclick="closeMobMenu()"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a>
     <button class="mm-item dng" onclick="closeMobMenu();doLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
   </div>
@@ -539,7 +625,7 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
     <div class="ctr">
       <div class="hero-ic"><i class="fa-solid fa-book-open"></i></div>
       <h1>Universal Book Finder</h1>
-      <p class="sub">Search 35+ public book platforms from one place</p>
+      <p class="sub">Search 39+ public book platforms from one place</p>
       <div class="qt-box">
         <p class="qt" id="rQt">"Breaking the Chains — Knowledge Belongs to Everyone"</p>
       </div>
@@ -550,10 +636,72 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
   <div class="ctr">
     <!-- STATS -->
     <div class="stats">
-      <div class="st"><i class="fa-solid fa-database"></i> <span class="sv" id="sS">35</span> Sources</div>
+      <div class="st"><i class="fa-solid fa-database"></i> <span class="sv" id="sS">39</span> Sources</div>
       <div class="st"><i class="fa-solid fa-magnifying-glass"></i> <span class="sv" id="sSe">0</span> Searches</div>
       <div class="st"><i class="fa-solid fa-star"></i> <span class="sv" id="sFa">0</span> Favs</div>
+      <div class="st"><i class="fa-solid fa-shield-halved"></i> <span class="sv" id="dnsS" style="color:var(--orange)">Off</span> DNS</div>
       <div class="st"><i class="fa-solid fa-signal"></i> <span class="sv" style="color:var(--green)">Live</span></div>
+    </div>
+
+    <!-- DNS PROTECTION BANNER -->
+    <div class="dns-banner" id="dnsBanner">
+      <button class="dns-b-dismiss" onclick="dismissDns()" title="Dismiss"><i class="fa-solid fa-xmark"></i></button>
+      <div class="dns-b-head">
+        <h3><i class="fa-solid fa-shield-halved"></i> DNS Protection — Unblock All Sites</h3>
+        <span class="dns-status inactive" id="dnsStatus"><i class="fa-solid fa-circle" style="font-size:6px"></i> Not Configured</span>
+      </div>
+      <p style="font-size:.82rem;color:var(--text-2);margin-bottom:16px;line-height:1.7">Many book sites are <strong style="color:var(--text-1)">blocked by your ISP</strong>. Change your DNS to <strong style="color:var(--cyan)">1.1.1.1</strong> (Cloudflare) to unblock ~80% of sites instantly. No app needed — just a settings change.</p>
+
+      <div class="dns-b-body">
+        <div class="dns-card" onclick="cTxt('1.1.1.1')">
+          <div class="dc-icon"><i class="fa-brands fa-cloudflare"></i></div>
+          <h4>Cloudflare</h4>
+          <code>1.1.1.1</code>
+          <p>Fastest · Recommended</p>
+        </div>
+        <div class="dns-card" onclick="cTxt('8.8.8.8')">
+          <div class="dc-icon"><i class="fa-brands fa-google"></i></div>
+          <h4>Google</h4>
+          <code>8.8.8.8</code>
+          <p>Reliable · Global</p>
+        </div>
+        <div class="dns-card" onclick="cTxt('9.9.9.9')">
+          <div class="dc-icon"><i class="fa-solid fa-shield"></i></div>
+          <h4>Quad9</h4>
+          <code>9.9.9.9</code>
+          <p>Security focused</p>
+        </div>
+        <div class="dns-card" onclick="cTxt('94.140.14.14')">
+          <div class="dc-icon"><i class="fa-solid fa-ban"></i></div>
+          <h4>AdGuard</h4>
+          <code>94.140.14.14</code>
+          <p>Blocks ads too</p>
+        </div>
+      </div>
+
+      <div class="dns-b-actions">
+        <button class="btn btn-sm btn-warp" onclick="openDnsWizard()"><i class="fa-solid fa-wand-magic-sparkles"></i> Setup Wizard (All Devices)</button>
+        <button class="btn btn-sm btn-p" onclick="oL('https://one.one.one.one/')"><i class="fa-solid fa-download"></i> Get WARP App (Easiest)</button>
+        <button class="btn btn-sm btn-g" id="scanBtn" onclick="DNS.toggleScan()"><i class="fa-solid fa-satellite-dish"></i> Scan All Sites</button>
+        <button class="btn btn-sm btn-s" onclick="markDnsConfigured()"><i class="fa-solid fa-check"></i> I've Set It Up</button>
+      </div>
+
+      <div class="dns-b-foot">
+        <i class="fa-solid fa-circle-info"></i> Click any DNS box to copy. Use <strong>Scan All Sites</strong> to check which sites are accessible via Cloudflare 1.1.1.1 DNS.
+      </div>
+    </div>
+
+    <!-- DNS SCAN RESULTS -->
+    <div class="scan-panel" id="scanPanel">
+      <div class="scan-head">
+        <h3><i class="fa-solid fa-satellite-dish"></i> DNS Connectivity Scan</h3>
+        <div class="scan-head-r">
+          <button class="btn btn-sm btn-stop" id="stopBtn" onclick="DNS.stopScan()" style="display:none"><i class="fa-solid fa-stop"></i> Stop Scan</button>
+          <button class="scan-close" onclick="closeScan()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="scan-prog" id="scanProg"></div>
+      <div class="scan-list" id="scanList"></div>
     </div>
 
     <!-- SEARCH PANEL -->
@@ -575,7 +723,7 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
       <div class="brow">
         <button class="btn btn-p" onclick="doSearch()"><i class="fa-solid fa-magnifying-glass"></i> Search All</button>
         <button class="btn btn-s" onclick="openAllT()"><i class="fa-solid fa-up-right-from-square"></i> Open All Tabs</button>
-        <button class="btn btn-g" onclick="openM('vpn')"><i class="fa-solid fa-shield-halved"></i> VPN Guide</button>
+        <button class="btn btn-s" onclick="openM('vpn')"><i class="fa-solid fa-shield-halved"></i> VPN Guide</button>
         <button class="btn btn-s" onclick="clrSearch()"><i class="fa-solid fa-xmark"></i> Clear</button>
       </div>
 
@@ -583,18 +731,18 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
         <i class="fa-solid fa-bolt ab-i"></i>
         <div class="ab-b">
           <h4>Can't Access Some Sites?</h4>
-          <p>Many sites are <strong>blocked by ISPs</strong>. Use VPN, DNS, or Tor for access.</p>
+          <p>Use the <strong>DNS Protection</strong> banner above to set 1.1.1.1. It fixes ~80% of blocked sites. For the rest, use VPN or Tor.</p>
           <div class="ab-bt">
-            <button class="btn btn-sm btn-p" onclick="openM('vpn')"><i class="fa-solid fa-shield-halved"></i> VPN</button>
-            <button class="btn btn-sm btn-s" onclick="openM('dns')"><i class="fa-solid fa-globe"></i> DNS</button>
-            <button class="btn btn-sm btn-s" onclick="openM('ts')"><i class="fa-solid fa-wrench"></i> Fix</button>
+            <button class="btn btn-sm btn-p" onclick="openDnsWizard()"><i class="fa-solid fa-shield-halved"></i> DNS Wizard</button>
+            <button class="btn btn-sm btn-s" onclick="openM('vpn')"><i class="fa-solid fa-globe"></i> VPN</button>
+            <button class="btn btn-sm btn-s" onclick="openM('ts')"><i class="fa-solid fa-wrench"></i> Fix Issues</button>
           </div>
         </div>
       </div>
 
       <div class="fsec">
         <div class="fhd">
-          <h3><i class="fa-solid fa-filter"></i> Sources (<span id="fCnt">35</span>)</h3>
+          <h3><i class="fa-solid fa-filter"></i> Sources (<span id="fCnt">39</span>)</h3>
           <div class="fhd-b">
             <button class="btn btn-sm btn-s" onclick="togFG()"><i class="fa-solid fa-eye"></i> Toggle</button>
             <button class="btn btn-sm btn-s" onclick="selAll()"><i class="fa-solid fa-check-double"></i> All</button>
@@ -612,7 +760,7 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
       <div class="empty">
         <i class="fa-solid fa-book-open-reader"></i>
         <h3>Ready to Find Your Next Book</h3>
-        <p>Enter a title, author, or ISBN to search 35+ platforms</p>
+        <p>Enter a title, author, or ISBN to search 39+ platforms</p>
       </div>
     </div>
   </div>
@@ -626,7 +774,7 @@ footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);ma
       <p>"Breaking the Chains — Knowledge Belongs to Everyone"</p>
       <p>"You must have valid credentials provided by Owaisism"</p>
     </div>
-    <p class="fbr">Universal Book Finder v10.0 — Made by <strong>Owaisism</strong> · <a href="https://t.me/Owaisusuf" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></p>
+    <p class="fbr">Universal Book Finder v11.0 — Made by <strong>Owaisism</strong> · <a href="https://t.me/Owaisusuf" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></p>
   </footer>
 </div>
 
@@ -709,7 +857,7 @@ function grant(r){
   document.getElementById("logO").classList.add("hidden");
   const a=document.getElementById("app");a.style.display="block";setTimeout(()=>a.classList.add("on"),30);
   if(!r)ss=Date.now();else{const s=JSON.parse(localStorage.getItem("ubf-s")||"{}");ss=s.t||Date.now()}
-  startT();loadFav();loadHist();sc=parseInt(localStorage.getItem("ubf-sc")||"0");updSt();
+  startT();loadFav();loadHist();loadDns();sc=parseInt(localStorage.getItem("ubf-sc")||"0");updSt();
   toast(r?'<i class="fa-solid fa-rotate"></i> Session restored.':'<i class="fa-solid fa-check-circle"></i> Welcome! Access granted.');
 }
 function doLogout(){
@@ -729,6 +877,189 @@ function startT(){
 document.addEventListener("DOMContentLoaded",()=>{
   ["lU","lP"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()})});
 });
+
+/* ===== DNS PROTECTION SYSTEM ===== */
+let dnsConfigured=false;
+
+function loadDns(){
+  dnsConfigured=localStorage.getItem("ubf-dns")==="true";
+  const banner=document.getElementById("dnsBanner");
+  const dismissed=localStorage.getItem("ubf-dns-dismiss")==="true";
+  if(dismissed&&dnsConfigured)banner.classList.add("dismissed");
+  else banner.classList.remove("dismissed");
+  updDnsUI();
+}
+function updDnsUI(){
+  const st=document.getElementById("dnsStatus");
+  const sv=document.getElementById("dnsS");
+  if(dnsConfigured){
+    if(st){st.className="dns-status active";st.innerHTML='<i class="fa-solid fa-circle" style="font-size:6px"></i> Protected'}
+    if(sv){sv.textContent="On";sv.style.color="var(--green)"}
+  }else{
+    if(st){st.className="dns-status inactive";st.innerHTML='<i class="fa-solid fa-circle" style="font-size:6px"></i> Not Configured'}
+    if(sv){sv.textContent="Off";sv.style.color="var(--orange)"}
+  }
+}
+function markDnsConfigured(){
+  dnsConfigured=true;
+  localStorage.setItem("ubf-dns","true");
+  updDnsUI();
+  toast('<i class="fa-solid fa-shield-halved" style="color:var(--green)"></i> DNS Protection enabled! Blocked sites should now work.');
+}
+function dismissDns(){
+  document.getElementById("dnsBanner").classList.add("dismissed");
+  localStorage.setItem("ubf-dns-dismiss","true");
+}
+function openDnsWizard(){
+  const m=document.getElementById("mM");
+  m.innerHTML=`
+    <h2><i class="fa-solid fa-shield-halved"></i> DNS Setup Wizard — Unblock All Sites<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2>
+    <p style="font-size:.84rem;color:var(--text-2);margin-bottom:20px;line-height:1.7">Changing DNS to <strong style="color:var(--cyan)">1.1.1.1</strong> bypasses ISP blocks. Follow the guide for your device. Takes about 1 minute.</p>
+    <div class="m-tabs">
+      <button class="m-tab on" onclick="swT(this,'dw-warp')"><i class="fa-solid fa-bolt"></i> WARP (Easiest)</button>
+      <button class="m-tab" onclick="swT(this,'dw-android')"><i class="fa-brands fa-android"></i> Android</button>
+      <button class="m-tab" onclick="swT(this,'dw-ios')"><i class="fa-brands fa-apple"></i> iPhone</button>
+      <button class="m-tab" onclick="swT(this,'dw-win')"><i class="fa-brands fa-windows"></i> Windows</button>
+      <button class="m-tab" onclick="swT(this,'dw-mac')"><i class="fa-brands fa-apple"></i> Mac</button>
+      <button class="m-tab" onclick="swT(this,'dw-chrome')"><i class="fa-brands fa-chrome"></i> Browser</button>
+    </div>
+
+    <div class="mtc on" id="dw-warp">
+      <div class="vc" style="border-color:rgba(100,210,255,.15)">
+        <h4><i class="fa-solid fa-bolt" style="color:var(--cyan)"></i> Cloudflare WARP — One Click Solution</h4>
+        <p>WARP is the <strong>easiest method</strong>. Install the app, tap connect, done. Works on all devices. Free forever. No signup needed.</p>
+        <div class="vtags"><span class="vtag">Free</span><span class="vtag">No Signup</span><span class="vtag">One Click</span><span class="vtag">All Devices</span></div>
+        <div class="vbtns" style="margin-bottom:12px">
+          <button class="vl" onclick="oL('https://one.one.one.one/')"><i class="fa-solid fa-download"></i> Download WARP</button>
+          <button class="vl" onclick="oL('https://play.google.com/store/apps/details?id=com.cloudflare.onedotonedotonedotone')"><i class="fa-brands fa-google-play"></i> Android</button>
+          <button class="vl" onclick="oL('https://apps.apple.com/app/1-1-1-1-faster-internet/id1423538627')"><i class="fa-brands fa-app-store-ios"></i> iPhone</button>
+        </div>
+        <div class="vss">
+          <h4>How to use WARP</h4>
+          <div class="vs"><span class="vsn">1</span><span class="vst">Download <strong>1.1.1.1 WARP</strong> from the link above</span></div>
+          <div class="vs"><span class="vsn">2</span><span class="vst">Open the app</span></div>
+          <div class="vs"><span class="vsn">3</span><span class="vst">Tap the <strong>big connect button</strong></span></div>
+          <div class="vs"><span class="vsn">4</span><span class="vst">Status turns <strong style="color:var(--green)">green</strong> — you're protected!</span></div>
+          <div class="vs"><span class="vsn">5</span><span class="vst">All blocked book sites now work</span></div>
+        </div>
+        <div style="margin-top:12px"><button class="btn btn-sm btn-p" onclick="markDnsConfigured();clsM()"><i class="fa-solid fa-check"></i> I've Installed WARP</button></div>
+      </div>
+    </div>
+
+    <div class="mtc" id="dw-android">
+      <div class="vc">
+        <h4><i class="fa-brands fa-android" style="color:var(--green)"></i> Android — Private DNS (No App Needed)</h4>
+        <p>Android 9+ has built-in DNS settings. No app required.</p>
+        <div class="vss">
+          <h4>Steps</h4>
+          <div class="vs"><span class="vsn">1</span><span class="vst">Open <strong>Settings</strong></span></div>
+          <div class="vs"><span class="vsn">2</span><span class="vst">Go to <strong>Network & Internet</strong> (or <strong>Connections</strong>)</span></div>
+          <div class="vs"><span class="vsn">3</span><span class="vst">Tap <strong>Private DNS</strong> (or <strong>More Connection Settings → Private DNS</strong>)</span></div>
+          <div class="vs"><span class="vsn">4</span><span class="vst">Select <strong>"Private DNS provider hostname"</strong></span></div>
+          <div class="vs"><span class="vsn">5</span><span class="vst">Enter: <strong style="color:var(--cyan);cursor:pointer" onclick="cTxt('one.one.one.one')">one.one.one.one</strong> <span style="font-size:.68rem;color:var(--text-3)">(tap to copy)</span></span></div>
+          <div class="vs"><span class="vsn">6</span><span class="vst">Tap <strong>Save</strong> — Done!</span></div>
+        </div>
+        <div style="margin-top:12px"><button class="btn btn-sm btn-p" onclick="markDnsConfigured();clsM()"><i class="fa-solid fa-check"></i> Done — I've Set It Up</button></div>
+      </div>
+    </div>
+
+    <div class="mtc" id="dw-ios">
+      <div class="vc">
+        <h4><i class="fa-brands fa-apple" style="color:var(--text-0)"></i> iPhone / iPad — DNS Settings</h4>
+        <p>Set DNS per Wi-Fi network, or use the WARP app for always-on protection.</p>
+        <div class="vss">
+          <h4>Wi-Fi DNS</h4>
+          <div class="vs"><span class="vsn">1</span><span class="vst">Open <strong>Settings → Wi-Fi</strong></span></div>
+          <div class="vs"><span class="vsn">2</span><span class="vst">Tap the <strong>(i)</strong> next to your network</span></div>
+          <div class="vs"><span class="vsn">3</span><span class="vst">Tap <strong>Configure DNS → Manual</strong></span></div>
+          <div class="vs"><span class="vsn">4</span><span class="vst">Delete existing entries</span></div>
+          <div class="vs"><span class="vsn">5</span><span class="vst">Add: <strong style="color:var(--cyan);cursor:pointer" onclick="cTxt('1.1.1.1')">1.1.1.1</strong> and <strong style="color:var(--cyan);cursor:pointer" onclick="cTxt('1.0.0.1')">1.0.0.1</strong></span></div>
+          <div class="vs"><span class="vsn">6</span><span class="vst">Tap <strong>Save</strong></span></div>
+        </div>
+        <p style="font-size:.75rem;color:var(--orange);margin-top:8px"><i class="fa-solid fa-triangle-exclamation" style="font-size:9px"></i> For cellular data, use the WARP app instead.</p>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="vl" onclick="oL('https://apps.apple.com/app/1-1-1-1-faster-internet/id1423538627')"><i class="fa-brands fa-app-store-ios"></i> Get WARP</button>
+          <button class="btn btn-sm btn-p" onclick="markDnsConfigured();clsM()"><i class="fa-solid fa-check"></i> Done</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mtc" id="dw-win">
+      <div class="vc">
+        <h4><i class="fa-brands fa-windows" style="color:var(--accent)"></i> Windows 10/11</h4>
+        <div class="vss">
+          <h4>Steps</h4>
+          <div class="vs"><span class="vsn">1</span><span class="vst">Press <strong>Win + I</strong> to open Settings</span></div>
+          <div class="vs"><span class="vsn">2</span><span class="vst">Go to <strong>Network & Internet → Wi-Fi</strong> (or Ethernet)</span></div>
+          <div class="vs"><span class="vsn">3</span><span class="vst">Click your connection → <strong>Hardware Properties</strong></span></div>
+          <div class="vs"><span class="vsn">4</span><span class="vst">Click <strong>Edit</strong> next to DNS server assignment</span></div>
+          <div class="vs"><span class="vsn">5</span><span class="vst">Switch to <strong>Manual</strong>, enable <strong>IPv4</strong></span></div>
+          <div class="vs"><span class="vsn">6</span><span class="vst">Preferred: <strong style="color:var(--cyan);cursor:pointer" onclick="cTxt('1.1.1.1')">1.1.1.1</strong></span></div>
+          <div class="vs"><span class="vsn">7</span><span class="vst">Alternate: <strong style="color:var(--cyan);cursor:pointer" onclick="cTxt('1.0.0.1')">1.0.0.1</strong></span></div>
+          <div class="vs"><span class="vsn">8</span><span class="vst">Click <strong>Save</strong></span></div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="vl" onclick="oL('https://one.one.one.one/')"><i class="fa-solid fa-download"></i> Or Get WARP Desktop</button>
+          <button class="btn btn-sm btn-p" onclick="markDnsConfigured();clsM()"><i class="fa-solid fa-check"></i> Done</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mtc" id="dw-mac">
+      <div class="vc">
+        <h4><i class="fa-brands fa-apple" style="color:var(--text-0)"></i> macOS</h4>
+        <div class="vss">
+          <h4>Steps</h4>
+          <div class="vs"><span class="vsn">1</span><span class="vst">Open <strong>System Settings → Network</strong></span></div>
+          <div class="vs"><span class="vsn">2</span><span class="vst">Select your connection (Wi-Fi/Ethernet)</span></div>
+          <div class="vs"><span class="vsn">3</span><span class="vst">Click <strong>Details → DNS</strong></span></div>
+          <div class="vs"><span class="vsn">4</span><span class="vst">Remove existing entries</span></div>
+          <div class="vs"><span class="vsn">5</span><span class="vst">Add <strong style="color:var(--cyan);cursor:pointer" onclick="cTxt('1.1.1.1')">1.1.1.1</strong> and <strong style="color:var(--cyan);cursor:pointer" onclick="cTxt('1.0.0.1')">1.0.0.1</strong></span></div>
+          <div class="vs"><span class="vsn">6</span><span class="vst">Click <strong>OK → Apply</strong></span></div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="vl" onclick="oL('https://one.one.one.one/')"><i class="fa-solid fa-download"></i> Or Get WARP</button>
+          <button class="btn btn-sm btn-p" onclick="markDnsConfigured();clsM()"><i class="fa-solid fa-check"></i> Done</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mtc" id="dw-chrome">
+      <div class="vc">
+        <h4><i class="fa-brands fa-chrome" style="color:var(--accent)"></i> Browser-Only (Chrome / Edge / Brave)</h4>
+        <p>You can set DNS in the browser without changing system settings.</p>
+        <div class="vss">
+          <h4>Chrome / Edge / Brave</h4>
+          <div class="vs"><span class="vsn">1</span><span class="vst">Open <strong>Settings → Privacy & Security</strong></span></div>
+          <div class="vs"><span class="vsn">2</span><span class="vst">Click <strong>Security</strong></span></div>
+          <div class="vs"><span class="vsn">3</span><span class="vst">Scroll to <strong>"Use secure DNS"</strong></span></div>
+          <div class="vs"><span class="vsn">4</span><span class="vst">Select <strong>"With: Cloudflare (1.1.1.1)"</strong></span></div>
+          <div class="vs"><span class="vsn">5</span><span class="vst">Done! Browser now uses 1.1.1.1</span></div>
+        </div>
+        <div class="vss" style="margin-top:8px">
+          <h4>Firefox</h4>
+          <div class="vs"><span class="vsn">1</span><span class="vst">Open <strong>Settings → Privacy & Security</strong></span></div>
+          <div class="vs"><span class="vsn">2</span><span class="vst">Scroll to <strong>DNS over HTTPS</strong></span></div>
+          <div class="vs"><span class="vsn">3</span><span class="vst">Select <strong>Max Protection</strong> → <strong>Cloudflare</strong></span></div>
+        </div>
+        <div style="margin-top:12px"><button class="btn btn-sm btn-p" onclick="markDnsConfigured();clsM()"><i class="fa-solid fa-check"></i> Done — I've Set It Up</button></div>
+      </div>
+    </div>
+  `;
+  document.getElementById("mOv").classList.add("on");lockScroll();
+}
+
+/* ===== PROXY HELPERS ===== */
+function proxyUrl(url){
+  const dec=decodeURIComponent(url);
+  return 'https://translate.google.com/translate?sl=auto&tl=en&u='+encodeURIComponent(dec);
+}
+function archiveUrl(url){
+  return 'https://web.archive.org/web/*/'+decodeURIComponent(url);
+}
+function cacheUrl(url){
+  return 'https://webcache.googleusercontent.com/search?q=cache:'+decodeURIComponent(url);
+}
 
 /* ===== SCROLL LOCK ===== */
 function lockScroll(){document.body.classList.add("no-scroll")}
@@ -782,7 +1113,11 @@ const S=[
   {id:"mob",n:"Mobilism",ic:"fa-solid fa-mobile-screen-button",tp:"restricted",d:"Forum community for ebooks. Free registration required.",nt:"Requires free account.",su:q=>`https://forum.mobilism.org/search.php?keywords=${q}&fid%5B%5D=19&sr=topics&sf=titleonly`,mr:[{l:"forum.mobilism.org",u:q=>`https://forum.mobilism.org/search.php?keywords=${q}&fid%5B%5D=19&sr=topics&sf=titleonly`,s:"g"},{l:"forum.mobilism.me",u:q=>`https://forum.mobilism.me/search.php?keywords=${q}&fid%5B%5D=19&sr=topics&sf=titleonly`,s:"g"}]},
   {id:"mam",n:"MyAnonaMouse",ic:"fa-solid fa-lock",tp:"restricted",d:"Private tracker for ebooks. Invite-only.",nt:"Invite-only access.",su:q=>`https://www.myanonamouse.net/tor/browse.php?searchType=all&searchIn=torrents&cat%5B%5D=0&searchstr=${q}`,mr:[]},
   {id:"flib",n:"Flibusta",ic:"fa-solid fa-language",tp:"restricted",d:"Large Russian-language online library.",nt:"Russian. Often requires Tor/VPN.",su:q=>`https://flibusta.is/booksearch?ask=${q}`,mr:[{l:"flibusta.is",u:q=>`https://flibusta.is/booksearch?ask=${q}`,s:"y"},{l:"flibusta.site",u:q=>`https://flibusta.site/booksearch?ask=${q}`,s:"y"},{l:"flibusta (Tor)",u:q=>`http://flibustaongezhld6dibs2dps6vm4nvqg2kp7vgowbu76tzopgnhazqd.onion/booksearch?ask=${q}`,s:"o"}]},
-  {id:"cal",n:"Calibre",ic:"fa-solid fa-gears",tp:"tool",d:"Free ebook management software.",nt:"Desktop software — install locally.",su:q=>`https://calibre-ebook.com/`,mr:[]}
+  {id:"cal",n:"Calibre",ic:"fa-solid fa-gears",tp:"tool",d:"Free ebook management software.",nt:"Desktop software — install locally.",su:q=>`https://calibre-ebook.com/`,mr:[]},
+  {id:"pdfc",n:"PDFCoffee",ic:"fa-solid fa-file-pdf",tp:"public",d:"PDF document sharing and search platform with millions of documents and ebooks.",su:q=>`https://pdfcoffee.com/search?q=${q}`,mr:[{l:"pdfcoffee.com",u:q=>`https://pdfcoffee.com/search?q=${q}`,s:"g"}]},
+  {id:"oopdf",n:"Ocean of PDF",ic:"fa-solid fa-water",tp:"public",d:"Large collection of free PDF ebooks across all genres. Updated regularly with new titles.",su:q=>`https://oceanofpdf.com/?s=${q}`,mr:[{l:"oceanofpdf.com",u:q=>`https://oceanofpdf.com/?s=${q}`,s:"g"},{l:"oceanofpdf.org",u:q=>`https://oceanofpdf.org/?s=${q}`,s:"y"},{l:"oceanofpdf.net",u:q=>`https://oceanofpdf.net/?s=${q}`,s:"y"},{l:"oceanofpdf.co",u:q=>`https://oceanofpdf.co/?s=${q}`,s:"y"}]},
+  {id:"kalam",n:"Kalamullah",ic:"fa-solid fa-mosque",tp:"public",d:"Comprehensive Islamic digital library with thousands of authentic Islamic books, lectures, and resources in multiple languages.",su:q=>`https://kalamullah.com/search.html?q=${q}`,mr:[{l:"kalamullah.com",u:q=>`https://kalamullah.com/search.html?q=${q}`,s:"g"},{l:"kalamullah.com/books.html",u:q=>`https://kalamullah.com/books.html`,s:"g"}]},
+  {id:"afp",n:"Advice for Paradise",ic:"fa-solid fa-star-and-crescent",tp:"public",d:"Islamic books and resources for spiritual guidance. Curated collection of authentic Islamic literature and advice.",su:q=>`https://adviceforparadise.com/?s=${q}`,mr:[{l:"adviceforparadise.com",u:q=>`https://adviceforparadise.com/?s=${q}`,s:"g"}]}
 ];
 
 /* ===== QUOTES ===== */
@@ -832,13 +1167,16 @@ function renderR(res,q){
     if(r.nt)h+='<div class="rc-nt"><i class="fa-solid fa-triangle-exclamation"></i> '+esc(r.nt)+'</div>';
     h+='<div class="rc-a">';
     if(r.url!=="#"){
-      h+='<button class="cb cb-o" onclick="oL(\''+su+'\')"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</button>';
+      h+='<button class="cb cb-o" onclick="smartOpen(\''+su+'\',\''+sn+'\')"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</button>';
       h+='<button class="cb cb-c" onclick="cL(\''+su+'\')"><i class="fa-solid fa-copy"></i> Copy</button>';
+      h+='<button class="cb cb-proxy" onclick="openViaProxy(\''+su+'\')"><i class="fa-solid fa-shield-halved"></i> Proxy</button>';
     }else h+='<button class="cb cb-o" disabled style="opacity:.3;cursor:not-allowed"><i class="fa-solid fa-lock"></i> N/A</button>';
     if(hm){
-      h+='<div class="mdd"><button class="cb cb-m" onclick="togMir(this)"><i class="fa-solid fa-clone"></i> '+r.mUrls.length+'</button><div class="mlist">'+r.mUrls.map(m=>{
+      h+='<div class="mdd"><button class="cb cb-m" onclick="togMir(this)"><i class="fa-solid fa-server"></i> Mirrors ('+r.mUrls.length+')</button><div class="mlist"><div class="mlist-title"><i class="fa-solid fa-server"></i> Available Mirrors</div>'+r.mUrls.map(m=>{
         const sc2={g:"dg",y:"dy",o:"do"}[m.st]||"dy";
-        return '<a class="ml" href="'+esc(m.url)+'" target="_blank" rel="noopener"><span class="md '+sc2+'"></span>'+esc(m.label)+'</a>';
+        const stLabel={g:"Likely Working",y:"May Need VPN",o:"Needs Tor/VPN"}[m.st]||"Unknown";
+        const stClass={g:"s-g",y:"s-y",o:"s-o"}[m.st]||"s-y";
+        return '<a class="ml" href="'+esc(m.url)+'" target="_blank" rel="noopener"><span class="md '+sc2+'"></span><div class="ml-info"><span class="ml-domain">'+esc(m.label)+'</span><span class="ml-status '+stClass+'">'+stLabel+'</span></div><i class="fa-solid fa-arrow-up-right-from-square ml-arrow"></i></a>';
       }).join("")+'</div></div>';
     }
     if(r.url!=="#")h+='<button class="cb cb-a" onclick="altA(\''+su+'\',\''+sn+'\')"><i class="fa-solid fa-rotate"></i> Alt</button>';
@@ -847,6 +1185,215 @@ function renderR(res,q){
   });
   h+='</div>';a.innerHTML=h;a.scrollIntoView({behavior:"smooth",block:"start"});
 }
+
+/* ===== DNS ENGINE — Built-in Cloudflare 1.1.1.1 DoH with Stop Support ===== */
+const DNS={
+  doh:'https://cloudflare-dns.com/dns-query',
+  gDoh:'https://dns.google/resolve',
+  cache:{},
+  ttl:300000,
+  scanning:false,
+  stopRequested:false,
+  activeAbort:null,
+
+  async resolve(domain){
+    if(this.cache[domain]&&Date.now()-this.cache[domain].t<this.ttl)return this.cache[domain].r;
+    let result=await this._query(this.doh,domain);
+    if(!result.ok&&!this.stopRequested)result=await this._query(this.gDoh,domain);
+    this.cache[domain]={r:result,t:Date.now()};
+    return result;
+  },
+
+  async _query(server,domain){
+    try{
+      const c=new AbortController();
+      this.activeAbort=c;
+      const tm=setTimeout(()=>c.abort(),8000);
+      const r=await fetch(server+'?name='+encodeURIComponent(domain)+'&type=A',{
+        headers:{'Accept':'application/dns-json'},signal:c.signal
+      });
+      clearTimeout(tm);
+      this.activeAbort=null;
+      const d=await r.json();
+      return{
+        ok:d.Status===0&&d.Answer&&d.Answer.length>0,
+        ips:d.Answer?d.Answer.filter(a=>a.type===1).map(a=>a.data):[],
+        status:d.Status,
+        via:server.includes('cloudflare')?'Cloudflare 1.1.1.1':'Google 8.8.8.8'
+      };
+    }catch(e){this.activeAbort=null;return{ok:false,ips:[],status:-1,via:'failed'}}
+  },
+
+  async testReach(url){
+    try{
+      const c=new AbortController();
+      this.activeAbort=c;
+      const tm=setTimeout(()=>c.abort(),6000);
+      await fetch(url,{mode:'no-cors',signal:c.signal});
+      clearTimeout(tm);
+      this.activeAbort=null;
+      return true;
+    }catch(e){this.activeAbort=null;return false}
+  },
+
+  getDomain(url){try{return new URL(url).hostname}catch(e){return null}},
+
+  async smartOpen(url,name){
+    const domain=this.getDomain(url);
+    if(!domain||url==='#'){oL(url);return}
+    toast('<span class="spinner"></span> Resolving <strong>'+esc(name)+'</strong> via Cloudflare 1.1.1.1...');
+    const dns=await this.resolve(domain);
+    if(!dns.ok){
+      toast('<i class="fa-solid fa-shield-halved" style="color:var(--orange)"></i> <strong>'+esc(name)+'</strong>: DNS blocked — routing via proxy...');
+      this.openProxy(url);
+      return;
+    }
+    oL(url);
+    toast('<i class="fa-solid fa-circle-check" style="color:var(--green)"></i> <strong>'+esc(name)+'</strong> resolved via '+dns.via+' → '+(dns.ips[0]||'OK'));
+    const ok=await this.testReach(url);
+    if(!ok){
+      const su=url.replace(/'/g,"\\'");
+      toast('<i class="fa-solid fa-triangle-exclamation" style="color:var(--orange)"></i> '+esc(name)+' may be blocked. <span onclick="DNS.openProxy(\''+su+'\')" style="text-decoration:underline;cursor:pointer;font-weight:700">Open via Proxy</span>');
+    }
+  },
+
+  openProxy(url){
+    const dec=decodeURIComponent(url);
+    const pUrl='https://translate.google.com/translate?sl=auto&tl=en&u='+encodeURIComponent(dec);
+    oL(pUrl);
+    toast('<i class="fa-solid fa-shield-halved" style="color:var(--green)"></i> Routed through Google Translate proxy');
+  },
+
+  toggleScan(){
+    if(this.scanning){this.stopScan()}
+    else{this.scanAll()}
+  },
+
+  stopScan(){
+    if(!this.scanning)return;
+    this.stopRequested=true;
+    if(this.activeAbort){try{this.activeAbort.abort()}catch(e){}}
+    const btn=document.getElementById('scanBtn');
+    const stopBtn=document.getElementById('stopBtn');
+    if(btn){btn.innerHTML='<span class="spinner"></span> Stopping...';btn.disabled=true}
+    if(stopBtn){stopBtn.disabled=true;stopBtn.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i> Stopping...'}
+    toast('<i class="fa-solid fa-hand" style="color:var(--orange)"></i> Stopping scan...');
+  },
+
+  _resetUI(wasStopped){
+    const btn=document.getElementById('scanBtn');
+    const stopBtn=document.getElementById('stopBtn');
+    if(btn){btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-satellite-dish"></i> '+(wasStopped?'Resume Scan':'Re-Scan All Sites');btn.className='btn btn-sm btn-g'}
+    if(stopBtn){stopBtn.style.display='none';stopBtn.disabled=false;stopBtn.innerHTML='<i class="fa-solid fa-stop"></i> Stop Scan'}
+    this.scanning=false;
+    this.stopRequested=false;
+    this.activeAbort=null;
+  },
+
+  async scanAll(){
+    if(this.scanning){toast('<i class="fa-solid fa-triangle-exclamation"></i> Scan in progress. Click Stop to cancel.');return}
+    this.scanning=true;
+    this.stopRequested=false;
+    const panel=document.getElementById('scanPanel');
+    const prog=document.getElementById('scanProg');
+    const list=document.getElementById('scanList');
+    const btn=document.getElementById('scanBtn');
+    const stopBtn=document.getElementById('stopBtn');
+    if(panel){panel.classList.add('visible');panel.scrollIntoView({behavior:'smooth',block:'start'})}
+    if(btn){btn.innerHTML='<i class="fa-solid fa-stop"></i> Stop Scan';btn.className='btn btn-sm btn-stop'}
+    if(stopBtn){stopBtn.style.display='inline-flex';stopBtn.disabled=false;stopBtn.innerHTML='<i class="fa-solid fa-stop"></i> Stop Scan'}
+    if(list)list.innerHTML='';
+    if(prog)prog.innerHTML='';
+
+    const entries=[];
+    S.forEach(s=>{
+      const testUrl=s.su('test');
+      if(testUrl&&testUrl!=='#'){
+        const domain=this.getDomain(testUrl);
+        if(domain&&!entries.find(e=>e.domain===domain))
+          entries.push({domain,name:s.n,icon:s.ic,url:'https://'+domain});
+      }
+      if(s.mr&&s.mr.length){
+        s.mr.forEach(m=>{
+          const mUrl=m.u('test');
+          const mDomain=this.getDomain(mUrl);
+          if(mDomain&&!entries.find(e=>e.domain===mDomain))
+            entries.push({domain:mDomain,name:s.n+' ('+m.l+')',icon:s.ic,url:'https://'+mDomain});
+        });
+      }
+    });
+
+    let done=0,accessible=0,blocked=0;
+    const total=entries.length;
+    const results=[];
+    let wasStopped=false;
+
+    const updProg=()=>{
+      if(!prog)return;
+      const pct=total?Math.round(done/total*100):0;
+      const isStopping=this.stopRequested;
+      const statusText=isStopping?'Stopping scan...':'Resolving via Cloudflare 1.1.1.1 DoH';
+      const statusIcon=isStopping?'fa-solid fa-hand':'fa-solid fa-satellite-dish';
+      const statusColor=isStopping?'var(--orange)':'var(--cyan)';
+      prog.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px"><span style="font-size:.82rem;color:var(--text-1);font-weight:600"><i class="'+statusIcon+'" style="color:'+statusColor+';margin-right:4px"></i> '+statusText+'</span><span style="font-size:.78rem;color:var(--text-2)">'+done+'/'+total+' checked</span></div><div class="scan-bar-wrap"><div class="scan-bar" style="width:'+pct+'%;'+(isStopping?'background:var(--orange)':'')+'"></div></div><div class="scan-stats"><span style="color:var(--green)"><i class="fa-solid fa-circle-check"></i> '+accessible+' accessible</span><span style="color:var(--red)"><i class="fa-solid fa-circle-xmark"></i> '+blocked+' blocked</span><span style="color:var(--text-3)"><i class="fa-solid fa-clock"></i> '+(total-done)+' remaining</span></div>';
+    };
+    updProg();
+
+    for(let i=0;i<entries.length;i++){
+      if(this.stopRequested){wasStopped=true;break}
+      const entry=entries[i];
+      let dns={ok:false,ips:[],status:-1,via:'failed'};
+      let reachable=false;
+      try{
+        dns=await this.resolve(entry.domain);
+        if(this.stopRequested){wasStopped=true;break}
+        if(dns.ok){reachable=await this.testReach(entry.url)}
+        if(this.stopRequested){wasStopped=true;break}
+      }catch(e){/* aborted */}
+      if(this.stopRequested){wasStopped=true;break}
+      if(dns.ok&&reachable)accessible++;else blocked++;
+      done++;
+      results.push({...entry,dns:dns.ok,reachable,ips:dns.ips,via:dns.via});
+      updProg();
+      this.renderScan(results,list);
+    }
+
+    this._resetUI(wasStopped);
+
+    if(prog){
+      if(wasStopped){
+        prog.innerHTML+='<div class="scan-done stopped"><i class="fa-solid fa-hand"></i> Scan stopped — '+done+'/'+total+' sites checked. '+accessible+' accessible, '+blocked+' blocked. Click Re-Scan to check remaining sites.</div>';
+      }else{
+        const cls=blocked===0?'good':'mixed';
+        prog.innerHTML+='<div class="scan-done '+cls+'"><i class="fa-solid fa-'+(blocked===0?'circle-check':'triangle-exclamation')+'"></i> Scan complete — '+accessible+'/'+total+' sites accessible'+(blocked>0?'. '+blocked+' sites need proxy/VPN.':'. All sites working!')+'</div>';
+      }
+    }
+    if(!wasStopped&&accessible===total){markDnsConfigured()}
+    const msg=wasStopped
+      ?'<i class="fa-solid fa-hand" style="color:var(--orange)"></i> Scan stopped: '+done+'/'+total+' checked — '+accessible+' accessible, '+blocked+' blocked'
+      :'<i class="fa-solid fa-circle-check" style="color:var(--green)"></i> Scan complete: '+accessible+' accessible, '+blocked+' blocked';
+    toast(msg);
+  },
+
+  renderScan(results,container){
+    if(!container)return;
+    container.innerHTML=results.map(r=>{
+      const ok=r.dns&&r.reachable;
+      const warn=r.dns&&!r.reachable;
+      const badgeClass=ok?'s-ok':warn?'s-warn':'s-fail';
+      const badgeText=ok?'Accessible':warn?'DNS OK · Blocked':'DNS Blocked';
+      const badgeIcon=ok?'circle-check':warn?'triangle-exclamation':'circle-xmark';
+      const safeUrl=r.url.replace(/'/g,"\\'");
+      return '<div class="scan-item"><div class="scan-item-l"><i class="'+r.icon+'"></i><div class="scan-item-text"><span class="scan-domain">'+esc(r.domain)+'</span><span class="scan-name">'+esc(r.name)+(r.via&&r.via!=='failed'?' · via '+r.via:'')+'</span></div></div><div class="scan-item-r"><span class="scan-badge '+badgeClass+'"><i class="fa-solid fa-'+badgeIcon+'"></i> '+badgeText+'</span>'+(r.ips.length?'<span class="scan-ip">'+r.ips[0]+'</span>':'')+(!ok?'<button class="scan-proxy-btn" onclick="DNS.openProxy(\''+safeUrl+'\')"><i class="fa-solid fa-shield-halved"></i> Proxy</button>':'')+'</div></div>';
+    }).join('');
+  }
+};
+
+function closeScan(){if(DNS.scanning)DNS.stopScan();setTimeout(()=>{document.getElementById('scanPanel').classList.remove('visible')},DNS.scanning?500:0)}
+
+/* ===== SMART OPEN & PROXY (DNS-Aware) ===== */
+function smartOpen(url,name){DNS.smartOpen(url,name)}
+function openViaProxy(url){DNS.openProxy(url)}
 
 /* ===== HELPERS ===== */
 function esc(s){if(!s)return'';const d=document.createElement('div');d.textContent=s;return d.innerHTML}
@@ -858,14 +1405,35 @@ function openAllT(){
   if(o>0){toast('<i class="fa-solid fa-rocket"></i> Opened '+o+' tabs.');if(!lr.length)doSearch()}else toast('<i class="fa-solid fa-triangle-exclamation"></i> No sources.')
 }
 function cL(u){const d=decodeURIComponent(u);navigator.clipboard.writeText(d).then(()=>toast('<i class="fa-solid fa-copy"></i> Copied!')).catch(()=>{const t=document.createElement("textarea");t.value=d;document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);toast('<i class="fa-solid fa-copy"></i> Copied!')})}
-function cTxt(t){navigator.clipboard.writeText(t).then(()=>toast('<i class="fa-solid fa-copy"></i> '+t)).catch(()=>toast('<i class="fa-solid fa-xmark"></i> Failed'))}
-function togMir(b){const l=b.nextElementSibling;document.querySelectorAll(".mlist.show").forEach(e=>{if(e!==l)e.classList.remove("show")});l.classList.toggle("show")}
+function cTxt(t){navigator.clipboard.writeText(t).then(()=>toast('<i class="fa-solid fa-copy"></i> Copied: '+t)).catch(()=>toast('<i class="fa-solid fa-xmark"></i> Failed'))}
+function togMir(b){
+  const l=b.nextElementSibling;
+  document.querySelectorAll(".mlist.show").forEach(e=>{if(e!==l)e.classList.remove("show")});
+  l.classList.toggle("show");
+  if(l.classList.contains("show")){
+    const br=b.getBoundingClientRect();
+    if(br.top>250){l.style.bottom="calc(100% + 8px)";l.style.top="auto"}
+    else{l.style.top="calc(100% + 8px)";l.style.bottom="auto"}
+    requestAnimationFrame(()=>{
+      const lr2=l.getBoundingClientRect();
+      if(lr2.right>window.innerWidth-10){l.style.left="auto";l.style.right="0"}
+      if(lr2.left<10){l.style.left="0";l.style.right="auto"}
+    });
+  }
+}
 document.addEventListener("click",e=>{if(!e.target.closest(".mdd"))document.querySelectorAll(".mlist.show").forEach(el=>el.classList.remove("show"))});
-function clrSearch(){document.getElementById("tI").value="";document.getElementById("aI").value="";document.getElementById("iI").value="";lr=[];document.getElementById("rArea").innerHTML='<div class="empty"><i class="fa-solid fa-book-open-reader"></i><h3>Ready to Find Your Next Book</h3><p>Enter a title, author, or ISBN to search 35+ platforms</p></div>';toast('<i class="fa-solid fa-broom"></i> Cleared.')}
+function clrSearch(){document.getElementById("tI").value="";document.getElementById("aI").value="";document.getElementById("iI").value="";lr=[];document.getElementById("rArea").innerHTML='<div class="empty"><i class="fa-solid fa-book-open-reader"></i><h3>Ready to Find Your Next Book</h3><p>Enter a title, author, or ISBN to search 39+ platforms</p></div>';toast('<i class="fa-solid fa-broom"></i> Cleared.')}
 function altA(url,name){
-  const d=decodeURIComponent(url),arc='https://web.archive.org/web/*/'+d,gc='https://webcache.googleusercontent.com/search?q=cache:'+d;
+  const d=decodeURIComponent(url);
+  const arc=archiveUrl(url),gc=cacheUrl(url),px=proxyUrl(url);
   const m=document.getElementById("mM");
-  m.innerHTML='<h2><i class="fa-solid fa-rotate"></i> Alt Access<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2><div style="display:flex;flex-direction:column;gap:12px"><div class="vc"><h4><i class="fa-solid fa-link" style="color:var(--accent)"></i> Direct Link</h4><p style="word-break:break-all;font-size:.74rem">'+esc(d)+'</p><div class="vbtns"><button class="vl" onclick="oL(\''+url+'\')"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</button><button class="vl vl-a" onclick="cL(\''+url+'\')"><i class="fa-solid fa-copy"></i> Copy</button></div></div><div class="vc"><h4><i class="fa-solid fa-box-archive" style="color:var(--accent)"></i> Wayback Machine</h4><div class="vbtns"><button class="vl" onclick="oL(\''+arc+'\')"><i class="fa-solid fa-clock-rotate-left"></i> Archive</button></div></div><div class="vc"><h4><i class="fa-brands fa-google" style="color:var(--accent)"></i> Google Cache</h4><div class="vbtns"><button class="vl" onclick="oL(\''+gc+'\')"><i class="fa-solid fa-magnifying-glass"></i> Cache</button></div></div><div class="vc"><h4><i class="fa-solid fa-shield-halved" style="color:var(--green)"></i> Still blocked?</h4><ul style="font-size:.8rem;color:var(--text-2);padding-left:18px;line-height:2;margin:6px 0"><li>Change DNS to 1.1.1.1</li><li>Install WARP</li><li>Use ProtonVPN</li><li>Use Tor Browser</li></ul><div class="vbtns"><button class="vl" onclick="oL(\'https://protonvpn.com/free-vpn\')"><i class="fa-solid fa-download"></i> ProtonVPN</button><button class="vl vl-a" onclick="oL(\'https://www.torproject.org/download/\')"><i class="fa-solid fa-user-secret"></i> Tor</button></div></div></div>';
+  m.innerHTML='<h2><i class="fa-solid fa-rotate"></i> Alternative Access — '+esc(decodeURIComponent(name))+'<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2>'+
+  '<p style="font-size:.82rem;color:var(--text-2);margin-bottom:18px;line-height:1.7">If the site is blocked by your ISP, try these alternatives. <strong style="color:var(--text-1)">DNS 1.1.1.1 fixes most blocks.</strong></p>'+
+  '<div class="vc" style="border-color:rgba(100,210,255,.15)"><h4><i class="fa-solid fa-shield-halved" style="color:var(--cyan)"></i> Google Translate Proxy (Best)</h4><p>Routes the site through Google Translate, bypassing most ISP blocks.</p><div class="vbtns"><button class="vl" onclick="oL(\''+px+'\')"><i class="fa-solid fa-shield-halved"></i> Open via Proxy</button></div></div>'+
+  '<div class="vc"><h4><i class="fa-solid fa-link" style="color:var(--accent)"></i> Direct Link</h4><p style="word-break:break-all;font-size:.74rem">'+esc(d)+'</p><div class="vbtns"><button class="vl" onclick="oL(\''+url+'\')"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</button><button class="vl vl-a" onclick="cL(\''+url+'\')"><i class="fa-solid fa-copy"></i> Copy</button></div></div>'+
+  '<div class="vc"><h4><i class="fa-solid fa-box-archive" style="color:var(--accent)"></i> Wayback Machine</h4><div class="vbtns"><button class="vl" onclick="oL(\''+arc+'\')"><i class="fa-solid fa-clock-rotate-left"></i> Archive</button></div></div>'+
+  '<div class="vc"><h4><i class="fa-brands fa-google" style="color:var(--accent)"></i> Google Cache</h4><div class="vbtns"><button class="vl" onclick="oL(\''+gc+'\')"><i class="fa-solid fa-magnifying-glass"></i> Cache</button></div></div>'+
+  '<div class="vc"><h4><i class="fa-solid fa-shield-halved" style="color:var(--green)"></i> Permanent Fix: Change DNS</h4><p>Set DNS to 1.1.1.1 to unblock ~80% of sites permanently.</p><div class="vbtns"><button class="vl" onclick="clsM();openDnsWizard()"><i class="fa-solid fa-wand-magic-sparkles"></i> DNS Wizard</button><button class="vl vl-a" onclick="oL(\'https://one.one.one.one/\')"><i class="fa-solid fa-download"></i> Get WARP</button></div></div>';
   document.getElementById("mOv").classList.add("on");lockScroll();
 }
 
@@ -915,25 +1483,28 @@ function closeAllPanels(){
 function updSt(){const a=document.getElementById("sS"),b=document.getElementById("sSe"),c=document.getElementById("sFa");if(a)a.textContent=S.length;if(b)b.textContent=sc;if(c)c.textContent=favs.size}
 
 /* ===== MODALS ===== */
-function openM(t){const m=document.getElementById("mM");if(t==="sources")rSrcM(m);else if(t==="vpn")rVpnM(m);else if(t==="dns")rDnsM(m);else if(t==="ts")rTsM(m);document.getElementById("mOv").classList.add("on");lockScroll()}
+function openM(t){const m=document.getElementById("mM");if(t==="sources")rSrcM(m);else if(t==="vpn")rVpnM(m);else if(t==="dns")openDnsWizard();else if(t==="ts")rTsM(m);if(t!=="dns"){document.getElementById("mOv").classList.add("on");lockScroll()}}
 function rSrcM(m){
   const bm={public:{c:"b-pub",t:"Public"},search:{c:"b-sea",t:"Search"},restricted:{c:"b-res",t:"Restricted"},tool:{c:"b-tool",t:"Tool"},guide:{c:"b-guide",t:"Guide"}};
   let h='<h2><i class="fa-solid fa-circle-info"></i> All Sources ('+S.length+')<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2>';
-  S.forEach(s=>{const b=bm[s.tp]||bm.public;h+='<div class="msi"><h4><i class="'+s.ic+'"></i> '+esc(s.n)+' <span class="bsm '+b.c+'">'+b.t+'</span></h4><p>'+esc(s.d)+'</p>'+(s.nt?'<p style="color:var(--orange);font-size:.74rem;margin-top:3px"><i class="fa-solid fa-triangle-exclamation" style="font-size:9px"></i> '+esc(s.nt)+'</p>':'')+(s.mr&&s.mr.length?'<p style="color:var(--accent);font-size:.72rem;margin-top:2px"><i class="fa-solid fa-clone" style="font-size:9px"></i> '+s.mr.length+' mirror(s)</p>':'')+'</div>'});
+  S.forEach(s=>{const b=bm[s.tp]||bm.public;h+='<div class="msi"><h4><i class="'+s.ic+'"></i> '+esc(s.n)+' <span class="bsm '+b.c+'">'+b.t+'</span></h4><p>'+esc(s.d)+'</p>'+(s.nt?'<p style="color:var(--orange);font-size:.74rem;margin-top:3px"><i class="fa-solid fa-triangle-exclamation" style="font-size:9px"></i> '+esc(s.nt)+'</p>':'')+(s.mr&&s.mr.length?'<p style="color:var(--accent);font-size:.72rem;margin-top:5px"><i class="fa-solid fa-server" style="font-size:9px"></i> <strong>'+s.mr.length+' Mirror'+(s.mr.length>1?'s':'')+':</strong> '+s.mr.map(m=>esc(m.l)).join(', ')+'</p>':'')+'</div>'});
   m.innerHTML=h;
 }
 function rVpnM(m){
-  m.innerHTML='<h2><i class="fa-solid fa-shield-halved"></i> VPN & Access<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2><div class="m-tabs"><button class="m-tab on" onclick="swT(this,\'tv\')"><i class="fa-solid fa-shield-halved"></i> VPN</button><button class="m-tab" onclick="swT(this,\'td\')"><i class="fa-solid fa-globe"></i> DNS</button><button class="m-tab" onclick="swT(this,\'tt\')"><i class="fa-solid fa-user-secret"></i> Tor</button><button class="m-tab" onclick="swT(this,\'tp\')"><i class="fa-solid fa-lightbulb"></i> Tips</button></div><div class="mtc on" id="tv"><div class="vc"><h4><i class="fa-solid fa-shield" style="color:var(--green)"></i> ProtonVPN</h4><p>Unlimited bandwidth, no ads, no logs.</p><div class="vtags"><span class="vtag">Unlimited</span><span class="vtag">No Logs</span></div><div class="vbtns"><button class="vl" onclick="oL(\'https://protonvpn.com/free-vpn\')"><i class="fa-solid fa-download"></i> Get Free</button></div><div class="vss"><h4>Setup Steps</h4><div class="vs"><span class="vsn">1</span><span class="vst">Go to <strong>protonvpn.com</strong></span></div><div class="vs"><span class="vsn">2</span><span class="vst">Create free account</span></div><div class="vs"><span class="vsn">3</span><span class="vst">Download &amp; install</span></div><div class="vs"><span class="vsn">4</span><span class="vst">Click <strong>Quick Connect</strong></span></div></div></div><div class="vc"><h4><i class="fa-solid fa-wind" style="color:var(--accent)"></i> Windscribe</h4><p>10GB/mo free with ad blocker.</p><div class="vtags"><span class="vtag">10GB/Mo</span></div><div class="vbtns"><button class="vl" onclick="oL(\'https://windscribe.com/signup\')"><i class="fa-solid fa-download"></i> Free</button></div></div><div class="vc"><h4><i class="fa-brands fa-cloudflare" style="color:var(--cyan)"></i> Cloudflare WARP</h4><p>One-click DNS + VPN solution.</p><div class="vtags"><span class="vtag">Free</span><span class="vtag">One Click</span></div><div class="vbtns"><button class="vl" onclick="oL(\'https://1.1.1.1/\')"><i class="fa-solid fa-download"></i> WARP</button></div></div></div><div class="mtc" id="td"><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-bottom:14px"><div class="dns-i" onclick="cTxt(\'1.1.1.1\')"><strong>Cloudflare</strong><code>1.1.1.1</code></div><div class="dns-i" onclick="cTxt(\'8.8.8.8\')"><strong>Google</strong><code>8.8.8.8</code></div><div class="dns-i" onclick="cTxt(\'9.9.9.9\')"><strong>Quad9</strong><code>9.9.9.9</code></div><div class="dns-i" onclick="cTxt(\'208.67.222.222\')"><strong>OpenDNS</strong><code>208.67.222.222</code></div><div class="dns-i" onclick="cTxt(\'94.140.14.14\')"><strong>AdGuard</strong><code>94.140.14.14</code></div><div class="dns-i" onclick="cTxt(\'76.76.2.0\')"><strong>ControlD</strong><code>76.76.2.0</code></div></div><div class="vc"><h4><i class="fa-solid fa-desktop" style="color:var(--accent)"></i> How to Change DNS</h4><div class="vss"><h4>Windows</h4><div class="vs"><span class="vsn">1</span><span class="vst"><strong>Settings &rarr; Network &rarr; Adapter</strong></span></div><div class="vs"><span class="vsn">2</span><span class="vst"><strong>Properties &rarr; TCP/IPv4</strong></span></div><div class="vs"><span class="vsn">3</span><span class="vst">Enter <strong>1.1.1.1</strong> &amp; <strong>1.0.0.1</strong></span></div></div><div class="vss" style="margin-top:8px"><h4>Android</h4><div class="vs"><span class="vsn">1</span><span class="vst"><strong>Settings &rarr; Private DNS</strong></span></div><div class="vs"><span class="vsn">2</span><span class="vst">Enter <strong>one.one.one.one</strong></span></div></div><div class="vss" style="margin-top:8px"><h4>iOS</h4><div class="vs"><span class="vsn">1</span><span class="vst"><strong>Wi-Fi &rarr; (i) &rarr; DNS &rarr; Manual</strong></span></div><div class="vs"><span class="vsn">2</span><span class="vst">Add <strong>1.1.1.1</strong></span></div></div></div></div><div class="mtc" id="tt"><div class="vc"><h4><i class="fa-solid fa-user-secret" style="color:var(--accent)"></i> Tor Browser</h4><p>Maximum anonymity and access to blocked sites.</p><div class="vtags"><span class="vtag">Free</span><span class="vtag">Anonymous</span></div><div class="vbtns"><button class="vl" onclick="oL(\'https://www.torproject.org/download/\')"><i class="fa-solid fa-download"></i> Download Tor</button></div></div><div class="vc"><h4><i class="fa-solid fa-network-wired" style="color:var(--accent)"></i> I2P Network</h4><p>Required for The Free Book Library.</p><div class="vbtns"><button class="vl" onclick="oL(\'https://geti2p.net/en/download\')"><i class="fa-solid fa-download"></i> Get I2P</button></div></div></div><div class="mtc" id="tp"><div class="vc"><h4><i class="fa-solid fa-list-ol" style="color:var(--accent)"></i> Access Priority</h4><div class="vss"><div class="vs"><span class="vsn">1</span><span class="vst"><strong>Change DNS</strong> &mdash; fixes ~60%</span></div><div class="vs"><span class="vsn">2</span><span class="vst"><strong>Install WARP</strong> &mdash; fixes ~80%</span></div><div class="vs"><span class="vsn">3</span><span class="vst"><strong>ProtonVPN</strong> &mdash; fixes ~95%</span></div><div class="vs"><span class="vsn">4</span><span class="vst"><strong>Tor Browser</strong> &mdash; fixes ~99%</span></div></div></div><div class="vc"><h4><i class="fa-brands fa-telegram" style="color:var(--accent)"></i> Need Help?</h4><p>Contact the creator directly.</p><div class="vbtns"><a href="https://t.me/Owaisusuf" target="_blank" rel="noopener" class="vl" style="text-decoration:none"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></div></div></div>';
+  m.innerHTML='<h2><i class="fa-solid fa-globe"></i> VPN & Access Guide<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2><div class="m-tabs"><button class="m-tab on" onclick="swT(this,\'tv\')"><i class="fa-solid fa-shield-halved"></i> DNS (Rec.)</button><button class="m-tab" onclick="swT(this,\'tvpn\')"><i class="fa-solid fa-globe"></i> VPN</button><button class="m-tab" onclick="swT(this,\'tt\')"><i class="fa-solid fa-user-secret"></i> Tor</button><button class="m-tab" onclick="swT(this,\'tp\')"><i class="fa-solid fa-lightbulb"></i> Tips</button></div>'+
+  '<div class="mtc on" id="tv"><div class="vc" style="border-color:rgba(100,210,255,.15)"><h4><i class="fa-solid fa-shield-halved" style="color:var(--cyan)"></i> DNS 1.1.1.1 — Recommended First Step</h4><p>Changing DNS alone unblocks ~80% of sites. No app needed on most devices.</p><div class="vbtns" style="margin-bottom:10px"><button class="vl" onclick="clsM();openDnsWizard()"><i class="fa-solid fa-wand-magic-sparkles"></i> Open DNS Wizard</button><button class="vl vl-a" onclick="oL(\'https://one.one.one.one/\')"><i class="fa-solid fa-download"></i> Get WARP App</button></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:12px"><div class="dns-i" onclick="cTxt(\'1.1.1.1\')"><strong>Cloudflare</strong><code>1.1.1.1</code></div><div class="dns-i" onclick="cTxt(\'8.8.8.8\')"><strong>Google</strong><code>8.8.8.8</code></div><div class="dns-i" onclick="cTxt(\'9.9.9.9\')"><strong>Quad9</strong><code>9.9.9.9</code></div></div></div></div>'+
+  '<div class="mtc" id="tvpn"><div class="vc"><h4><i class="fa-solid fa-shield" style="color:var(--green)"></i> ProtonVPN (Free)</h4><p>Unlimited bandwidth, no ads, no logs. Best free VPN.</p><div class="vtags"><span class="vtag">Unlimited</span><span class="vtag">No Logs</span></div><div class="vbtns"><button class="vl" onclick="oL(\'https://protonvpn.com/free-vpn\')"><i class="fa-solid fa-download"></i> Get Free</button></div></div><div class="vc"><h4><i class="fa-solid fa-wind" style="color:var(--accent)"></i> Windscribe</h4><p>10GB/month free with built-in ad blocker.</p><div class="vbtns"><button class="vl" onclick="oL(\'https://windscribe.com/signup\')"><i class="fa-solid fa-download"></i> Free</button></div></div><div class="vc"><h4><i class="fa-brands fa-cloudflare" style="color:var(--cyan)"></i> Cloudflare WARP</h4><p>One-click DNS+VPN. Easiest solution.</p><div class="vbtns"><button class="vl" onclick="oL(\'https://one.one.one.one/\')"><i class="fa-solid fa-download"></i> WARP</button></div></div></div>'+
+  '<div class="mtc" id="tt"><div class="vc"><h4><i class="fa-solid fa-user-secret" style="color:var(--accent)"></i> Tor Browser</h4><p>Maximum anonymity. Access .onion sites and bypass all blocks.</p><div class="vtags"><span class="vtag">Free</span><span class="vtag">Anonymous</span></div><div class="vbtns"><button class="vl" onclick="oL(\'https://www.torproject.org/download/\')"><i class="fa-solid fa-download"></i> Download Tor</button></div></div><div class="vc"><h4><i class="fa-solid fa-network-wired" style="color:var(--accent)"></i> I2P Network</h4><p>Required for The Free Book Library.</p><div class="vbtns"><button class="vl" onclick="oL(\'https://geti2p.net/en/download\')"><i class="fa-solid fa-download"></i> Get I2P</button></div></div></div>'+
+  '<div class="mtc" id="tp"><div class="vc"><h4><i class="fa-solid fa-list-ol" style="color:var(--accent)"></i> Access Priority — Try In Order</h4><div class="vss"><div class="vs"><span class="vsn">1</span><span class="vst"><strong>Change DNS to 1.1.1.1</strong> — fixes ~80% of blocks</span></div><div class="vs"><span class="vsn">2</span><span class="vst"><strong>Install WARP app</strong> — fixes ~90%</span></div><div class="vs"><span class="vsn">3</span><span class="vst"><strong>Use Proxy button</strong> — fixes most remaining</span></div><div class="vs"><span class="vsn">4</span><span class="vst"><strong>ProtonVPN</strong> — fixes ~95%</span></div><div class="vs"><span class="vsn">5</span><span class="vst"><strong>Tor Browser</strong> — fixes ~99%</span></div></div></div><div class="vc"><h4><i class="fa-brands fa-telegram" style="color:var(--accent)"></i> Need Help?</h4><p>Contact the creator directly for support.</p><div class="vbtns"><a href="https://t.me/Owaisusuf" target="_blank" rel="noopener" class="vl" style="text-decoration:none"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></div></div></div>';
 }
-function rDnsM(m){m.innerHTML='<h2><i class="fa-solid fa-globe"></i> Quick DNS<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2><div class="vc"><h4><i class="fa-brands fa-cloudflare" style="color:var(--accent)"></i> Cloudflare WARP</h4><p>Easiest one-click solution.</p><div class="vbtns"><button class="vl" onclick="oL(\'https://1.1.1.1/\')"><i class="fa-solid fa-download"></i> Get WARP</button></div></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:12px"><div class="dns-i" onclick="cTxt(\'1.1.1.1\')"><strong>Cloudflare</strong><code>1.1.1.1</code></div><div class="dns-i" onclick="cTxt(\'8.8.8.8\')"><strong>Google</strong><code>8.8.8.8</code></div><div class="dns-i" onclick="cTxt(\'9.9.9.9\')"><strong>Quad9</strong><code>9.9.9.9</code></div></div>'}
-function rTsM(m){m.innerHTML='<h2><i class="fa-solid fa-wrench"></i> Troubleshoot<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2><div class="ts"><h4 style="color:var(--red)"><i class="fa-solid fa-ban"></i> Can\'t reach site</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i><strong>Change DNS</strong> to 1.1.1.1</li><li><i class="fa-solid fa-chevron-right"></i>Try a <strong>mirror link</strong></li><li><i class="fa-solid fa-chevron-right"></i>Use <strong>Alt Access</strong> button</li></ul></div><div class="ts"><h4 style="color:var(--orange)"><i class="fa-solid fa-lock"></i> SSL Error</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i>Check your <strong>date &amp; time</strong></li><li><i class="fa-solid fa-chevron-right"></i>Clear browser cache</li></ul></div><div class="ts"><h4 style="color:var(--accent)"><i class="fa-solid fa-window-maximize"></i> Popups blocked</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i>Allow popups for this site</li></ul></div><div class="ts"><h4 style="color:var(--accent)"><i class="fa-brands fa-telegram"></i> Need Help?</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i><a href="https://t.me/Owaisusuf" target="_blank" rel="noopener"><strong>Contact @Owaisusuf</strong></a></li></ul></div>'}
+function rTsM(m){m.innerHTML='<h2><i class="fa-solid fa-wrench"></i> Troubleshoot<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2><div class="ts"><h4 style="color:var(--red)"><i class="fa-solid fa-ban"></i> Site Blocked</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i>Change DNS to <strong>1.1.1.1</strong> — <span onclick="openDnsWizard()" style="color:var(--accent);cursor:pointer;text-decoration:underline">Open DNS Wizard</span></li><li><i class="fa-solid fa-chevron-right"></i>Use the <strong>Proxy</strong> button on the result card</li><li><i class="fa-solid fa-chevron-right"></i>Try a <strong>mirror link</strong></li><li><i class="fa-solid fa-chevron-right"></i>Use <strong>Alt Access</strong> button for cached versions</li></ul></div><div class="ts"><h4 style="color:var(--orange)"><i class="fa-solid fa-lock"></i> SSL Error</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i>Check your <strong>date & time</strong></li><li><i class="fa-solid fa-chevron-right"></i>Clear browser cache</li><li><i class="fa-solid fa-chevron-right"></i>Try a different mirror</li></ul></div><div class="ts"><h4 style="color:var(--accent)"><i class="fa-solid fa-window-maximize"></i> Popups Blocked</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i>Allow popups for this site in browser settings</li></ul></div><div class="ts"><h4 style="color:var(--accent)"><i class="fa-brands fa-telegram"></i> Need Help?</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i><a href="https://t.me/Owaisusuf" target="_blank" rel="noopener"><strong>Contact @Owaisusuf</strong></a></li></ul></div>'}
 
 function swT(b,id){b.closest(".modal").querySelectorAll(".m-tab").forEach(t=>t.classList.remove("on"));b.closest(".modal").querySelectorAll(".mtc").forEach(c=>c.classList.remove("on"));b.classList.add("on");document.getElementById(id).classList.add("on")}
 function clsM(){document.getElementById("mOv").classList.remove("on");unlockScroll()}
 function mClose(e){if(e.target===document.getElementById("mOv"))clsM()}
 
 /* ===== TOAST ===== */
-function toast(m){const c=document.getElementById("tC"),t=document.createElement("div");t.className="tst";t.innerHTML=m;c.appendChild(t);setTimeout(()=>{t.style.transition="opacity .4s,transform .4s";t.style.opacity="0";t.style.transform="translateY(8px) scale(.95)";setTimeout(()=>t.remove(),400)},3000)}
+function toast(m){const c=document.getElementById("tC"),t=document.createElement("div");t.className="tst";t.innerHTML=m;c.appendChild(t);setTimeout(()=>{t.style.transition="opacity .4s,transform .4s";t.style.opacity="0";t.style.transform="translateY(8px) scale(.95)";setTimeout(()=>t.remove(),400)},3500)}
 
 /* ===== KEYBOARD ===== */
 document.addEventListener("keydown",e=>{
