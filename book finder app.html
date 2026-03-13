@@ -1,0 +1,1523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Universal Book Finder — by Owaisism</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root {
+  --bg-0:#0b0f1a;--bg-1:#101625;--bg-2:#161d2e;--bg-3:#1c2438;--bg-4:#242e45;
+  --bg-glass:rgba(16,22,37,.85);--bg-card:rgba(22,29,46,.6);
+  --text-0:#fff;--text-1:#f5f5f7;--text-2:#86868b;--text-3:#6e6e73;
+  --accent:#2997ff;--accent-dim:rgba(41,151,255,.12);
+  --green:#30d158;--yellow:#ffd60a;--orange:#ff9f0a;--red:#ff453a;--cyan:#64d2ff;--purple:#bf5af2;
+  --green-dim:rgba(48,209,88,.1);--yellow-dim:rgba(255,214,10,.1);--orange-dim:rgba(255,159,10,.1);--red-dim:rgba(255,69,58,.08);
+  --border:rgba(255,255,255,.06);--border-h:rgba(255,255,255,.12);
+  --shadow:0 8px 32px rgba(0,0,0,.35);--shadow-lg:0 20px 60px rgba(0,0,0,.5);--shadow-card:0 4px 24px rgba(0,0,0,.3);
+  --r:24px;--r-md:18px;--r-sm:14px;--r-xs:10px;
+  --tr:.3s cubic-bezier(.4,0,.2,1);--tr-spring:.5s cubic-bezier(.25,.46,.45,.94);
+  --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-tap-highlight-color:transparent}
+body{font-family:var(--font);background:var(--bg-0);color:var(--text-1);min-height:100vh;min-height:100dvh;overflow-x:hidden;line-height:1.6;font-size:15px;-webkit-font-smoothing:antialiased}
+body.no-scroll{overflow:hidden}
+a{color:var(--accent);text-decoration:none;transition:var(--tr)}
+a:hover{opacity:.85}
+::selection{background:var(--accent);color:#fff}
+::-webkit-scrollbar{width:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.08);border-radius:6px}
+input,button,select,textarea{font-family:var(--font);font-size:inherit}
+button{cursor:pointer;border:none;background:none}
+img{max-width:100%;height:auto}
+
+/* ===== LOGIN ===== */
+.login-overlay{position:fixed;inset:0;z-index:9999;background:var(--bg-0);display:flex;align-items:center;justify-content:center;transition:opacity .5s,visibility .5s;padding:20px;overflow-y:auto}
+.login-overlay.hidden{opacity:0;visibility:hidden;pointer-events:none}
+.login-card{position:relative;background:var(--bg-1);border:1px solid var(--border-h);border-radius:var(--r);padding:40px 36px;width:100%;max-width:420px;box-shadow:var(--shadow-lg);text-align:center}
+.l-icon{width:60px;height:60px;margin:0 auto 18px;background:var(--accent);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:24px;color:#fff}
+.login-card h1{font-size:1.6rem;font-weight:800;letter-spacing:-.5px;color:var(--text-0);margin-bottom:4px}
+.login-card .l-tag{color:var(--text-2);font-size:.85rem;margin-bottom:4px}
+.login-card .l-qt{color:var(--text-3);font-style:italic;font-size:.78rem;margin-bottom:22px;font-weight:500}
+.l-notice{background:var(--orange-dim);border:1px solid rgba(255,159,10,.08);border-radius:var(--r-sm);padding:14px 16px;margin-bottom:18px;font-size:.8rem;color:var(--text-2);line-height:1.7;text-align:left}
+.l-notice i{color:var(--orange);margin-right:4px}
+.l-notice strong{color:var(--text-1)}
+.l-notice .tg-l{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-weight:600;margin-top:8px;font-size:.78rem}
+.l-err{color:var(--red);font-size:.8rem;margin-bottom:14px;display:none;animation:shake .4s;background:var(--red-dim);padding:12px 16px;border-radius:var(--r-xs);text-align:left}
+.l-err i{margin-right:4px}
+@keyframes shake{0%,100%{transform:translateX(0)}25%,75%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+.l-field{margin-bottom:14px;text-align:left}
+.l-field label{display:flex;align-items:center;gap:5px;font-size:.72rem;font-weight:600;color:var(--text-2);margin-bottom:7px;text-transform:uppercase;letter-spacing:1px}
+.l-field label i{font-size:11px;color:var(--accent)}
+.l-field input{width:100%;padding:13px 16px;border:1px solid var(--border-h);border-radius:var(--r-xs);background:var(--bg-3);color:var(--text-1);font-size:.92rem;outline:none;transition:var(--tr)}
+.l-field input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+.l-field input::placeholder{color:var(--text-3)}
+.pw-tog{position:relative}
+.pw-tog input{padding-right:48px}
+.pw-tog button{position:absolute;right:12px;top:50%;transform:translateY(-50%);color:var(--text-3);font-size:15px;padding:6px;border-radius:6px;transition:var(--tr);display:flex}
+.pw-tog button:hover{color:var(--text-1)}
+.l-btn{width:100%;padding:14px;border:none;border-radius:var(--r-xs);background:var(--accent);color:#fff;font-size:.92rem;font-weight:700;transition:var(--tr);display:flex;align-items:center;justify-content:center;gap:8px;margin-top:6px}
+.l-btn:hover{transform:scale(1.02);box-shadow:0 8px 30px rgba(41,151,255,.25)}
+.l-btn:active{transform:scale(.98)}
+.l-btn:disabled{opacity:.4;cursor:not-allowed;transform:none!important}
+.l-att{font-size:.74rem;color:var(--text-3);margin-top:10px}
+.l-foot{margin-top:22px;font-size:.74rem;color:var(--text-3);line-height:1.9}
+.l-foot strong{color:var(--text-2)}
+.l-foot .tg-f{display:inline-flex;align-items:center;gap:4px;color:var(--accent);font-weight:600}
+
+/* ===== APP ===== */
+.app{display:none;opacity:0;transition:opacity .5s}
+.app.on{display:block;opacity:1}
+
+/* ===== TOPBAR ===== */
+.topbar{position:sticky;top:0;z-index:100;background:var(--bg-glass);backdrop-filter:blur(30px) saturate(1.4);-webkit-backdrop-filter:blur(30px) saturate(1.4);border-bottom:1px solid var(--border);padding:0 20px;height:56px;display:flex;align-items:center;justify-content:space-between;gap:10px}
+.tb-l{display:flex;align-items:center;gap:10px;min-width:0;flex:1;overflow:hidden}
+.tb-logo{width:34px;height:34px;background:var(--accent);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff;flex-shrink:0}
+.tb-inf{min-width:0;overflow:hidden}
+.tb-t{font-size:.88rem;font-weight:700;color:var(--text-0);white-space:nowrap;letter-spacing:-.3px;overflow:hidden;text-overflow:ellipsis}
+.tb-u{font-size:.7rem;color:var(--text-3);display:flex;align-items:center;gap:5px;white-space:nowrap}
+.tb-r{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.ib{width:36px;height:36px;border:1px solid var(--border);border-radius:var(--r-xs);color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:13px;transition:var(--tr);flex-shrink:0;text-decoration:none}
+.ib:hover{background:var(--bg-3);color:var(--text-0);border-color:var(--border-h)}
+.ib.dng:hover{color:var(--red);border-color:rgba(255,69,58,.2)}
+.ib.warp-btn{border-color:rgba(41,151,255,.2);color:var(--accent)}
+.ib.warp-btn:hover{background:var(--accent-dim);border-color:var(--accent)}
+.tb-desk{display:flex;align-items:center;gap:6px}
+
+/* ===== HAMBURGER ===== */
+.hamburger{display:none;width:38px;height:38px;border:1px solid var(--border);border-radius:var(--r-xs);color:var(--text-1);align-items:center;justify-content:center;font-size:17px;flex-shrink:0;transition:var(--tr);background:transparent}
+.hamburger:hover{background:var(--bg-3)}
+
+/* ===== MOBILE MENU ===== */
+.mob-overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.mob-overlay.open{opacity:1;visibility:visible}
+.mob-menu{position:fixed;top:0;right:0;bottom:0;width:280px;max-width:82vw;background:var(--bg-1);border-left:1px solid var(--border);z-index:510;padding:20px;display:flex;flex-direction:column;gap:6px;transform:translateX(100%);transition:transform .35s cubic-bezier(.4,0,.2,1);overflow-y:auto;-webkit-overflow-scrolling:touch}
+.mob-menu.open{transform:translateX(0)}
+.mm-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid var(--border)}
+.mm-h h3{font-size:.92rem;font-weight:700;color:var(--text-0);display:flex;align-items:center;gap:6px}
+.mm-h h3 i{color:var(--accent);font-size:14px}
+.mm-close{width:34px;height:34px;border-radius:var(--r-xs);border:1px solid var(--border);color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:13px;transition:var(--tr)}
+.mm-close:hover{border-color:var(--red);color:var(--red);background:var(--red-dim)}
+.mm-item{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:var(--r-xs);color:var(--text-1);font-size:.88rem;font-weight:500;background:var(--bg-3);transition:var(--tr);width:100%;text-align:left;text-decoration:none;cursor:pointer;border:1px solid transparent}
+.mm-item:hover{background:var(--bg-4);border-color:var(--border)}
+.mm-item:active{transform:scale(.97)}
+.mm-item i{width:22px;text-align:center;color:var(--accent);font-size:15px;flex-shrink:0}
+.mm-item.dng{color:var(--red)}
+.mm-item.dng i{color:var(--red)}
+.mm-item.warp-m{color:var(--cyan)}
+.mm-item.warp-m i{color:var(--cyan)}
+
+/* ===== CONTAINER ===== */
+.ctr{max-width:1100px;margin:0 auto;padding:0 20px}
+
+/* ===== HERO ===== */
+.hero{padding:44px 0 26px;text-align:center}
+.hero-ic{width:56px;height:56px;background:var(--accent);border-radius:15px;display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;margin:0 auto 16px}
+.hero h1{font-size:2.1rem;font-weight:800;letter-spacing:-1px;color:var(--text-0);margin-bottom:6px}
+.hero .sub{color:var(--text-2);font-size:.95rem;margin-bottom:16px}
+.hero .qt-box{display:inline-block;padding:10px 22px;background:var(--accent-dim);border-radius:var(--r-sm);margin-bottom:14px;max-width:100%}
+.hero .qt{font-style:italic;color:var(--accent);font-size:.88rem;font-weight:500;transition:opacity .4s;word-break:break-word}
+.hero .cred{font-size:.78rem;color:var(--text-3)}
+.hero .cred a{color:var(--accent);font-weight:600}
+
+/* ===== DNS PROTECTION BANNER ===== */
+.dns-banner{background:linear-gradient(135deg,rgba(41,151,255,.08),rgba(100,210,255,.05));border:1px solid rgba(41,151,255,.12);border-radius:var(--r);padding:24px;margin:0 0 22px;position:relative;overflow:hidden}
+.dns-banner.dismissed{display:none}
+.dns-b-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}
+.dns-b-head h3{font-size:1rem;font-weight:700;color:var(--text-0);display:flex;align-items:center;gap:8px}
+.dns-b-head h3 i{color:var(--cyan);font-size:16px}
+.dns-b-head .dns-status{font-size:.72rem;padding:5px 12px;border-radius:20px;font-weight:700;display:flex;align-items:center;gap:5px}
+.dns-status.active{background:var(--green-dim);color:var(--green)}
+.dns-status.inactive{background:var(--orange-dim);color:var(--orange)}
+.dns-b-dismiss{position:absolute;top:12px;right:12px;width:28px;height:28px;border-radius:8px;border:1px solid var(--border);color:var(--text-3);display:flex;align-items:center;justify-content:center;font-size:11px;transition:var(--tr)}
+.dns-b-dismiss:hover{background:var(--red-dim);color:var(--red);border-color:rgba(255,69,58,.2)}
+.dns-b-body{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-bottom:16px}
+.dns-card{background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-sm);padding:14px;cursor:pointer;transition:var(--tr);text-align:center}
+.dns-card:hover{border-color:var(--accent);background:var(--bg-4);transform:translateY(-1px)}
+.dns-card:active{transform:scale(.98)}
+.dns-card .dc-icon{font-size:20px;margin-bottom:6px;color:var(--accent)}
+.dns-card h4{font-size:.82rem;font-weight:700;color:var(--text-0);margin-bottom:2px}
+.dns-card code{font-size:.82rem;color:var(--cyan);font-weight:700;font-family:var(--font)}
+.dns-card p{font-size:.68rem;color:var(--text-3);margin-top:4px}
+.dns-b-actions{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.dns-b-foot{font-size:.72rem;color:var(--text-3);display:flex;align-items:center;gap:5px}
+.dns-b-foot i{color:var(--accent);font-size:10px}
+
+/* ===== STATS ===== */
+.stats{display:flex;justify-content:center;gap:8px;margin:0 0 22px;flex-wrap:wrap}
+.st{display:flex;align-items:center;gap:6px;padding:9px 16px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--r-sm);font-size:.78rem;color:var(--text-2);transition:var(--tr)}
+.st:hover{border-color:var(--border-h)}
+.st i{color:var(--accent);font-size:11px}
+.sv{font-weight:800;color:var(--text-0);font-size:.88rem;margin-right:2px}
+
+/* ===== SEARCH PANEL ===== */
+.spanel{background:var(--bg-1);border:1px solid var(--border);border-radius:var(--r);padding:26px;margin:0 0 30px;box-shadow:var(--shadow)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr .7fr;gap:14px;margin-bottom:18px}
+.fld label{display:flex;align-items:center;gap:5px;font-size:.7rem;font-weight:600;color:var(--text-2);margin-bottom:7px;text-transform:uppercase;letter-spacing:1px}
+.fld label i{font-size:10px;color:var(--accent)}
+.fld input{width:100%;padding:13px 16px;border:1px solid var(--border);border-radius:var(--r-xs);background:var(--bg-3);color:var(--text-1);font-size:.92rem;transition:var(--tr);outline:none}
+.fld input:focus{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim)}
+.fld input::placeholder{color:var(--text-3)}
+.brow{display:flex;gap:8px;flex-wrap:wrap}
+.btn{padding:11px 20px;border:none;border-radius:var(--r-xs);font-size:.84rem;font-weight:600;transition:var(--tr);display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.btn:hover{transform:scale(1.03)}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--accent);color:#fff}
+.btn-p:hover{box-shadow:0 6px 20px rgba(41,151,255,.2)}
+.btn-s{background:var(--bg-3);color:var(--text-1);border:1px solid var(--border)}
+.btn-s:hover{border-color:var(--border-h);background:var(--bg-4)}
+.btn-g{background:var(--green);color:#fff}
+.btn-sm{padding:8px 14px;font-size:.78rem}
+.btn-warp{background:rgba(100,210,255,.12);color:var(--cyan);border:1px solid rgba(100,210,255,.15)}
+.btn-warp:hover{background:rgba(100,210,255,.2);border-color:rgba(100,210,255,.3)}
+
+/* ACCESS BANNER */
+.abanner{background:var(--orange-dim);border:1px solid rgba(255,159,10,.06);border-radius:var(--r-md);padding:18px 20px;margin-top:18px;display:flex;gap:14px;align-items:flex-start}
+.abanner .ab-i{font-size:17px;color:var(--orange);flex-shrink:0;margin-top:2px}
+.abanner .ab-b{flex:1;min-width:0}
+.abanner .ab-b h4{font-size:.88rem;color:var(--orange);margin-bottom:4px;font-weight:700}
+.abanner .ab-b p{font-size:.8rem;color:var(--text-2);line-height:1.6}
+.ab-bt{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+/* FILTERS */
+.fsec{margin-top:18px}
+.fhd{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.fhd h3{font-size:.88rem;color:var(--text-2);font-weight:600;display:flex;align-items:center;gap:6px}
+.fhd h3 i{font-size:12px;color:var(--accent)}
+.fhd-b{display:flex;gap:5px;flex-wrap:wrap}
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:4px;max-height:0;overflow:hidden;transition:max-height .5s}
+.fgrid.open{max-height:2000px}
+.fi{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:var(--r-xs);cursor:pointer;font-size:.82rem;user-select:none;transition:background var(--tr)}
+.fi:hover{background:var(--bg-4)}
+.fi input[type="checkbox"]{accent-color:var(--accent);width:16px;height:16px;cursor:pointer;flex-shrink:0}
+.fi .bsm{font-size:.6rem;padding:3px 9px;border-radius:6px;font-weight:700;margin-left:auto;white-space:nowrap;text-transform:uppercase;letter-spacing:.5px}
+.b-pub{background:var(--green-dim);color:var(--green)}
+.b-sea{background:var(--accent-dim);color:var(--accent)}
+.b-res{background:var(--orange-dim);color:var(--orange)}
+.b-tool{background:var(--yellow-dim);color:var(--yellow)}
+.b-guide{background:rgba(191,90,242,.1);color:var(--purple)}
+
+/* ===== RESULTS ===== */
+.rarea{margin:0 0 40px}
+.rhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.rhead h2{font-size:1.35rem;font-weight:700;letter-spacing:-.5px;display:flex;align-items:center;gap:8px;color:var(--text-0);min-width:0}
+.rhead h2 i{color:var(--accent);font-size:15px}
+.rcnt{font-size:.82rem;color:var(--text-3)}
+.rgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.rc{background:var(--bg-1);border:1px solid var(--border);border-radius:var(--r-md);padding:22px;transition:all var(--tr-spring);animation:cardIn .4s ease both;position:relative;overflow:visible}
+.rc:hover{border-color:var(--border-h);box-shadow:var(--shadow-card);transform:translateY(-2px)}
+.rc:has(.mlist.show){z-index:10}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.rc-top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px;gap:8px}
+.rc-n{font-weight:700;font-size:.92rem;display:flex;align-items:center;gap:8px;min-width:0;color:var(--text-0);overflow:hidden}
+.rc-n span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-n i{color:var(--accent);font-size:14px;flex-shrink:0}
+.rc-b{font-size:.6rem;padding:4px 11px;border-radius:20px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;flex-shrink:0}
+.rc-d{font-size:.82rem;color:var(--text-2);margin-bottom:12px;line-height:1.6;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rc-nt{font-size:.78rem;color:var(--orange);background:var(--orange-dim);padding:8px 12px;border-radius:var(--r-xs);margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.rc-nt i{font-size:10px;flex-shrink:0}
+.rc-a{display:flex;gap:6px;flex-wrap:wrap}
+.cb{padding:8px 14px;border-radius:var(--r-xs);font-size:.78rem;font-weight:600;border:none;display:inline-flex;align-items:center;gap:5px;transition:var(--tr);white-space:nowrap}
+.cb:hover{transform:scale(1.04)}
+.cb:active{transform:scale(.96)}
+.cb-o{background:var(--accent);color:#fff}
+.cb-c{background:var(--bg-3);color:var(--text-1);border:1px solid var(--border)}
+.cb-m{background:var(--accent-dim);color:var(--accent);border:1px solid rgba(41,151,255,.15)}
+.cb-m:hover{background:rgba(41,151,255,.2);border-color:rgba(41,151,255,.25)}
+.cb-a{background:var(--green-dim);color:var(--green);border:1px solid rgba(48,209,88,.08)}
+.cb-f{background:var(--yellow-dim);color:var(--yellow);border:1px solid rgba(255,214,10,.08)}
+.cb-f.on{background:var(--yellow);color:#000}
+.cb-proxy{background:rgba(100,210,255,.1);color:var(--cyan);border:1px solid rgba(100,210,255,.1)}
+.cb-proxy:hover{background:rgba(100,210,255,.18)}
+
+/* Mirror Dropdown */
+.mdd{position:relative;display:inline-block}
+.mlist{display:none;position:absolute;bottom:calc(100% + 8px);left:0;background:var(--bg-1);border:1px solid var(--border-h);border-radius:var(--r-sm);padding:8px;min-width:300px;max-width:calc(100vw - 40px);z-index:999;box-shadow:0 -8px 40px rgba(0,0,0,.5),0 0 0 1px rgba(255,255,255,.06)}
+.mlist.show{display:block}
+.mlist-title{font-size:.72rem;font-weight:700;color:var(--text-2);text-transform:uppercase;letter-spacing:1px;padding:8px 12px 10px;display:flex;align-items:center;gap:6px;border-bottom:1px solid var(--border);margin-bottom:4px}
+.mlist-title i{font-size:10px;color:var(--accent)}
+.ml{display:flex;align-items:center;gap:12px;padding:12px 14px;font-size:.86rem;color:var(--text-1);border-radius:var(--r-xs);transition:all var(--tr);text-decoration:none;border:1px solid transparent;margin:2px 0}
+.ml:hover{background:var(--bg-4);color:var(--text-0);border-color:var(--border-h);opacity:1}
+.ml-info{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ml-domain{font-weight:700;font-size:.88rem;color:var(--text-0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ml-status{font-size:.68rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.ml-status.s-g{color:var(--green)}
+.ml-status.s-y{color:var(--yellow)}
+.ml-status.s-o{color:var(--orange)}
+.md{width:10px;height:10px;border-radius:50%;flex-shrink:0;border:2px solid transparent}
+.dg{background:var(--green);border-color:rgba(48,209,88,.3)}
+.dy{background:var(--yellow);border-color:rgba(255,214,10,.3)}
+.do{background:var(--orange);border-color:rgba(255,159,10,.3)}
+.ml-arrow{color:var(--text-3);font-size:12px;flex-shrink:0;transition:var(--tr)}
+.ml:hover .ml-arrow{color:var(--accent);transform:translateX(2px)}
+
+/* ===== EMPTY STATE ===== */
+.empty{text-align:center;padding:52px 20px;color:var(--text-3)}
+.empty i{font-size:2.8rem;color:var(--accent);margin-bottom:18px;display:block;opacity:.25}
+.empty h3{font-size:1.25rem;margin-bottom:8px;color:var(--text-2);font-weight:700}
+.empty p{font-size:.9rem}
+
+/* ===== SIDE PANELS ===== */
+.spnl{position:fixed;top:0;height:100vh;height:100dvh;width:340px;max-width:85vw;background:var(--bg-1);z-index:500;transition:transform .4s cubic-bezier(.4,0,.2,1);box-shadow:var(--shadow-lg);overflow-y:auto;-webkit-overflow-scrolling:touch;padding:22px;display:flex;flex-direction:column}
+.spnl.r{right:0;transform:translateX(100%);border-left:1px solid var(--border)}
+.spnl.l{left:0;transform:translateX(-100%);border-right:1px solid var(--border)}
+.spnl.open{transform:translateX(0)}
+.sp-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-shrink:0}
+.sp-h h3{font-size:1rem;font-weight:700;display:flex;align-items:center;gap:8px;color:var(--text-0)}
+.sp-h h3 i{color:var(--accent);font-size:15px}
+.sp-hb{display:flex;gap:6px}
+.sp-x{width:34px;height:34px;border-radius:var(--r-xs);border:1px solid var(--border);color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:13px;transition:var(--tr)}
+.sp-x:hover{border-color:var(--red);color:var(--red);background:var(--red-dim)}
+.sp-clr{padding:7px 14px;border-radius:var(--r-xs);border:1px solid rgba(255,69,58,.12);background:var(--red-dim);color:var(--red);font-size:.74rem;font-weight:600;transition:var(--tr);display:flex;align-items:center;gap:5px}
+.sp-clr:hover{background:rgba(255,69,58,.15)}
+.hi{padding:13px 15px;background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-xs);margin-bottom:8px;cursor:pointer;transition:var(--tr)}
+.hi:hover{border-color:var(--border-h);background:var(--bg-4)}
+.hi:active{transform:scale(.98)}
+.hi-q{font-weight:600;color:var(--text-0);margin-bottom:3px;display:flex;align-items:center;gap:7px;font-size:.84rem}
+.hi-q i{color:var(--accent);font-size:11px}
+.hi-m{font-size:.72rem;color:var(--text-3)}
+.fi-it{padding:13px 15px;background:var(--bg-3);border:1px solid var(--border);border-radius:var(--r-xs);margin-bottom:8px;display:flex;align-items:center;gap:12px;transition:var(--tr)}
+.fi-it:hover{border-color:var(--border-h)}
+.fi-it>i{color:var(--accent);font-size:17px;flex-shrink:0}
+.fi-inf{flex:1;min-width:0}
+.fi-nm{font-weight:600;font-size:.84rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text-0)}
+.fi-tp{font-size:.68rem;color:var(--text-3)}
+.fi-rm{color:var(--red);font-size:12px;padding:7px;border-radius:6px;transition:var(--tr);flex-shrink:0}
+.fi-rm:hover{background:var(--red-dim)}
+.sp-e{text-align:center;padding:32px 14px;color:var(--text-3);font-size:.84rem;line-height:1.8}
+.sp-e i{font-size:2rem;display:block;margin-bottom:10px;opacity:.2}
+
+/* Panel overlay */
+.panel-overlay{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:490;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s}
+.panel-overlay.open{opacity:1;visibility:visible}
+
+/* ===== MODAL ===== */
+.m-ov{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:1000;display:none;align-items:center;justify-content:center;padding:16px}
+.m-ov.on{display:flex}
+.modal{background:var(--bg-1);border:1px solid var(--border);border-radius:var(--r);max-width:760px;width:100%;max-height:88vh;max-height:88dvh;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:30px;box-shadow:var(--shadow-lg)}
+.modal h2{font-size:1.15rem;font-weight:700;margin-bottom:16px;display:flex;align-items:center;gap:8px;color:var(--text-0)}
+.modal h2 i{color:var(--accent)}
+.m-x{margin-left:auto;border:1px solid var(--border);color:var(--text-2);font-size:13px;width:34px;height:34px;border-radius:var(--r-xs);display:flex;align-items:center;justify-content:center;transition:var(--tr);flex-shrink:0}
+.m-x:hover{background:var(--red-dim);color:var(--red);border-color:rgba(255,69,58,.2)}
+.m-tabs{display:flex;gap:2px;margin-bottom:20px;border-bottom:1px solid var(--border);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.m-tabs::-webkit-scrollbar{display:none}
+.m-tab{padding:10px 18px;color:var(--text-3);font-size:.84rem;font-weight:600;border-bottom:2px solid transparent;transition:var(--tr);white-space:nowrap}
+.m-tab.on{color:var(--accent);border-bottom-color:var(--accent)}
+.m-tab:hover{color:var(--text-1)}
+.mtc{display:none}.mtc.on{display:block}
+.msi{padding:12px 0;border-bottom:1px solid var(--border)}
+.msi:last-child{border:none}
+.msi h4{font-size:.88rem;margin-bottom:4px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--text-0)}
+.msi h4 i{color:var(--accent);font-size:13px}
+.msi p{font-size:.8rem;color:var(--text-2);line-height:1.6}
+.vc{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-md);padding:18px;margin-bottom:12px;transition:var(--tr)}
+.vc:hover{border-color:var(--border-h)}
+.vc h4{font-size:.88rem;margin-bottom:5px;display:flex;align-items:center;gap:6px;color:var(--text-0)}
+.vc h4 i{font-size:14px}
+.vc p{font-size:.78rem;color:var(--text-2);margin-bottom:10px;line-height:1.6}
+.vtags{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:10px}
+.vtag{font-size:.65rem;padding:4px 10px;border-radius:6px;background:var(--green-dim);color:var(--green);font-weight:600}
+.vbtns{display:flex;gap:8px;flex-wrap:wrap}
+.vl{padding:8px 14px;border-radius:var(--r-xs);font-size:.78rem;font-weight:600;border:none;display:inline-flex;align-items:center;gap:5px;transition:var(--tr);background:var(--accent);color:#fff;text-decoration:none}
+.vl:hover{transform:scale(1.04);opacity:1}
+.vl-a{background:var(--bg-3);color:var(--text-1);border:1px solid var(--border)}
+.vss{margin-top:10px;padding:14px;background:var(--bg-3);border-radius:var(--r-xs)}
+.vss h4{font-size:.8rem;margin-bottom:8px;color:var(--accent)}
+.vs{display:flex;gap:10px;padding:6px 0;border-bottom:1px solid var(--border);font-size:.78rem;align-items:flex-start}
+.vs:last-child{border:none}
+.vsn{width:22px;height:22px;background:var(--accent);color:#fff;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:.62rem;font-weight:800;flex-shrink:0}
+.vst{line-height:1.5;color:var(--text-2)}
+.vst strong{color:var(--text-1)}
+.dns-i{padding:12px;border-radius:var(--r-xs);background:var(--bg-3);font-size:.78rem;text-align:center;border:1px solid var(--border);transition:var(--tr);cursor:pointer}
+.dns-i:hover{border-color:var(--border-h)}
+.dns-i:active{transform:scale(.97)}
+.dns-i strong{display:block;margin-bottom:3px;color:var(--text-0);font-size:.8rem}
+.dns-i code{color:var(--accent);font-size:.8rem;font-weight:600}
+.ts{margin-top:12px;padding:14px;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-md)}
+.ts h4{font-size:.88rem;margin-bottom:8px;display:flex;align-items:center;gap:6px;color:var(--text-0)}
+.ts h4 i{font-size:13px}
+.tsl{list-style:none}
+.tsl li{font-size:.8rem;color:var(--text-2);padding:7px 0;border-bottom:1px solid var(--border);display:flex;align-items:flex-start;gap:7px;line-height:1.6}
+.tsl li:last-child{border:none}
+.tsl li i{color:var(--accent);font-size:8px;margin-top:7px;flex-shrink:0}
+
+/* ===== FOOTER ===== */
+footer{text-align:center;padding:30px 20px;border-top:1px solid var(--border);margin-top:28px}
+.disc{font-size:.75rem;color:var(--text-3);max-width:640px;margin:0 auto 14px;line-height:1.8;background:var(--orange-dim);padding:16px 20px;border-radius:var(--r-md);border:1px solid rgba(255,159,10,.06)}
+.disc i{color:var(--orange);margin-right:4px}
+.fq{margin-top:14px;padding:12px 20px;background:var(--accent-dim);border:1px solid rgba(41,151,255,.06);border-radius:var(--r-sm);display:inline-block;max-width:100%}
+.fq p{font-size:.78rem;color:var(--accent);font-style:italic;font-weight:500;margin:3px 0;word-break:break-word}
+.fbr{font-size:.75rem;color:var(--text-3);margin-top:14px}
+.fbr a{color:var(--accent);font-weight:600}
+
+/* ===== TOAST ===== */
+.tc{position:fixed;bottom:20px;right:20px;z-index:2000;display:flex;flex-direction:column;gap:8px;max-width:360px}
+.tst{background:var(--bg-2);border:1px solid var(--border);border-radius:var(--r-sm);padding:12px 16px;font-size:.82rem;box-shadow:var(--shadow);animation:tIn .4s cubic-bezier(.25,.46,.45,.94);display:flex;align-items:center;gap:8px;line-height:1.5;color:var(--text-1);word-break:break-word}
+@keyframes tIn{from{opacity:0;transform:translateY(12px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+.spinner{display:inline-block;width:16px;height:16px;border:2px solid var(--border);border-top:2px solid var(--accent);border-radius:50%;animation:spin .7s linear infinite;flex-shrink:0}
+@keyframes spin{to{transform:rotate(360deg)}}
+.session-t{font-variant-numeric:tabular-nums}
+
+/* ===== DNS SCAN ===== */
+.scan-panel{display:none;background:var(--bg-1);border:1px solid var(--border);border-radius:var(--r);padding:24px;margin:0 0 22px}
+.scan-panel.visible{display:block}
+.scan-panel h3{font-size:1rem;font-weight:700;color:var(--text-0);margin-bottom:16px;display:flex;align-items:center;gap:8px}
+.scan-panel h3 i{color:var(--cyan);font-size:15px}
+.scan-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;flex-wrap:wrap;gap:8px}
+.scan-head h3{margin-bottom:0}
+.scan-close{width:32px;height:32px;border-radius:var(--r-xs);border:1px solid var(--border);color:var(--text-2);display:flex;align-items:center;justify-content:center;font-size:12px;transition:var(--tr);flex-shrink:0}
+.scan-close:hover{background:var(--red-dim);color:var(--red);border-color:rgba(255,69,58,.2)}
+.scan-prog{margin-bottom:16px}
+.scan-bar-wrap{height:4px;background:var(--bg-3);border-radius:4px;overflow:hidden;margin:8px 0}
+.scan-bar{height:100%;background:var(--accent);border-radius:4px;width:0;transition:width .3s}
+.scan-stats{display:flex;gap:14px;font-size:.78rem;flex-wrap:wrap}
+.scan-stats span{display:flex;align-items:center;gap:4px}
+.scan-list{display:grid;gap:4px;max-height:400px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+.scan-item{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-radius:var(--r-xs);gap:10px;transition:var(--tr);border:1px solid var(--border)}
+.scan-item:hover{background:var(--bg-3);border-color:var(--border-h)}
+.scan-item-l{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.scan-item-l i{font-size:13px;color:var(--accent);flex-shrink:0}
+.scan-item-text{display:flex;flex-direction:column;min-width:0}
+.scan-domain{font-weight:700;font-size:.82rem;color:var(--text-0);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scan-name{font-size:.68rem;color:var(--text-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.scan-item-r{display:flex;align-items:center;gap:6px;flex-shrink:0;flex-wrap:wrap}
+.scan-badge{font-size:.66rem;font-weight:700;padding:4px 10px;border-radius:20px;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.scan-badge.s-ok{background:var(--green-dim);color:var(--green)}
+.scan-badge.s-warn{background:var(--yellow-dim);color:var(--yellow)}
+.scan-badge.s-fail{background:var(--red-dim);color:var(--red)}
+.scan-badge.s-check{background:var(--accent-dim);color:var(--accent)}
+.scan-ip{font-size:.66rem;color:var(--text-3);font-family:'Courier New',monospace}
+.scan-proxy-btn{padding:4px 10px;border-radius:6px;font-size:.68rem;font-weight:600;background:rgba(100,210,255,.1);color:var(--cyan);border:1px solid rgba(100,210,255,.1);cursor:pointer;transition:var(--tr);white-space:nowrap}
+.scan-proxy-btn:hover{background:rgba(100,210,255,.2)}
+.scan-done{margin-top:12px;padding:12px 16px;border-radius:var(--r-xs);font-size:.82rem;font-weight:600;display:flex;align-items:center;gap:6px}
+.scan-done.good{background:var(--green-dim);color:var(--green)}
+.scan-done.mixed{background:var(--orange-dim);color:var(--orange)}
+.scan-done.stopped{background:var(--accent-dim);color:var(--accent)}
+.btn-stop{background:var(--red);color:#fff;border:none}
+.btn-stop:hover{box-shadow:0 6px 20px rgba(255,69,58,.25);background:#e03030}
+.btn-stop:disabled{opacity:.5;cursor:not-allowed}
+.scan-head-r{display:flex;align-items:center;gap:6px}
+@media(max-width:600px){
+  .scan-panel{padding:16px}
+  .scan-item{flex-direction:column;align-items:flex-start;gap:6px}
+  .scan-item-r{width:100%;justify-content:flex-start}
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:768px){
+  .tb-desk{display:none!important}
+  .hamburger{display:flex!important}
+  .topbar{padding:0 14px;height:52px}
+  .tb-logo{width:30px;height:30px;border-radius:8px;font-size:12px}
+  .tb-t{font-size:.8rem}
+  .tb-u{font-size:.64rem}
+  .sgrid{grid-template-columns:1fr}
+  .fgrid{grid-template-columns:1fr 1fr}
+  .hero{padding:30px 0 20px}
+  .hero h1{font-size:1.6rem}
+  .hero .sub{font-size:.85rem}
+  .hero-ic{width:46px;height:46px;font-size:18px;border-radius:12px;margin-bottom:12px}
+  .spanel{padding:18px;border-radius:var(--r-md)}
+  .ctr{padding:0 14px}
+  .rgrid{grid-template-columns:1fr}
+  .modal{padding:22px;border-radius:var(--r-md)}
+  .modal h2{font-size:1rem}
+  .stats{gap:6px}
+  .dns-banner{padding:18px}
+  .dns-b-body{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+  body{font-size:14px}
+  .brow{flex-direction:column}
+  .btn{width:100%;justify-content:center}
+  .fhd{flex-direction:column;align-items:flex-start;gap:8px}
+  .fhd-b{width:100%;overflow-x:auto;flex-wrap:nowrap;gap:5px;padding-bottom:4px;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+  .fhd-b::-webkit-scrollbar{display:none}
+  .fhd-b .btn-sm{flex-shrink:0}
+  .fgrid{grid-template-columns:1fr}
+  .abanner{flex-direction:column}
+  .tc{left:14px;right:14px;max-width:none;bottom:14px}
+  .login-card{padding:28px 22px;border-radius:var(--r-md)}
+  .l-icon{width:50px;height:50px;font-size:20px;margin-bottom:14px;border-radius:14px}
+  .login-card h1{font-size:1.3rem}
+  .login-card .l-tag{font-size:.78rem}
+  .login-card .l-qt{font-size:.72rem;margin-bottom:16px}
+  .l-notice{font-size:.75rem;padding:12px 14px}
+  .l-field input{padding:12px 14px;font-size:.88rem}
+  .l-btn{padding:13px;font-size:.88rem}
+  .l-foot{font-size:.7rem}
+  .st{padding:7px 12px;font-size:.72rem}
+  .sv{font-size:.8rem}
+  .rc{padding:18px}
+  .empty{padding:36px 16px}
+  .empty i{font-size:2.2rem}
+  .empty h3{font-size:1.05rem}
+  .empty p{font-size:.82rem}
+  .disc{font-size:.7rem;padding:14px 16px}
+  .fq p{font-size:.72rem}
+  .fbr{font-size:.7rem}
+  .dns-b-body{grid-template-columns:1fr}
+  .dns-b-actions{flex-direction:column}
+  .dns-b-actions .btn{width:100%}
+}
+@media(max-width:400px){
+  .ab-bt{flex-direction:column}
+  .ab-bt .btn{width:100%}
+  .rc-a{gap:4px}
+  .cb{padding:7px 10px;font-size:.72rem;gap:3px}
+  .mlist{min-width:0;width:calc(100vw - 56px);left:auto;right:-10px;max-width:calc(100vw - 30px)}
+  .ml-domain{font-size:.78rem}
+  .hero h1{font-size:1.35rem;letter-spacing:-.5px}
+  .hero .qt{font-size:.78rem}
+  .hero .cred{font-size:.7rem}
+  .spanel{padding:14px}
+  .rc{padding:14px}
+  .login-card{padding:22px 16px}
+  .l-icon{width:44px;height:44px;font-size:18px;margin-bottom:12px;border-radius:12px}
+  .login-card h1{font-size:1.2rem}
+  .dns-banner{padding:14px}
+  .dns-card{padding:10px}
+}
+@media(max-width:320px){
+  .login-card{padding:18px 14px;border-radius:16px}
+  .l-icon{width:40px;height:40px;font-size:16px;margin-bottom:10px;border-radius:10px}
+  .login-card h1{font-size:1.08rem}
+  .l-notice{padding:8px 10px;font-size:.68rem;margin-bottom:12px}
+  .l-field{margin-bottom:10px}
+  .l-field input{padding:10px 12px;font-size:.84rem}
+  .l-btn{padding:11px;font-size:.84rem}
+  .l-foot{margin-top:14px;font-size:.65rem}
+  .st{padding:5px 8px;font-size:.65rem}
+  .sv{font-size:.72rem}
+  .stats{gap:3px}
+  .spanel{padding:12px}
+  .rc{padding:12px}
+  .hero{padding:20px 0 14px}
+  .hero h1{font-size:1.1rem}
+  .hero-ic{width:36px;height:36px;font-size:14px;margin-bottom:8px;border-radius:9px}
+  .ctr{padding:0 10px}
+  .topbar{padding:0 10px;height:46px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .login-overlay{align-items:flex-start;padding-top:12px}
+  .login-card{max-width:480px;padding:18px 22px}
+  .l-icon{width:36px;height:36px;font-size:14px;margin-bottom:8px;border-radius:8px}
+  .login-card h1{font-size:1.1rem;margin-bottom:2px}
+  .login-card .l-qt{margin-bottom:10px;font-size:.66rem}
+  .l-notice{padding:6px 10px;margin-bottom:8px;font-size:.64rem}
+  .l-field{margin-bottom:6px}
+  .l-field input{padding:8px 10px;font-size:.82rem}
+  .l-btn{padding:9px;font-size:.82rem}
+  .l-foot{margin-top:10px;font-size:.64rem}
+  .hero{padding:16px 0 10px}
+  .topbar{height:44px}
+}
+@media(min-width:1400px){
+  .ctr{max-width:1280px}
+  .rgrid{grid-template-columns:repeat(3,1fr)}
+}
+@media(min-width:2000px){
+  body{font-size:18px}
+  .ctr{max-width:1600px}
+  .rgrid{grid-template-columns:repeat(4,1fr)}
+}
+@media print{
+  .topbar,.hamburger,.mob-menu,.mob-overlay,.panel-overlay,.tc,.login-overlay,.dns-banner{display:none!important}
+  .app{display:block!important;opacity:1!important}
+  body{background:#fff;color:#000}
+  .rc{break-inside:avoid;border:1px solid #ddd;box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+@media(hover:none){
+  .rc:hover{transform:none;box-shadow:none}
+  .cb:hover{transform:none}
+  .btn:hover{transform:none}
+  .ib:hover{background:transparent}
+}
+</style>
+</head>
+<body>
+
+<!-- ===== LOGIN ===== -->
+<div class="login-overlay" id="logO">
+  <div class="login-card">
+    <div class="l-icon"><i class="fa-solid fa-book-open"></i></div>
+    <h1>Universal Book Finder</h1>
+    <p class="l-tag">Search 39+ Platforms Instantly</p>
+    <p class="l-qt">"You must have valid credentials provided by Owaisism"</p>
+    <div class="l-notice">
+      <i class="fa-solid fa-shield-halved"></i> <strong>Restricted Access</strong><br>
+      You must have <strong>valid credentials provided by Owaisism</strong> to access this platform.<br>
+      <a href="https://t.me/Owaisusuf" target="_blank" rel="noopener" class="tg-l"><i class="fa-brands fa-telegram"></i> Contact @Owaisusuf for access</a>
+    </div>
+    <div class="l-err" id="lErr"></div>
+    <div class="l-field">
+      <label><i class="fa-solid fa-user"></i> Username</label>
+      <input type="text" id="lU" placeholder="Enter username" autocomplete="off" autofocus>
+    </div>
+    <div class="l-field">
+      <label><i class="fa-solid fa-key"></i> Password</label>
+      <div class="pw-tog">
+        <input type="password" id="lP" placeholder="Enter password" autocomplete="off">
+        <button type="button" onclick="togPw()" id="pwB"><i class="fa-solid fa-eye"></i></button>
+      </div>
+    </div>
+    <button class="l-btn" id="lBtn" onclick="doLogin()"><i class="fa-solid fa-right-to-bracket"></i> Access Platform</button>
+    <div class="l-att" id="lAtt"></div>
+    <div class="l-foot">
+      <p>Made with <i class="fa-solid fa-heart" style="color:var(--red);font-size:9px"></i> by <strong>Owaisism</strong></p>
+      <p><a href="https://t.me/Owaisusuf" target="_blank" rel="noopener" class="tg-f"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></p>
+    </div>
+  </div>
+</div>
+
+<!-- ===== APP ===== -->
+<div class="app" id="app">
+
+  <!-- TOPBAR -->
+  <div class="topbar">
+    <div class="tb-l">
+      <div class="tb-logo"><i class="fa-solid fa-book-open"></i></div>
+      <div class="tb-inf">
+        <div class="tb-t">Universal Book Finder</div>
+        <div class="tb-u"><i class="fa-solid fa-circle" style="font-size:5px;color:var(--green)"></i> freeaccess <span style="margin:0 3px">·</span> <span class="session-t" id="sTimer">00:00</span></div>
+      </div>
+    </div>
+    <div class="tb-r">
+      <div class="tb-desk">
+        <button class="ib warp-btn" onclick="openDnsWizard()" title="DNS Protection"><i class="fa-solid fa-shield-halved"></i></button>
+        <button class="ib" onclick="togFavP()" title="Favorites"><i class="fa-solid fa-star"></i></button>
+        <button class="ib" onclick="togHistP()" title="History"><i class="fa-solid fa-clock-rotate-left"></i></button>
+        <button class="ib" onclick="openM('sources')" title="Sources"><i class="fa-solid fa-circle-info"></i></button>
+        <button class="ib" onclick="openM('vpn')" title="VPN"><i class="fa-solid fa-globe"></i></button>
+        <a href="https://t.me/Owaisusuf" target="_blank" rel="noopener" class="ib" title="@Owaisusuf"><i class="fa-brands fa-telegram"></i></a>
+        <button class="ib dng" onclick="doLogout()" title="Logout"><i class="fa-solid fa-right-from-bracket"></i></button>
+      </div>
+      <button class="hamburger" id="hamBtn" onclick="openMobMenu()"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </div>
+
+  <!-- MOBILE OVERLAY -->
+  <div class="mob-overlay" id="mobOv" onclick="closeMobMenu()"></div>
+  <div class="mob-menu" id="mobMenu">
+    <div class="mm-h">
+      <h3><i class="fa-solid fa-grip"></i> Menu</h3>
+      <button class="mm-close" onclick="closeMobMenu()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <button class="mm-item warp-m" onclick="closeMobMenu();openDnsWizard()"><i class="fa-solid fa-shield-halved"></i> DNS Protection (1.1.1.1)</button>
+    <button class="mm-item warp-m" onclick="closeMobMenu();DNS.toggleScan()"><i class="fa-solid fa-satellite-dish"></i> Scan Sites (DoH Check)</button>
+    <button class="mm-item" onclick="closeMobMenu();togFavP()"><i class="fa-solid fa-star"></i> Favorites</button>
+    <button class="mm-item" onclick="closeMobMenu();togHistP()"><i class="fa-solid fa-clock-rotate-left"></i> History</button>
+    <button class="mm-item" onclick="closeMobMenu();openM('sources')"><i class="fa-solid fa-circle-info"></i> All Sources</button>
+    <button class="mm-item" onclick="closeMobMenu();openM('vpn')"><i class="fa-solid fa-globe"></i> VPN Guide</button>
+    <a href="https://t.me/Owaisusuf" target="_blank" rel="noopener" class="mm-item" onclick="closeMobMenu()"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a>
+    <button class="mm-item dng" onclick="closeMobMenu();doLogout()"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="ctr">
+      <div class="hero-ic"><i class="fa-solid fa-book-open"></i></div>
+      <h1>Universal Book Finder</h1>
+      <p class="sub">Search 39+ public book platforms from one place</p>
+      <div class="qt-box">
+        <p class="qt" id="rQt">"Breaking the Chains — Knowledge Belongs to Everyone"</p>
+      </div>
+      <p class="cred">Made by <strong>Owaisism</strong> · <a href="https://t.me/Owaisusuf" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></p>
+    </div>
+  </section>
+
+  <div class="ctr">
+    <!-- STATS -->
+    <div class="stats">
+      <div class="st"><i class="fa-solid fa-database"></i> <span class="sv" id="sS">39</span> Sources</div>
+      <div class="st"><i class="fa-solid fa-magnifying-glass"></i> <span class="sv" id="sSe">0</span> Searches</div>
+      <div class="st"><i class="fa-solid fa-star"></i> <span class="sv" id="sFa">0</span> Favs</div>
+      <div class="st"><i class="fa-solid fa-shield-halved"></i> <span class="sv" id="dnsS" style="color:var(--orange)">Off</span> DNS</div>
+      <div class="st"><i class="fa-solid fa-signal"></i> <span class="sv" style="color:var(--green)">Live</span></div>
+    </div>
+
+    <!-- DNS PROTECTION BANNER -->
+    <div class="dns-banner" id="dnsBanner">
+      <button class="dns-b-dismiss" onclick="dismissDns()" title="Dismiss"><i class="fa-solid fa-xmark"></i></button>
+      <div class="dns-b-head">
+        <h3><i class="fa-solid fa-shield-halved"></i> DNS Protection — Unblock All Sites</h3>
+        <span class="dns-status inactive" id="dnsStatus"><i class="fa-solid fa-circle" style="font-size:6px"></i> Not Configured</span>
+      </div>
+      <p style="font-size:.82rem;color:var(--text-2);margin-bottom:16px;line-height:1.7">Many book sites are <strong style="color:var(--text-1)">blocked by your ISP</strong>. Change your DNS to <strong style="color:var(--cyan)">1.1.1.1</strong> (Cloudflare) to unblock ~80% of sites instantly. No app needed — just a settings change.</p>
+
+      <div class="dns-b-body">
+        <div class="dns-card" onclick="cTxt('1.1.1.1')">
+          <div class="dc-icon"><i class="fa-brands fa-cloudflare"></i></div>
+          <h4>Cloudflare</h4>
+          <code>1.1.1.1</code>
+          <p>Fastest · Recommended</p>
+        </div>
+        <div class="dns-card" onclick="cTxt('8.8.8.8')">
+          <div class="dc-icon"><i class="fa-brands fa-google"></i></div>
+          <h4>Google</h4>
+          <code>8.8.8.8</code>
+          <p>Reliable · Global</p>
+        </div>
+        <div class="dns-card" onclick="cTxt('9.9.9.9')">
+          <div class="dc-icon"><i class="fa-solid fa-shield"></i></div>
+          <h4>Quad9</h4>
+          <code>9.9.9.9</code>
+          <p>Security focused</p>
+        </div>
+        <div class="dns-card" onclick="cTxt('94.140.14.14')">
+          <div class="dc-icon"><i class="fa-solid fa-ban"></i></div>
+          <h4>AdGuard</h4>
+          <code>94.140.14.14</code>
+          <p>Blocks ads too</p>
+        </div>
+      </div>
+
+      <div class="dns-b-actions">
+        <button class="btn btn-sm btn-warp" onclick="openDnsWizard()"><i class="fa-solid fa-wand-magic-sparkles"></i> Setup Wizard (All Devices)</button>
+        <button class="btn btn-sm btn-p" onclick="oL('https://one.one.one.one/')"><i class="fa-solid fa-download"></i> Get WARP App (Easiest)</button>
+        <button class="btn btn-sm btn-g" id="scanBtn" onclick="DNS.toggleScan()"><i class="fa-solid fa-satellite-dish"></i> Scan All Sites</button>
+        <button class="btn btn-sm btn-s" onclick="markDnsConfigured()"><i class="fa-solid fa-check"></i> I've Set It Up</button>
+      </div>
+
+      <div class="dns-b-foot">
+        <i class="fa-solid fa-circle-info"></i> Click any DNS box to copy. Use <strong>Scan All Sites</strong> to check which sites are accessible via Cloudflare 1.1.1.1 DNS.
+      </div>
+    </div>
+
+    <!-- DNS SCAN RESULTS -->
+    <div class="scan-panel" id="scanPanel">
+      <div class="scan-head">
+        <h3><i class="fa-solid fa-satellite-dish"></i> DNS Connectivity Scan</h3>
+        <div class="scan-head-r">
+          <button class="btn btn-sm btn-stop" id="stopBtn" onclick="DNS.stopScan()" style="display:none"><i class="fa-solid fa-stop"></i> Stop Scan</button>
+          <button class="scan-close" onclick="closeScan()"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+      </div>
+      <div class="scan-prog" id="scanProg"></div>
+      <div class="scan-list" id="scanList"></div>
+    </div>
+
+    <!-- SEARCH PANEL -->
+    <div class="spanel">
+      <div class="sgrid">
+        <div class="fld">
+          <label><i class="fa-solid fa-book"></i> Book Title</label>
+          <input type="text" id="tI" placeholder="e.g. The Great Gatsby" enterkeyhint="search">
+        </div>
+        <div class="fld">
+          <label><i class="fa-solid fa-pen-nib"></i> Author</label>
+          <input type="text" id="aI" placeholder="e.g. F. Scott Fitzgerald" enterkeyhint="search">
+        </div>
+        <div class="fld">
+          <label><i class="fa-solid fa-barcode"></i> ISBN</label>
+          <input type="text" id="iI" placeholder="e.g. 9780743273565" enterkeyhint="search">
+        </div>
+      </div>
+      <div class="brow">
+        <button class="btn btn-p" onclick="doSearch()"><i class="fa-solid fa-magnifying-glass"></i> Search All</button>
+        <button class="btn btn-s" onclick="openAllT()"><i class="fa-solid fa-up-right-from-square"></i> Open All Tabs</button>
+        <button class="btn btn-s" onclick="openM('vpn')"><i class="fa-solid fa-shield-halved"></i> VPN Guide</button>
+        <button class="btn btn-s" onclick="clrSearch()"><i class="fa-solid fa-xmark"></i> Clear</button>
+      </div>
+
+      <div class="abanner">
+        <i class="fa-solid fa-bolt ab-i"></i>
+        <div class="ab-b">
+          <h4>Can't Access Some Sites?</h4>
+          <p>Use the <strong>DNS Protection</strong> banner above to set 1.1.1.1. It fixes ~80% of blocked sites. For the rest, use VPN or Tor.</p>
+          <div class="ab-bt">
+            <button class="btn btn-sm btn-p" onclick="openDnsWizard()"><i class="fa-solid fa-shield-halved"></i> DNS Wizard</button>
+            <button class="btn btn-sm btn-s" onclick="openM('vpn')"><i class="fa-solid fa-globe"></i> VPN</button>
+            <button class="btn btn-sm btn-s" onclick="openM('ts')"><i class="fa-solid fa-wrench"></i> Fix Issues</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="fsec">
+        <div class="fhd">
+          <h3><i class="fa-solid fa-filter"></i> Sources (<span id="fCnt">39</span>)</h3>
+          <div class="fhd-b">
+            <button class="btn btn-sm btn-s" onclick="togFG()"><i class="fa-solid fa-eye"></i> Toggle</button>
+            <button class="btn btn-sm btn-s" onclick="selAll()"><i class="fa-solid fa-check-double"></i> All</button>
+            <button class="btn btn-sm btn-s" onclick="selNone()"><i class="fa-solid fa-xmark"></i> None</button>
+            <button class="btn btn-sm btn-s" onclick="selType('public')"><i class="fa-solid fa-globe"></i> Public</button>
+            <button class="btn btn-sm btn-s" onclick="selType('search')"><i class="fa-solid fa-magnifying-glass"></i> Search</button>
+          </div>
+        </div>
+        <div class="fgrid" id="fGrid"></div>
+      </div>
+    </div>
+
+    <!-- RESULTS -->
+    <div class="rarea" id="rArea">
+      <div class="empty">
+        <i class="fa-solid fa-book-open-reader"></i>
+        <h3>Ready to Find Your Next Book</h3>
+        <p>Enter a title, author, or ISBN to search 39+ platforms</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="disc">
+      <i class="fa-solid fa-scale-balanced"></i> <strong>Disclaimer:</strong> This tool does not host or distribute books. It provides search and index links only. Users are responsible for complying with copyright laws in their jurisdiction.
+    </div>
+    <div class="fq">
+      <p>"Breaking the Chains — Knowledge Belongs to Everyone"</p>
+      <p>"You must have valid credentials provided by Owaisism"</p>
+    </div>
+    <p class="fbr">Universal Book Finder v11.0 — Made by <strong>Owaisism</strong> · <a href="https://t.me/Owaisusuf" target="_blank" rel="noopener"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></p>
+  </footer>
+</div>
+
+<!-- PANEL OVERLAY -->
+<div class="panel-overlay" id="pOv" onclick="closeAllPanels()"></div>
+
+<!-- HISTORY PANEL -->
+<div class="spnl r" id="hPnl">
+  <div class="sp-h">
+    <h3><i class="fa-solid fa-clock-rotate-left"></i> History</h3>
+    <div class="sp-hb">
+      <button class="sp-clr" onclick="clrHist()"><i class="fa-solid fa-trash-can"></i> Clear</button>
+      <button class="sp-x" onclick="togHistP()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </div>
+  <div id="hList" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch"></div>
+</div>
+
+<!-- FAVORITES PANEL -->
+<div class="spnl l" id="fPnl">
+  <div class="sp-h">
+    <h3><i class="fa-solid fa-star"></i> Favorites</h3>
+    <div class="sp-hb">
+      <button class="sp-clr" onclick="clrFavs()"><i class="fa-solid fa-trash-can"></i> Clear</button>
+      <button class="sp-x" onclick="togFavP()"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+  </div>
+  <div id="fList" style="flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch"></div>
+</div>
+
+<!-- MODAL -->
+<div class="m-ov" id="mOv" onclick="mClose(event)">
+  <div class="modal" id="mM" onclick="event.stopPropagation()"></div>
+</div>
+
+<!-- TOAST -->
+<div class="tc" id="tC"></div>
+
+<script>
+/* ===== AUTH ===== */
+const A={u:"freeaccess",p:"saiwo@#391",mx:5,lk:60000};
+let la=0,lu=0,ss=null,si=null,sc=0;
+
+function chkS(){
+  const s=localStorage.getItem("ubf-s");
+  if(s){try{const d=JSON.parse(s);if(Date.now()-d.t<864e5&&d.a){grant(true);return}}catch(e){}}
+  showL();
+}
+function showL(){
+  document.getElementById("logO").classList.remove("hidden");
+  document.getElementById("app").classList.remove("on");
+  document.getElementById("app").style.display="none";
+  setTimeout(()=>{const u=document.getElementById("lU");if(u)u.focus()},200);
+}
+function togPw(){
+  const p=document.getElementById("lP"),b=document.getElementById("pwB");
+  if(p.type==="password"){p.type="text";b.innerHTML='<i class="fa-solid fa-eye-slash"></i>'}
+  else{p.type="password";b.innerHTML='<i class="fa-solid fa-eye"></i>'}
+}
+function doLogin(){
+  const now=Date.now();
+  if(now<lu){lErr('<i class="fa-solid fa-lock"></i> Locked. Wait '+Math.ceil((lu-now)/1000)+'s.');return}
+  const u=document.getElementById("lU").value.trim(),p=document.getElementById("lP").value;
+  if(!u||!p){lErr('<i class="fa-solid fa-triangle-exclamation"></i> Enter both fields.');return}
+  const btn=document.getElementById("lBtn");btn.disabled=true;btn.innerHTML='<span class="spinner"></span> Verifying...';
+  setTimeout(()=>{
+    if(u===A.u&&p===A.p){la=0;localStorage.setItem("ubf-s",JSON.stringify({a:true,t:Date.now(),u:u}));grant(false)}
+    else{
+      la++;const r=A.mx-la;
+      if(la>=A.mx){lu=Date.now()+A.lk;lErr('<i class="fa-solid fa-lock"></i> Locked! Wait 60s.');la=0;
+        let c=60;const ci=setInterval(()=>{c--;if(c<=0){clearInterval(ci);document.getElementById("lAtt").textContent="";lu=0}else document.getElementById("lAtt").innerHTML='<i class="fa-solid fa-lock" style="font-size:8px"></i> '+c+'s'},1000);
+      }else lErr('<i class="fa-solid fa-circle-xmark"></i> Invalid credentials. '+r+' attempts left.');
+      btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-right-to-bracket"></i> Access Platform';
+      document.getElementById("lAtt").textContent=la+'/'+A.mx;
+    }
+  },700);
+}
+function lErr(m){const e=document.getElementById("lErr");e.innerHTML=m;e.style.display="block";e.style.animation="none";void e.offsetHeight;e.style.animation="shake .4s ease"}
+function grant(r){
+  document.getElementById("logO").classList.add("hidden");
+  const a=document.getElementById("app");a.style.display="block";setTimeout(()=>a.classList.add("on"),30);
+  if(!r)ss=Date.now();else{const s=JSON.parse(localStorage.getItem("ubf-s")||"{}");ss=s.t||Date.now()}
+  startT();loadFav();loadHist();loadDns();sc=parseInt(localStorage.getItem("ubf-sc")||"0");updSt();
+  toast(r?'<i class="fa-solid fa-rotate"></i> Session restored.':'<i class="fa-solid fa-check-circle"></i> Welcome! Access granted.');
+}
+function doLogout(){
+  if(!confirm("Logout?"))return;
+  localStorage.removeItem("ubf-s");clearInterval(si);
+  document.getElementById("app").classList.remove("on");
+  setTimeout(()=>{showL();document.getElementById("lU").value="";document.getElementById("lP").value="";document.getElementById("lErr").style.display="none";document.getElementById("lAtt").textContent="";const btn=document.getElementById("lBtn");btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-right-to-bracket"></i> Access Platform'},300);
+}
+function startT(){
+  clearInterval(si);
+  si=setInterval(()=>{
+    const e=Date.now()-ss,h=Math.floor(e/36e5),m=Math.floor((e%36e5)/6e4),s=Math.floor((e%6e4)/1e3);
+    const el=document.getElementById("sTimer");
+    if(el)el.textContent=h>0?`${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`:`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  },1000);
+}
+document.addEventListener("DOMContentLoaded",()=>{
+  ["lU","lP"].forEach(id=>{const el=document.getElementById(id);if(el)el.addEventListener("keydown",e=>{if(e.key==="Enter")doLogin()})});
+});
+
+/* ===== DNS PROTECTION SYSTEM ===== */
+let dnsConfigured=false;
+
+function loadDns(){
+  dnsConfigured=localStorage.getItem("ubf-dns")==="true";
+  const banner=document.getElementById("dnsBanner");
+  const dismissed=localStorage.getItem("ubf-dns-dismiss")==="true";
+  if(dismissed&&dnsConfigured)banner.classList.add("dismissed");
+  else banner.classList.remove("dismissed");
+  updDnsUI();
+}
+function updDnsUI(){
+  const st=document.getElementById("dnsStatus");
+  const sv=document.getElementById("dnsS");
+  if(dnsConfigured){
+    if(st){st.className="dns-status active";st.innerHTML='<i class="fa-solid fa-circle" style="font-size:6px"></i> Protected'}
+    if(sv){sv.textContent="On";sv.style.color="var(--green)"}
+  }else{
+    if(st){st.className="dns-status inactive";st.innerHTML='<i class="fa-solid fa-circle" style="font-size:6px"></i> Not Configured'}
+    if(sv){sv.textContent="Off";sv.style.color="var(--orange)"}
+  }
+}
+function markDnsConfigured(){
+  dnsConfigured=true;
+  localStorage.setItem("ubf-dns","true");
+  updDnsUI();
+  toast('<i class="fa-solid fa-shield-halved" style="color:var(--green)"></i> DNS Protection enabled! Blocked sites should now work.');
+}
+function dismissDns(){
+  document.getElementById("dnsBanner").classList.add("dismissed");
+  localStorage.setItem("ubf-dns-dismiss","true");
+}
+function openDnsWizard(){
+  const m=document.getElementById("mM");
+  m.innerHTML=`
+    <h2><i class="fa-solid fa-shield-halved"></i> DNS Setup Wizard — Unblock All Sites<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2>
+    <p style="font-size:.84rem;color:var(--text-2);margin-bottom:20px;line-height:1.7">Changing DNS to <strong style="color:var(--cyan)">1.1.1.1</strong> bypasses ISP blocks. Follow the guide for your device. Takes about 1 minute.</p>
+    <div class="m-tabs">
+      <button class="m-tab on" onclick="swT(this,'dw-warp')"><i class="fa-solid fa-bolt"></i> WARP (Easiest)</button>
+      <button class="m-tab" onclick="swT(this,'dw-android')"><i class="fa-brands fa-android"></i> Android</button>
+      <button class="m-tab" onclick="swT(this,'dw-ios')"><i class="fa-brands fa-apple"></i> iPhone</button>
+      <button class="m-tab" onclick="swT(this,'dw-win')"><i class="fa-brands fa-windows"></i> Windows</button>
+      <button class="m-tab" onclick="swT(this,'dw-mac')"><i class="fa-brands fa-apple"></i> Mac</button>
+      <button class="m-tab" onclick="swT(this,'dw-chrome')"><i class="fa-brands fa-chrome"></i> Browser</button>
+    </div>
+
+    <div class="mtc on" id="dw-warp">
+      <div class="vc" style="border-color:rgba(100,210,255,.15)">
+        <h4><i class="fa-solid fa-bolt" style="color:var(--cyan)"></i> Cloudflare WARP — One Click Solution</h4>
+        <p>WARP is the <strong>easiest method</strong>. Install the app, tap connect, done. Works on all devices. Free forever. No signup needed.</p>
+        <div class="vtags"><span class="vtag">Free</span><span class="vtag">No Signup</span><span class="vtag">One Click</span><span class="vtag">All Devices</span></div>
+        <div class="vbtns" style="margin-bottom:12px">
+          <button class="vl" onclick="oL('https://one.one.one.one/')"><i class="fa-solid fa-download"></i> Download WARP</button>
+          <button class="vl" onclick="oL('https://play.google.com/store/apps/details?id=com.cloudflare.onedotonedotonedotone')"><i class="fa-brands fa-google-play"></i> Android</button>
+          <button class="vl" onclick="oL('https://apps.apple.com/app/1-1-1-1-faster-internet/id1423538627')"><i class="fa-brands fa-app-store-ios"></i> iPhone</button>
+        </div>
+        <div class="vss">
+          <h4>How to use WARP</h4>
+          <div class="vs"><span class="vsn">1</span><span class="vst">Download <strong>1.1.1.1 WARP</strong> from the link above</span></div>
+          <div class="vs"><span class="vsn">2</span><span class="vst">Open the app</span></div>
+          <div class="vs"><span class="vsn">3</span><span class="vst">Tap the <strong>big connect button</strong></span></div>
+          <div class="vs"><span class="vsn">4</span><span class="vst">Status turns <strong style="color:var(--green)">green</strong> — you're protected!</span></div>
+          <div class="vs"><span class="vsn">5</span><span class="vst">All blocked book sites now work</span></div>
+        </div>
+        <div style="margin-top:12px"><button class="btn btn-sm btn-p" onclick="markDnsConfigured();clsM()"><i class="fa-solid fa-check"></i> I've Installed WARP</button></div>
+      </div>
+    </div>
+
+    <div class="mtc" id="dw-android">
+      <div class="vc">
+        <h4><i class="fa-brands fa-android" style="color:var(--green)"></i> Android — Private DNS (No App Needed)</h4>
+        <p>Android 9+ has built-in DNS settings. No app required.</p>
+        <div class="vss">
+          <h4>Steps</h4>
+          <div class="vs"><span class="vsn">1</span><span class="vst">Open <strong>Settings</strong></span></div>
+          <div class="vs"><span class="vsn">2</span><span class="vst">Go to <strong>Network & Internet</strong> (or <strong>Connections</strong>)</span></div>
+          <div class="vs"><span class="vsn">3</span><span class="vst">Tap <strong>Private DNS</strong> (or <strong>More Connection Settings → Private DNS</strong>)</span></div>
+          <div class="vs"><span class="vsn">4</span><span class="vst">Select <strong>"Private DNS provider hostname"</strong></span></div>
+          <div class="vs"><span class="vsn">5</span><span class="vst">Enter: <strong style="color:var(--cyan);cursor:pointer" onclick="cTxt('one.one.one.one')">one.one.one.one</strong> <span style="font-size:.68rem;color:var(--text-3)">(tap to copy)</span></span></div>
+          <div class="vs"><span class="vsn">6</span><span class="vst">Tap <strong>Save</strong> — Done!</span></div>
+        </div>
+        <div style="margin-top:12px"><button class="btn btn-sm btn-p" onclick="markDnsConfigured();clsM()"><i class="fa-solid fa-check"></i> Done — I've Set It Up</button></div>
+      </div>
+    </div>
+
+    <div class="mtc" id="dw-ios">
+      <div class="vc">
+        <h4><i class="fa-brands fa-apple" style="color:var(--text-0)"></i> iPhone / iPad — DNS Settings</h4>
+        <p>Set DNS per Wi-Fi network, or use the WARP app for always-on protection.</p>
+        <div class="vss">
+          <h4>Wi-Fi DNS</h4>
+          <div class="vs"><span class="vsn">1</span><span class="vst">Open <strong>Settings → Wi-Fi</strong></span></div>
+          <div class="vs"><span class="vsn">2</span><span class="vst">Tap the <strong>(i)</strong> next to your network</span></div>
+          <div class="vs"><span class="vsn">3</span><span class="vst">Tap <strong>Configure DNS → Manual</strong></span></div>
+          <div class="vs"><span class="vsn">4</span><span class="vst">Delete existing entries</span></div>
+          <div class="vs"><span class="vsn">5</span><span class="vst">Add: <strong style="color:var(--cyan);cursor:pointer" onclick="cTxt('1.1.1.1')">1.1.1.1</strong> and <strong style="color:var(--cyan);cursor:pointer" onclick="cTxt('1.0.0.1')">1.0.0.1</strong></span></div>
+          <div class="vs"><span class="vsn">6</span><span class="vst">Tap <strong>Save</strong></span></div>
+        </div>
+        <p style="font-size:.75rem;color:var(--orange);margin-top:8px"><i class="fa-solid fa-triangle-exclamation" style="font-size:9px"></i> For cellular data, use the WARP app instead.</p>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="vl" onclick="oL('https://apps.apple.com/app/1-1-1-1-faster-internet/id1423538627')"><i class="fa-brands fa-app-store-ios"></i> Get WARP</button>
+          <button class="btn btn-sm btn-p" onclick="markDnsConfigured();clsM()"><i class="fa-solid fa-check"></i> Done</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mtc" id="dw-win">
+      <div class="vc">
+        <h4><i class="fa-brands fa-windows" style="color:var(--accent)"></i> Windows 10/11</h4>
+        <div class="vss">
+          <h4>Steps</h4>
+          <div class="vs"><span class="vsn">1</span><span class="vst">Press <strong>Win + I</strong> to open Settings</span></div>
+          <div class="vs"><span class="vsn">2</span><span class="vst">Go to <strong>Network & Internet → Wi-Fi</strong> (or Ethernet)</span></div>
+          <div class="vs"><span class="vsn">3</span><span class="vst">Click your connection → <strong>Hardware Properties</strong></span></div>
+          <div class="vs"><span class="vsn">4</span><span class="vst">Click <strong>Edit</strong> next to DNS server assignment</span></div>
+          <div class="vs"><span class="vsn">5</span><span class="vst">Switch to <strong>Manual</strong>, enable <strong>IPv4</strong></span></div>
+          <div class="vs"><span class="vsn">6</span><span class="vst">Preferred: <strong style="color:var(--cyan);cursor:pointer" onclick="cTxt('1.1.1.1')">1.1.1.1</strong></span></div>
+          <div class="vs"><span class="vsn">7</span><span class="vst">Alternate: <strong style="color:var(--cyan);cursor:pointer" onclick="cTxt('1.0.0.1')">1.0.0.1</strong></span></div>
+          <div class="vs"><span class="vsn">8</span><span class="vst">Click <strong>Save</strong></span></div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="vl" onclick="oL('https://one.one.one.one/')"><i class="fa-solid fa-download"></i> Or Get WARP Desktop</button>
+          <button class="btn btn-sm btn-p" onclick="markDnsConfigured();clsM()"><i class="fa-solid fa-check"></i> Done</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mtc" id="dw-mac">
+      <div class="vc">
+        <h4><i class="fa-brands fa-apple" style="color:var(--text-0)"></i> macOS</h4>
+        <div class="vss">
+          <h4>Steps</h4>
+          <div class="vs"><span class="vsn">1</span><span class="vst">Open <strong>System Settings → Network</strong></span></div>
+          <div class="vs"><span class="vsn">2</span><span class="vst">Select your connection (Wi-Fi/Ethernet)</span></div>
+          <div class="vs"><span class="vsn">3</span><span class="vst">Click <strong>Details → DNS</strong></span></div>
+          <div class="vs"><span class="vsn">4</span><span class="vst">Remove existing entries</span></div>
+          <div class="vs"><span class="vsn">5</span><span class="vst">Add <strong style="color:var(--cyan);cursor:pointer" onclick="cTxt('1.1.1.1')">1.1.1.1</strong> and <strong style="color:var(--cyan);cursor:pointer" onclick="cTxt('1.0.0.1')">1.0.0.1</strong></span></div>
+          <div class="vs"><span class="vsn">6</span><span class="vst">Click <strong>OK → Apply</strong></span></div>
+        </div>
+        <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+          <button class="vl" onclick="oL('https://one.one.one.one/')"><i class="fa-solid fa-download"></i> Or Get WARP</button>
+          <button class="btn btn-sm btn-p" onclick="markDnsConfigured();clsM()"><i class="fa-solid fa-check"></i> Done</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="mtc" id="dw-chrome">
+      <div class="vc">
+        <h4><i class="fa-brands fa-chrome" style="color:var(--accent)"></i> Browser-Only (Chrome / Edge / Brave)</h4>
+        <p>You can set DNS in the browser without changing system settings.</p>
+        <div class="vss">
+          <h4>Chrome / Edge / Brave</h4>
+          <div class="vs"><span class="vsn">1</span><span class="vst">Open <strong>Settings → Privacy & Security</strong></span></div>
+          <div class="vs"><span class="vsn">2</span><span class="vst">Click <strong>Security</strong></span></div>
+          <div class="vs"><span class="vsn">3</span><span class="vst">Scroll to <strong>"Use secure DNS"</strong></span></div>
+          <div class="vs"><span class="vsn">4</span><span class="vst">Select <strong>"With: Cloudflare (1.1.1.1)"</strong></span></div>
+          <div class="vs"><span class="vsn">5</span><span class="vst">Done! Browser now uses 1.1.1.1</span></div>
+        </div>
+        <div class="vss" style="margin-top:8px">
+          <h4>Firefox</h4>
+          <div class="vs"><span class="vsn">1</span><span class="vst">Open <strong>Settings → Privacy & Security</strong></span></div>
+          <div class="vs"><span class="vsn">2</span><span class="vst">Scroll to <strong>DNS over HTTPS</strong></span></div>
+          <div class="vs"><span class="vsn">3</span><span class="vst">Select <strong>Max Protection</strong> → <strong>Cloudflare</strong></span></div>
+        </div>
+        <div style="margin-top:12px"><button class="btn btn-sm btn-p" onclick="markDnsConfigured();clsM()"><i class="fa-solid fa-check"></i> Done — I've Set It Up</button></div>
+      </div>
+    </div>
+  `;
+  document.getElementById("mOv").classList.add("on");lockScroll();
+}
+
+/* ===== PROXY HELPERS ===== */
+function proxyUrl(url){
+  const dec=decodeURIComponent(url);
+  return 'https://translate.google.com/translate?sl=auto&tl=en&u='+encodeURIComponent(dec);
+}
+function archiveUrl(url){
+  return 'https://web.archive.org/web/*/'+decodeURIComponent(url);
+}
+function cacheUrl(url){
+  return 'https://webcache.googleusercontent.com/search?q=cache:'+decodeURIComponent(url);
+}
+
+/* ===== SCROLL LOCK ===== */
+function lockScroll(){document.body.classList.add("no-scroll")}
+function unlockScroll(){document.body.classList.remove("no-scroll")}
+
+/* ===== MOBILE MENU ===== */
+function openMobMenu(){
+  document.getElementById("mobMenu").classList.add("open");
+  document.getElementById("mobOv").classList.add("open");
+  lockScroll();
+}
+function closeMobMenu(){
+  document.getElementById("mobMenu").classList.remove("open");
+  document.getElementById("mobOv").classList.remove("open");
+  unlockScroll();
+}
+
+/* ===== SOURCES ===== */
+const S=[
+  {id:"annas",n:"Anna's Archive",ic:"fa-solid fa-book",tp:"public",d:"Largest open library search engine. Aggregates multiple sources.",su:q=>`https://annas-archive.org/search?q=${q}`,mr:[{l:"annas-archive.org",u:q=>`https://annas-archive.org/search?q=${q}`,s:"g"},{l:"annas-archive.se",u:q=>`https://annas-archive.se/search?q=${q}`,s:"g"},{l:"annas-archive.li",u:q=>`https://annas-archive.li/search?q=${q}`,s:"g"},{l:"annas-archive.gs",u:q=>`https://annas-archive.gs/search?q=${q}`,s:"y"}]},
+  {id:"libgen",n:"Library Genesis",ic:"fa-solid fa-book-bookmark",tp:"public",d:"One of the oldest free book repositories with millions of titles.",su:q=>`https://libgen.rs/search.php?req=${q}&open=0&res=25&view=simple&phrase=1&column=def`,mr:[{l:"libgen.rs",u:q=>`https://libgen.rs/search.php?req=${q}&open=0&res=25&view=simple&phrase=1&column=def`,s:"g"},{l:"libgen.is",u:q=>`https://libgen.is/search.php?req=${q}&open=0&res=25&view=simple&phrase=1&column=def`,s:"g"},{l:"libgen.st",u:q=>`https://libgen.st/search.php?req=${q}&open=0&res=25&view=simple&phrase=1&column=def`,s:"g"},{l:"libgen.li",u:q=>`https://libgen.li/search.php?req=${q}&open=0&res=25&view=simple&phrase=1&column=def`,s:"y"}]},
+  {id:"zlib",n:"Z-Library",ic:"fa-solid fa-z",tp:"search",d:"World's largest ebook library. Search link only.",su:q=>`https://z-library.sk/s/${q}`,mr:[{l:"z-library.sk",u:q=>`https://z-library.sk/s/${q}`,s:"g"},{l:"zlibrary-global.se",u:q=>`https://zlibrary-global.se/s/${q}`,s:"g"},{l:"z-lib.io",u:q=>`https://z-lib.io/s/${q}`,s:"y"},{l:"z-library.rs",u:q=>`https://z-library.rs/s/${q}`,s:"y"}]},
+  {id:"ia",n:"Internet Archive",ic:"fa-solid fa-landmark",tp:"public",d:"Non-profit digital library with millions of free books.",su:q=>`https://archive.org/search?query=${q}&and%5B%5D=mediatype%3A%22texts%22`,mr:[]},
+  {id:"ol",n:"Open Library",ic:"fa-solid fa-book-open",tp:"public",d:"Catalogues every book ever published with lending access.",su:q=>`https://openlibrary.org/search?q=${q}`,mr:[]},
+  {id:"gut",n:"Project Gutenberg",ic:"fa-solid fa-scroll",tp:"public",d:"Over 70,000 free public domain ebooks.",su:q=>`https://www.gutenberg.org/ebooks/search/?query=${q}`,mr:[]},
+  {id:"std",n:"Standard Ebooks",ic:"fa-solid fa-gem",tp:"public",d:"Beautifully formatted free public domain ebooks.",su:q=>`https://standardebooks.org/ebooks?query=${q}`,mr:[]},
+  {id:"many",n:"ManyBooks",ic:"fa-solid fa-layer-group",tp:"public",d:"Over 50,000 free ebooks in multiple formats.",su:q=>`https://manybooks.net/search-book?search=${q}`,mr:[]},
+  {id:"welib",n:"WeLib",ic:"fa-solid fa-w",tp:"public",d:"Free book search aggregating multiple sources.",su:q=>`https://welib.org/search/${q}`,mr:[{l:"welib.org",u:q=>`https://welib.org/search/${q}`,s:"g"}]},
+  {id:"ebb",n:"eBookBB",ic:"fa-solid fa-rss",tp:"public",d:"Free ebook index with daily updated listings.",su:q=>`https://ebookbb.com/?s=${q}`,mr:[]},
+  {id:"ibp",n:"iBookPile",ic:"fa-solid fa-boxes-stacked",tp:"public",d:"Free ebook download index with curated collections.",su:q=>`https://ibookpile.net/?s=${q}`,mr:[]},
+  {id:"lib3",n:"Liber3",ic:"fa-brands fa-ethereum",tp:"public",d:"Decentralized free ebook library on ENS.",su:q=>`https://liber3.eth.limo/search?q=${q}`,mr:[{l:"liber3.eth.limo",u:q=>`https://liber3.eth.limo/search?q=${q}`,s:"g"},{l:"liber3.eth.link",u:q=>`https://liber3.eth.link/search?q=${q}`,s:"y"}]},
+  {id:"bsee",n:"BookSee",ic:"fa-solid fa-eye",tp:"public",d:"Electronic library with millions of books.",su:q=>`https://en.booksee.org/s/?q=${q}`,mr:[{l:"en.booksee.org",u:q=>`https://en.booksee.org/s/?q=${q}`,s:"g"},{l:"booksee.org",u:q=>`https://booksee.org/s/?q=${q}`,s:"y"}]},
+  {id:"eboz",n:"eBookoz",ic:"fa-solid fa-earth-oceania",tp:"public",d:"Ebook search and discovery platform.",su:q=>`https://ebookoz.com/?s=${q}`,mr:[]},
+  {id:"dpg",n:"dpgroup",ic:"fa-solid fa-people-group",tp:"public",d:"Digital publishing group with ebook resources.",su:q=>`https://dpgroup.org/?s=${q}`,mr:[]},
+  {id:"lland",n:"Library Land",ic:"fa-solid fa-tree-city",tp:"public",d:"Public library discovery across free sources.",su:q=>`https://libraryland.me/search?q=${q}`,mr:[]},
+  {id:"bfrom",n:"BookFrom.net",ic:"fa-solid fa-book-journal-whills",tp:"public",d:"Free online book reading platform.",su:q=>`https://www.bookfrom.net/search/?q=${q}`,mr:[]},
+  {id:"n12",n:"Novel12",ic:"fa-solid fa-feather-pointed",tp:"public",d:"Free novel reading site with fiction catalogue.",su:q=>`https://novel12.com/?s=${q}`,mr:[]},
+  {id:"rofb",n:"ReadOnlineFreeBook",ic:"fa-solid fa-glasses",tp:"public",d:"Read books online free in your browser.",su:q=>`https://www.readonlinefreebook.com/?s=${q}`,mr:[]},
+  {id:"fbb",n:"FreeBannedBooks",ic:"fa-solid fa-ban",tp:"public",d:"Access to historically banned and challenged books.",su:q=>`https://freebannedbooks.com/?s=${q}`,mr:[]},
+  {id:"shelf",n:"Shelfmark",ic:"fa-solid fa-bookmark",tp:"public",d:"Book discovery and cataloguing tool.",su:q=>`https://shelfmark.io/search?q=${q}`,mr:[]},
+  {id:"rfe",n:"r/FreeEBOOKS",ic:"fa-brands fa-reddit-alien",tp:"public",d:"Reddit community sharing free ebook resources.",su:q=>`https://www.reddit.com/r/FreeEBOOKS/search/?q=${q}&restrict_sr=1`,mr:[]},
+  {id:"rcse",n:"Reading CSE",ic:"fa-solid fa-magnifying-glass-chart",tp:"public",d:"Custom search engine for free book sources.",su:q=>`https://cse.google.com/cse?cx=011394183039475424659:5bfyqg89ers&q=${q}`,mr:[]},
+  {id:"bsg",n:"Book Search Guide",ic:"fa-solid fa-map",tp:"guide",d:"Guide to finding books online.",su:q=>`https://www.google.com/search?q=how+to+find+free+ebooks+${q}`,mr:[]},
+  {id:"oslum",n:"Open Slum",ic:"fa-solid fa-chart-line",tp:"public",d:"Index and uptime monitoring for open libraries.",nt:"Index/uptime info only.",su:q=>`https://openslum.org/?q=${q}`,mr:[]},
+  {id:"tfbl",n:"The Free Book Library",ic:"fa-solid fa-user-secret",tp:"restricted",d:"Decentralized book library on I2P network.",nt:"Requires I2P. Won't work in regular browsers.",su:q=>`#`,mr:[]},
+  {id:"bvk",n:"Bookstagram (VK)",ic:"fa-brands fa-vk",tp:"search",d:"VK communities sharing book recommendations.",su:q=>`https://vk.com/search?c%5Bq%5D=${q}&c%5Bsection%5D=auto`,mr:[]},
+  {id:"natg",n:"NovelsArchive (TG)",ic:"fa-brands fa-telegram",tp:"search",d:"Telegram channel archiving novel collections.",nt:"Requires Telegram app.",su:q=>`https://t.me/s/NovelsArchive?q=${q}`,mr:[]},
+  {id:"bmtg",n:"BooksMania (TG)",ic:"fa-brands fa-telegram",tp:"search",d:"Telegram channel for book sharing.",nt:"Requires Telegram app.",su:q=>`https://t.me/s/BooksMania?q=${q}`,mr:[]},
+  {id:"babot",n:"BookArticlesBot (TG)",ic:"fa-solid fa-robot",tp:"search",d:"Telegram bot for searching books automatically.",nt:"Requires Telegram app.",su:q=>`https://t.me/BookArticlesBot`,mr:[]},
+  {id:"irc",n:"IRC Book Tools",ic:"fa-solid fa-terminal",tp:"guide",d:"Guide to IRC channels for finding books.",nt:"IRC requires a dedicated client.",su:q=>`https://www.google.com/search?q=IRC+ebook+download+guide+irchighway+${q}`,mr:[]},
+  {id:"mob",n:"Mobilism",ic:"fa-solid fa-mobile-screen-button",tp:"restricted",d:"Forum community for ebooks. Free registration required.",nt:"Requires free account.",su:q=>`https://forum.mobilism.org/search.php?keywords=${q}&fid%5B%5D=19&sr=topics&sf=titleonly`,mr:[{l:"forum.mobilism.org",u:q=>`https://forum.mobilism.org/search.php?keywords=${q}&fid%5B%5D=19&sr=topics&sf=titleonly`,s:"g"},{l:"forum.mobilism.me",u:q=>`https://forum.mobilism.me/search.php?keywords=${q}&fid%5B%5D=19&sr=topics&sf=titleonly`,s:"g"}]},
+  {id:"mam",n:"MyAnonaMouse",ic:"fa-solid fa-lock",tp:"restricted",d:"Private tracker for ebooks. Invite-only.",nt:"Invite-only access.",su:q=>`https://www.myanonamouse.net/tor/browse.php?searchType=all&searchIn=torrents&cat%5B%5D=0&searchstr=${q}`,mr:[]},
+  {id:"flib",n:"Flibusta",ic:"fa-solid fa-language",tp:"restricted",d:"Large Russian-language online library.",nt:"Russian. Often requires Tor/VPN.",su:q=>`https://flibusta.is/booksearch?ask=${q}`,mr:[{l:"flibusta.is",u:q=>`https://flibusta.is/booksearch?ask=${q}`,s:"y"},{l:"flibusta.site",u:q=>`https://flibusta.site/booksearch?ask=${q}`,s:"y"},{l:"flibusta (Tor)",u:q=>`http://flibustaongezhld6dibs2dps6vm4nvqg2kp7vgowbu76tzopgnhazqd.onion/booksearch?ask=${q}`,s:"o"}]},
+  {id:"cal",n:"Calibre",ic:"fa-solid fa-gears",tp:"tool",d:"Free ebook management software.",nt:"Desktop software — install locally.",su:q=>`https://calibre-ebook.com/`,mr:[]},
+  {id:"pdfc",n:"PDFCoffee",ic:"fa-solid fa-file-pdf",tp:"public",d:"PDF document sharing and search platform with millions of documents and ebooks.",su:q=>`https://pdfcoffee.com/search?q=${q}`,mr:[{l:"pdfcoffee.com",u:q=>`https://pdfcoffee.com/search?q=${q}`,s:"g"}]},
+  {id:"oopdf",n:"Ocean of PDF",ic:"fa-solid fa-water",tp:"public",d:"Large collection of free PDF ebooks across all genres. Updated regularly with new titles.",su:q=>`https://oceanofpdf.com/?s=${q}`,mr:[{l:"oceanofpdf.com",u:q=>`https://oceanofpdf.com/?s=${q}`,s:"g"},{l:"oceanofpdf.org",u:q=>`https://oceanofpdf.org/?s=${q}`,s:"y"},{l:"oceanofpdf.net",u:q=>`https://oceanofpdf.net/?s=${q}`,s:"y"},{l:"oceanofpdf.co",u:q=>`https://oceanofpdf.co/?s=${q}`,s:"y"}]},
+  {id:"kalam",n:"Kalamullah",ic:"fa-solid fa-mosque",tp:"public",d:"Comprehensive Islamic digital library with thousands of authentic Islamic books, lectures, and resources in multiple languages.",su:q=>`https://kalamullah.com/search.html?q=${q}`,mr:[{l:"kalamullah.com",u:q=>`https://kalamullah.com/search.html?q=${q}`,s:"g"},{l:"kalamullah.com/books.html",u:q=>`https://kalamullah.com/books.html`,s:"g"}]},
+  {id:"afp",n:"Advice for Paradise",ic:"fa-solid fa-star-and-crescent",tp:"public",d:"Islamic books and resources for spiritual guidance. Curated collection of authentic Islamic literature and advice.",su:q=>`https://adviceforparadise.com/?s=${q}`,mr:[{l:"adviceforparadise.com",u:q=>`https://adviceforparadise.com/?s=${q}`,s:"g"}]}
+];
+
+/* ===== QUOTES ===== */
+const QS=['"Breaking the Chains — Knowledge Belongs to Everyone"','"You must have valid credentials provided by Owaisism"','"Every book you don\'t read is a world you never enter"','"The only cost of wisdom should be the time to read"','"Knowledge multiplies when shared"','"A room without books is a body without a soul"','"Built by Owaisism — For the love of reading"','"Access must be earned, but knowledge must be free"'];
+let qi=0;
+setInterval(()=>{qi=(qi+1)%QS.length;const e=document.getElementById("rQt");if(e){e.style.opacity="0";setTimeout(()=>{e.textContent=QS[qi];e.style.opacity="1"},350)}},6000);
+
+/* ===== STATE ===== */
+let sel=new Set(S.map(s=>s.id)),lr=[],favs=new Set(),hist=[];
+
+/* ===== FILTERS ===== */
+function renderF(){
+  const g=document.getElementById("fGrid");
+  const bm={public:"b-pub",search:"b-sea",restricted:"b-res",tool:"b-tool",guide:"b-guide"};
+  g.innerHTML=S.map(s=>{
+    const bc=bm[s.tp]||"b-pub",lb=s.tp.charAt(0).toUpperCase()+s.tp.slice(1);
+    return '<label class="fi"><input type="checkbox" '+(sel.has(s.id)?'checked':'')+' onchange="togS(\''+s.id+'\',this.checked)"><span><i class="'+s.ic+'" style="font-size:10px;margin-right:3px;color:var(--accent)"></i> '+s.n+'</span><span class="bsm '+bc+'">'+lb+'</span></label>';
+  }).join("");
+  ufC();
+}
+function togFG(){document.getElementById("fGrid").classList.toggle("open")}
+function togS(id,c){if(c)sel.add(id);else sel.delete(id);ufC()}
+function selAll(){sel=new Set(S.map(s=>s.id));renderF();toast('<i class="fa-solid fa-check"></i> All selected')}
+function selNone(){sel.clear();renderF();toast('<i class="fa-solid fa-xmark"></i> All deselected')}
+function selType(t){sel.clear();S.filter(s=>s.tp===t).forEach(s=>sel.add(s.id));renderF();toast('<i class="fa-solid fa-check"></i> '+sel.size+' '+t+' sources')}
+function ufC(){const e=document.getElementById("fCnt");if(e)e.textContent=sel.size}
+
+/* ===== SEARCH ===== */
+function bQ(){const t=document.getElementById("tI").value.trim(),a=document.getElementById("aI").value.trim(),i=document.getElementById("iI").value.trim();if(!t&&!a&&!i)return null;return[t,a,i].filter(Boolean).join(" ")}
+function doSearch(){
+  const q=bQ();if(!q){toast('<i class="fa-solid fa-triangle-exclamation"></i> Enter a title, author, or ISBN.');return}
+  const enc=encodeURIComponent(q),res=S.filter(s=>sel.has(s.id));
+  if(!res.length){toast('<i class="fa-solid fa-triangle-exclamation"></i> No sources selected.');return}
+  lr=res.map(s=>({...s,url:s.su(enc),mUrls:(s.mr||[]).map(m=>({label:m.l,url:m.u(enc),st:m.s||"y"}))}));
+  renderR(lr,q);addH(q,res.length);sc++;localStorage.setItem("ubf-sc",sc.toString());updSt();
+  toast('<i class="fa-solid fa-check-circle"></i> '+res.length+' sources for "'+esc(q)+'"');
+}
+function renderR(res,q){
+  const a=document.getElementById("rArea");
+  const bm={public:{c:"b-pub",t:"Public"},search:{c:"b-sea",t:"Search"},restricted:{c:"b-res",t:"Restricted"},tool:{c:"b-tool",t:"Tool"},guide:{c:"b-guide",t:"Guide"}};
+  let h='<div class="rhead"><h2><i class="fa-solid fa-magnifying-glass"></i> Results for "'+esc(q)+'"</h2><span class="rcnt">'+res.length+' sources</span></div><div class="rgrid">';
+  res.forEach((r,i)=>{
+    const b=bm[r.tp]||bm.public,dl=i*0.03,hm=r.mUrls&&r.mUrls.length>1,iF=favs.has(r.id);
+    const su=r.url.replace(/'/g,"\\'"),sn=r.n.replace(/'/g,"\\'");
+    h+='<div class="rc" style="animation-delay:'+dl+'s"><div class="rc-top"><div class="rc-n"><i class="'+r.ic+'"></i><span>'+esc(r.n)+'</span></div><span class="rc-b '+b.c+'">'+b.t+'</span></div>';
+    h+='<p class="rc-d">'+esc(r.d)+'</p>';
+    if(r.nt)h+='<div class="rc-nt"><i class="fa-solid fa-triangle-exclamation"></i> '+esc(r.nt)+'</div>';
+    h+='<div class="rc-a">';
+    if(r.url!=="#"){
+      h+='<button class="cb cb-o" onclick="smartOpen(\''+su+'\',\''+sn+'\')"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</button>';
+      h+='<button class="cb cb-c" onclick="cL(\''+su+'\')"><i class="fa-solid fa-copy"></i> Copy</button>';
+      h+='<button class="cb cb-proxy" onclick="openViaProxy(\''+su+'\')"><i class="fa-solid fa-shield-halved"></i> Proxy</button>';
+    }else h+='<button class="cb cb-o" disabled style="opacity:.3;cursor:not-allowed"><i class="fa-solid fa-lock"></i> N/A</button>';
+    if(hm){
+      h+='<div class="mdd"><button class="cb cb-m" onclick="togMir(this)"><i class="fa-solid fa-server"></i> Mirrors ('+r.mUrls.length+')</button><div class="mlist"><div class="mlist-title"><i class="fa-solid fa-server"></i> Available Mirrors</div>'+r.mUrls.map(m=>{
+        const sc2={g:"dg",y:"dy",o:"do"}[m.st]||"dy";
+        const stLabel={g:"Likely Working",y:"May Need VPN",o:"Needs Tor/VPN"}[m.st]||"Unknown";
+        const stClass={g:"s-g",y:"s-y",o:"s-o"}[m.st]||"s-y";
+        return '<a class="ml" href="'+esc(m.url)+'" target="_blank" rel="noopener"><span class="md '+sc2+'"></span><div class="ml-info"><span class="ml-domain">'+esc(m.label)+'</span><span class="ml-status '+stClass+'">'+stLabel+'</span></div><i class="fa-solid fa-arrow-up-right-from-square ml-arrow"></i></a>';
+      }).join("")+'</div></div>';
+    }
+    if(r.url!=="#")h+='<button class="cb cb-a" onclick="altA(\''+su+'\',\''+sn+'\')"><i class="fa-solid fa-rotate"></i> Alt</button>';
+    h+='<button class="cb cb-f '+(iF?'on':'')+'" onclick="togFav(\''+r.id+'\',this)"><i class="fa-solid fa-star"></i></button>';
+    h+='</div></div>';
+  });
+  h+='</div>';a.innerHTML=h;a.scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ===== DNS ENGINE — Built-in Cloudflare 1.1.1.1 DoH with Stop Support ===== */
+const DNS={
+  doh:'https://cloudflare-dns.com/dns-query',
+  gDoh:'https://dns.google/resolve',
+  cache:{},
+  ttl:300000,
+  scanning:false,
+  stopRequested:false,
+  activeAbort:null,
+
+  async resolve(domain){
+    if(this.cache[domain]&&Date.now()-this.cache[domain].t<this.ttl)return this.cache[domain].r;
+    let result=await this._query(this.doh,domain);
+    if(!result.ok&&!this.stopRequested)result=await this._query(this.gDoh,domain);
+    this.cache[domain]={r:result,t:Date.now()};
+    return result;
+  },
+
+  async _query(server,domain){
+    try{
+      const c=new AbortController();
+      this.activeAbort=c;
+      const tm=setTimeout(()=>c.abort(),8000);
+      const r=await fetch(server+'?name='+encodeURIComponent(domain)+'&type=A',{
+        headers:{'Accept':'application/dns-json'},signal:c.signal
+      });
+      clearTimeout(tm);
+      this.activeAbort=null;
+      const d=await r.json();
+      return{
+        ok:d.Status===0&&d.Answer&&d.Answer.length>0,
+        ips:d.Answer?d.Answer.filter(a=>a.type===1).map(a=>a.data):[],
+        status:d.Status,
+        via:server.includes('cloudflare')?'Cloudflare 1.1.1.1':'Google 8.8.8.8'
+      };
+    }catch(e){this.activeAbort=null;return{ok:false,ips:[],status:-1,via:'failed'}}
+  },
+
+  async testReach(url){
+    try{
+      const c=new AbortController();
+      this.activeAbort=c;
+      const tm=setTimeout(()=>c.abort(),6000);
+      await fetch(url,{mode:'no-cors',signal:c.signal});
+      clearTimeout(tm);
+      this.activeAbort=null;
+      return true;
+    }catch(e){this.activeAbort=null;return false}
+  },
+
+  getDomain(url){try{return new URL(url).hostname}catch(e){return null}},
+
+  async smartOpen(url,name){
+    const domain=this.getDomain(url);
+    if(!domain||url==='#'){oL(url);return}
+    toast('<span class="spinner"></span> Resolving <strong>'+esc(name)+'</strong> via Cloudflare 1.1.1.1...');
+    const dns=await this.resolve(domain);
+    if(!dns.ok){
+      toast('<i class="fa-solid fa-shield-halved" style="color:var(--orange)"></i> <strong>'+esc(name)+'</strong>: DNS blocked — routing via proxy...');
+      this.openProxy(url);
+      return;
+    }
+    oL(url);
+    toast('<i class="fa-solid fa-circle-check" style="color:var(--green)"></i> <strong>'+esc(name)+'</strong> resolved via '+dns.via+' → '+(dns.ips[0]||'OK'));
+    const ok=await this.testReach(url);
+    if(!ok){
+      const su=url.replace(/'/g,"\\'");
+      toast('<i class="fa-solid fa-triangle-exclamation" style="color:var(--orange)"></i> '+esc(name)+' may be blocked. <span onclick="DNS.openProxy(\''+su+'\')" style="text-decoration:underline;cursor:pointer;font-weight:700">Open via Proxy</span>');
+    }
+  },
+
+  openProxy(url){
+    const dec=decodeURIComponent(url);
+    const pUrl='https://translate.google.com/translate?sl=auto&tl=en&u='+encodeURIComponent(dec);
+    oL(pUrl);
+    toast('<i class="fa-solid fa-shield-halved" style="color:var(--green)"></i> Routed through Google Translate proxy');
+  },
+
+  toggleScan(){
+    if(this.scanning){this.stopScan()}
+    else{this.scanAll()}
+  },
+
+  stopScan(){
+    if(!this.scanning)return;
+    this.stopRequested=true;
+    if(this.activeAbort){try{this.activeAbort.abort()}catch(e){}}
+    const btn=document.getElementById('scanBtn');
+    const stopBtn=document.getElementById('stopBtn');
+    if(btn){btn.innerHTML='<span class="spinner"></span> Stopping...';btn.disabled=true}
+    if(stopBtn){stopBtn.disabled=true;stopBtn.innerHTML='<i class="fa-solid fa-circle-notch fa-spin"></i> Stopping...'}
+    toast('<i class="fa-solid fa-hand" style="color:var(--orange)"></i> Stopping scan...');
+  },
+
+  _resetUI(wasStopped){
+    const btn=document.getElementById('scanBtn');
+    const stopBtn=document.getElementById('stopBtn');
+    if(btn){btn.disabled=false;btn.innerHTML='<i class="fa-solid fa-satellite-dish"></i> '+(wasStopped?'Resume Scan':'Re-Scan All Sites');btn.className='btn btn-sm btn-g'}
+    if(stopBtn){stopBtn.style.display='none';stopBtn.disabled=false;stopBtn.innerHTML='<i class="fa-solid fa-stop"></i> Stop Scan'}
+    this.scanning=false;
+    this.stopRequested=false;
+    this.activeAbort=null;
+  },
+
+  async scanAll(){
+    if(this.scanning){toast('<i class="fa-solid fa-triangle-exclamation"></i> Scan in progress. Click Stop to cancel.');return}
+    this.scanning=true;
+    this.stopRequested=false;
+    const panel=document.getElementById('scanPanel');
+    const prog=document.getElementById('scanProg');
+    const list=document.getElementById('scanList');
+    const btn=document.getElementById('scanBtn');
+    const stopBtn=document.getElementById('stopBtn');
+    if(panel){panel.classList.add('visible');panel.scrollIntoView({behavior:'smooth',block:'start'})}
+    if(btn){btn.innerHTML='<i class="fa-solid fa-stop"></i> Stop Scan';btn.className='btn btn-sm btn-stop'}
+    if(stopBtn){stopBtn.style.display='inline-flex';stopBtn.disabled=false;stopBtn.innerHTML='<i class="fa-solid fa-stop"></i> Stop Scan'}
+    if(list)list.innerHTML='';
+    if(prog)prog.innerHTML='';
+
+    const entries=[];
+    S.forEach(s=>{
+      const testUrl=s.su('test');
+      if(testUrl&&testUrl!=='#'){
+        const domain=this.getDomain(testUrl);
+        if(domain&&!entries.find(e=>e.domain===domain))
+          entries.push({domain,name:s.n,icon:s.ic,url:'https://'+domain});
+      }
+      if(s.mr&&s.mr.length){
+        s.mr.forEach(m=>{
+          const mUrl=m.u('test');
+          const mDomain=this.getDomain(mUrl);
+          if(mDomain&&!entries.find(e=>e.domain===mDomain))
+            entries.push({domain:mDomain,name:s.n+' ('+m.l+')',icon:s.ic,url:'https://'+mDomain});
+        });
+      }
+    });
+
+    let done=0,accessible=0,blocked=0;
+    const total=entries.length;
+    const results=[];
+    let wasStopped=false;
+
+    const updProg=()=>{
+      if(!prog)return;
+      const pct=total?Math.round(done/total*100):0;
+      const isStopping=this.stopRequested;
+      const statusText=isStopping?'Stopping scan...':'Resolving via Cloudflare 1.1.1.1 DoH';
+      const statusIcon=isStopping?'fa-solid fa-hand':'fa-solid fa-satellite-dish';
+      const statusColor=isStopping?'var(--orange)':'var(--cyan)';
+      prog.innerHTML='<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px"><span style="font-size:.82rem;color:var(--text-1);font-weight:600"><i class="'+statusIcon+'" style="color:'+statusColor+';margin-right:4px"></i> '+statusText+'</span><span style="font-size:.78rem;color:var(--text-2)">'+done+'/'+total+' checked</span></div><div class="scan-bar-wrap"><div class="scan-bar" style="width:'+pct+'%;'+(isStopping?'background:var(--orange)':'')+'"></div></div><div class="scan-stats"><span style="color:var(--green)"><i class="fa-solid fa-circle-check"></i> '+accessible+' accessible</span><span style="color:var(--red)"><i class="fa-solid fa-circle-xmark"></i> '+blocked+' blocked</span><span style="color:var(--text-3)"><i class="fa-solid fa-clock"></i> '+(total-done)+' remaining</span></div>';
+    };
+    updProg();
+
+    for(let i=0;i<entries.length;i++){
+      if(this.stopRequested){wasStopped=true;break}
+      const entry=entries[i];
+      let dns={ok:false,ips:[],status:-1,via:'failed'};
+      let reachable=false;
+      try{
+        dns=await this.resolve(entry.domain);
+        if(this.stopRequested){wasStopped=true;break}
+        if(dns.ok){reachable=await this.testReach(entry.url)}
+        if(this.stopRequested){wasStopped=true;break}
+      }catch(e){/* aborted */}
+      if(this.stopRequested){wasStopped=true;break}
+      if(dns.ok&&reachable)accessible++;else blocked++;
+      done++;
+      results.push({...entry,dns:dns.ok,reachable,ips:dns.ips,via:dns.via});
+      updProg();
+      this.renderScan(results,list);
+    }
+
+    this._resetUI(wasStopped);
+
+    if(prog){
+      if(wasStopped){
+        prog.innerHTML+='<div class="scan-done stopped"><i class="fa-solid fa-hand"></i> Scan stopped — '+done+'/'+total+' sites checked. '+accessible+' accessible, '+blocked+' blocked. Click Re-Scan to check remaining sites.</div>';
+      }else{
+        const cls=blocked===0?'good':'mixed';
+        prog.innerHTML+='<div class="scan-done '+cls+'"><i class="fa-solid fa-'+(blocked===0?'circle-check':'triangle-exclamation')+'"></i> Scan complete — '+accessible+'/'+total+' sites accessible'+(blocked>0?'. '+blocked+' sites need proxy/VPN.':'. All sites working!')+'</div>';
+      }
+    }
+    if(!wasStopped&&accessible===total){markDnsConfigured()}
+    const msg=wasStopped
+      ?'<i class="fa-solid fa-hand" style="color:var(--orange)"></i> Scan stopped: '+done+'/'+total+' checked — '+accessible+' accessible, '+blocked+' blocked'
+      :'<i class="fa-solid fa-circle-check" style="color:var(--green)"></i> Scan complete: '+accessible+' accessible, '+blocked+' blocked';
+    toast(msg);
+  },
+
+  renderScan(results,container){
+    if(!container)return;
+    container.innerHTML=results.map(r=>{
+      const ok=r.dns&&r.reachable;
+      const warn=r.dns&&!r.reachable;
+      const badgeClass=ok?'s-ok':warn?'s-warn':'s-fail';
+      const badgeText=ok?'Accessible':warn?'DNS OK · Blocked':'DNS Blocked';
+      const badgeIcon=ok?'circle-check':warn?'triangle-exclamation':'circle-xmark';
+      const safeUrl=r.url.replace(/'/g,"\\'");
+      return '<div class="scan-item"><div class="scan-item-l"><i class="'+r.icon+'"></i><div class="scan-item-text"><span class="scan-domain">'+esc(r.domain)+'</span><span class="scan-name">'+esc(r.name)+(r.via&&r.via!=='failed'?' · via '+r.via:'')+'</span></div></div><div class="scan-item-r"><span class="scan-badge '+badgeClass+'"><i class="fa-solid fa-'+badgeIcon+'"></i> '+badgeText+'</span>'+(r.ips.length?'<span class="scan-ip">'+r.ips[0]+'</span>':'')+(!ok?'<button class="scan-proxy-btn" onclick="DNS.openProxy(\''+safeUrl+'\')"><i class="fa-solid fa-shield-halved"></i> Proxy</button>':'')+'</div></div>';
+    }).join('');
+  }
+};
+
+function closeScan(){if(DNS.scanning)DNS.stopScan();setTimeout(()=>{document.getElementById('scanPanel').classList.remove('visible')},DNS.scanning?500:0)}
+
+/* ===== SMART OPEN & PROXY (DNS-Aware) ===== */
+function smartOpen(url,name){DNS.smartOpen(url,name)}
+function openViaProxy(url){DNS.openProxy(url)}
+
+/* ===== HELPERS ===== */
+function esc(s){if(!s)return'';const d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function oL(u){try{window.open(u,"_blank","noopener,noreferrer")}catch(e){toast('<i class="fa-solid fa-circle-xmark"></i> Popup blocked.')}}
+function openAllT(){
+  const q=bQ();if(!q){toast('<i class="fa-solid fa-triangle-exclamation"></i> Enter query first.');return}
+  const enc=encodeURIComponent(q),src=S.filter(s=>sel.has(s.id));let o=0;
+  src.forEach(s=>{const u=s.su(enc);if(u&&u!=="#"){try{window.open(u,"_blank","noopener,noreferrer");o++}catch(e){}}});
+  if(o>0){toast('<i class="fa-solid fa-rocket"></i> Opened '+o+' tabs.');if(!lr.length)doSearch()}else toast('<i class="fa-solid fa-triangle-exclamation"></i> No sources.')
+}
+function cL(u){const d=decodeURIComponent(u);navigator.clipboard.writeText(d).then(()=>toast('<i class="fa-solid fa-copy"></i> Copied!')).catch(()=>{const t=document.createElement("textarea");t.value=d;document.body.appendChild(t);t.select();document.execCommand("copy");document.body.removeChild(t);toast('<i class="fa-solid fa-copy"></i> Copied!')})}
+function cTxt(t){navigator.clipboard.writeText(t).then(()=>toast('<i class="fa-solid fa-copy"></i> Copied: '+t)).catch(()=>toast('<i class="fa-solid fa-xmark"></i> Failed'))}
+function togMir(b){
+  const l=b.nextElementSibling;
+  document.querySelectorAll(".mlist.show").forEach(e=>{if(e!==l)e.classList.remove("show")});
+  l.classList.toggle("show");
+  if(l.classList.contains("show")){
+    const br=b.getBoundingClientRect();
+    if(br.top>250){l.style.bottom="calc(100% + 8px)";l.style.top="auto"}
+    else{l.style.top="calc(100% + 8px)";l.style.bottom="auto"}
+    requestAnimationFrame(()=>{
+      const lr2=l.getBoundingClientRect();
+      if(lr2.right>window.innerWidth-10){l.style.left="auto";l.style.right="0"}
+      if(lr2.left<10){l.style.left="0";l.style.right="auto"}
+    });
+  }
+}
+document.addEventListener("click",e=>{if(!e.target.closest(".mdd"))document.querySelectorAll(".mlist.show").forEach(el=>el.classList.remove("show"))});
+function clrSearch(){document.getElementById("tI").value="";document.getElementById("aI").value="";document.getElementById("iI").value="";lr=[];document.getElementById("rArea").innerHTML='<div class="empty"><i class="fa-solid fa-book-open-reader"></i><h3>Ready to Find Your Next Book</h3><p>Enter a title, author, or ISBN to search 39+ platforms</p></div>';toast('<i class="fa-solid fa-broom"></i> Cleared.')}
+function altA(url,name){
+  const d=decodeURIComponent(url);
+  const arc=archiveUrl(url),gc=cacheUrl(url),px=proxyUrl(url);
+  const m=document.getElementById("mM");
+  m.innerHTML='<h2><i class="fa-solid fa-rotate"></i> Alternative Access — '+esc(decodeURIComponent(name))+'<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2>'+
+  '<p style="font-size:.82rem;color:var(--text-2);margin-bottom:18px;line-height:1.7">If the site is blocked by your ISP, try these alternatives. <strong style="color:var(--text-1)">DNS 1.1.1.1 fixes most blocks.</strong></p>'+
+  '<div class="vc" style="border-color:rgba(100,210,255,.15)"><h4><i class="fa-solid fa-shield-halved" style="color:var(--cyan)"></i> Google Translate Proxy (Best)</h4><p>Routes the site through Google Translate, bypassing most ISP blocks.</p><div class="vbtns"><button class="vl" onclick="oL(\''+px+'\')"><i class="fa-solid fa-shield-halved"></i> Open via Proxy</button></div></div>'+
+  '<div class="vc"><h4><i class="fa-solid fa-link" style="color:var(--accent)"></i> Direct Link</h4><p style="word-break:break-all;font-size:.74rem">'+esc(d)+'</p><div class="vbtns"><button class="vl" onclick="oL(\''+url+'\')"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open</button><button class="vl vl-a" onclick="cL(\''+url+'\')"><i class="fa-solid fa-copy"></i> Copy</button></div></div>'+
+  '<div class="vc"><h4><i class="fa-solid fa-box-archive" style="color:var(--accent)"></i> Wayback Machine</h4><div class="vbtns"><button class="vl" onclick="oL(\''+arc+'\')"><i class="fa-solid fa-clock-rotate-left"></i> Archive</button></div></div>'+
+  '<div class="vc"><h4><i class="fa-brands fa-google" style="color:var(--accent)"></i> Google Cache</h4><div class="vbtns"><button class="vl" onclick="oL(\''+gc+'\')"><i class="fa-solid fa-magnifying-glass"></i> Cache</button></div></div>'+
+  '<div class="vc"><h4><i class="fa-solid fa-shield-halved" style="color:var(--green)"></i> Permanent Fix: Change DNS</h4><p>Set DNS to 1.1.1.1 to unblock ~80% of sites permanently.</p><div class="vbtns"><button class="vl" onclick="clsM();openDnsWizard()"><i class="fa-solid fa-wand-magic-sparkles"></i> DNS Wizard</button><button class="vl vl-a" onclick="oL(\'https://one.one.one.one/\')"><i class="fa-solid fa-download"></i> Get WARP</button></div></div>';
+  document.getElementById("mOv").classList.add("on");lockScroll();
+}
+
+/* ===== FAVORITES ===== */
+function togFav(id,btn){if(favs.has(id)){favs.delete(id);btn.classList.remove("on");toast('<i class="fa-solid fa-star"></i> Removed')}else{favs.add(id);btn.classList.add("on");toast('<i class="fa-solid fa-star"></i> Added')}saveFav();updSt()}
+function saveFav(){localStorage.setItem("ubf-fav",JSON.stringify([...favs]))}
+function loadFav(){try{favs=new Set(JSON.parse(localStorage.getItem("ubf-fav")||"[]"))}catch(e){favs=new Set()}renFavL()}
+function renFavL(){
+  const e=document.getElementById("fList");if(!e)return;
+  if(!favs.size){e.innerHTML='<div class="sp-e"><i class="fa-regular fa-star"></i><br>No favorites yet.</div>';return}
+  e.innerHTML=[...favs].map(id=>{const s=S.find(x=>x.id===id);if(!s)return'';return '<div class="fi-it"><i class="'+s.ic+'"></i><div class="fi-inf"><div class="fi-nm">'+esc(s.n)+'</div><div class="fi-tp">'+s.tp+'</div></div><button class="fi-rm" onclick="rmFav(\''+id+'\')"><i class="fa-solid fa-xmark"></i></button></div>'}).join("");
+}
+function rmFav(id){favs.delete(id);saveFav();renFavL();updSt();toast('<i class="fa-solid fa-star"></i> Removed')}
+function clrFavs(){if(!favs.size)return;if(!confirm("Clear all favorites?"))return;favs.clear();saveFav();renFavL();updSt();toast('<i class="fa-solid fa-trash-can"></i> Favorites cleared')}
+function togFavP(){
+  const p=document.getElementById("fPnl"),o=document.getElementById("pOv"),h=document.getElementById("hPnl");
+  h.classList.remove("open");p.classList.toggle("open");
+  if(p.classList.contains("open")){o.classList.add("open");lockScroll();renFavL()}
+  else{o.classList.remove("open");unlockScroll()}
+}
+
+/* ===== HISTORY ===== */
+function addH(q,c){hist.unshift({q,c,t:Date.now()});if(hist.length>50)hist.pop();saveH();renHL()}
+function saveH(){localStorage.setItem("ubf-h",JSON.stringify(hist))}
+function loadHist(){try{hist=JSON.parse(localStorage.getItem("ubf-h")||"[]")}catch(e){hist=[]}renHL()}
+function renHL(){
+  const e=document.getElementById("hList");if(!e)return;
+  if(!hist.length){e.innerHTML='<div class="sp-e"><i class="fa-regular fa-clock"></i><br>No history yet.</div>';return}
+  e.innerHTML=hist.map(h=>{const d=new Date(h.t).toLocaleString();return '<div class="hi" onclick="reSr(\''+esc(h.q).replace(/'/g,"\\'")+'\')">'+'<div class="hi-q"><i class="fa-solid fa-magnifying-glass"></i> '+esc(h.q)+'</div><div class="hi-m">'+h.c+' sources &middot; '+d+'</div></div>'}).join("");
+}
+function reSr(q){document.getElementById("tI").value=q;document.getElementById("aI").value="";document.getElementById("iI").value="";closeAllPanels();doSearch()}
+function clrHist(){if(!hist.length)return;if(!confirm("Clear all history?"))return;hist=[];saveH();renHL();toast('<i class="fa-solid fa-trash-can"></i> History cleared')}
+function togHistP(){
+  const p=document.getElementById("hPnl"),o=document.getElementById("pOv"),f=document.getElementById("fPnl");
+  f.classList.remove("open");p.classList.toggle("open");
+  if(p.classList.contains("open")){o.classList.add("open");lockScroll();renHL()}
+  else{o.classList.remove("open");unlockScroll()}
+}
+function closeAllPanels(){
+  document.getElementById("hPnl").classList.remove("open");
+  document.getElementById("fPnl").classList.remove("open");
+  document.getElementById("pOv").classList.remove("open");
+  unlockScroll();
+}
+
+/* ===== STATS ===== */
+function updSt(){const a=document.getElementById("sS"),b=document.getElementById("sSe"),c=document.getElementById("sFa");if(a)a.textContent=S.length;if(b)b.textContent=sc;if(c)c.textContent=favs.size}
+
+/* ===== MODALS ===== */
+function openM(t){const m=document.getElementById("mM");if(t==="sources")rSrcM(m);else if(t==="vpn")rVpnM(m);else if(t==="dns")openDnsWizard();else if(t==="ts")rTsM(m);if(t!=="dns"){document.getElementById("mOv").classList.add("on");lockScroll()}}
+function rSrcM(m){
+  const bm={public:{c:"b-pub",t:"Public"},search:{c:"b-sea",t:"Search"},restricted:{c:"b-res",t:"Restricted"},tool:{c:"b-tool",t:"Tool"},guide:{c:"b-guide",t:"Guide"}};
+  let h='<h2><i class="fa-solid fa-circle-info"></i> All Sources ('+S.length+')<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2>';
+  S.forEach(s=>{const b=bm[s.tp]||bm.public;h+='<div class="msi"><h4><i class="'+s.ic+'"></i> '+esc(s.n)+' <span class="bsm '+b.c+'">'+b.t+'</span></h4><p>'+esc(s.d)+'</p>'+(s.nt?'<p style="color:var(--orange);font-size:.74rem;margin-top:3px"><i class="fa-solid fa-triangle-exclamation" style="font-size:9px"></i> '+esc(s.nt)+'</p>':'')+(s.mr&&s.mr.length?'<p style="color:var(--accent);font-size:.72rem;margin-top:5px"><i class="fa-solid fa-server" style="font-size:9px"></i> <strong>'+s.mr.length+' Mirror'+(s.mr.length>1?'s':'')+':</strong> '+s.mr.map(m=>esc(m.l)).join(', ')+'</p>':'')+'</div>'});
+  m.innerHTML=h;
+}
+function rVpnM(m){
+  m.innerHTML='<h2><i class="fa-solid fa-globe"></i> VPN & Access Guide<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2><div class="m-tabs"><button class="m-tab on" onclick="swT(this,\'tv\')"><i class="fa-solid fa-shield-halved"></i> DNS (Rec.)</button><button class="m-tab" onclick="swT(this,\'tvpn\')"><i class="fa-solid fa-globe"></i> VPN</button><button class="m-tab" onclick="swT(this,\'tt\')"><i class="fa-solid fa-user-secret"></i> Tor</button><button class="m-tab" onclick="swT(this,\'tp\')"><i class="fa-solid fa-lightbulb"></i> Tips</button></div>'+
+  '<div class="mtc on" id="tv"><div class="vc" style="border-color:rgba(100,210,255,.15)"><h4><i class="fa-solid fa-shield-halved" style="color:var(--cyan)"></i> DNS 1.1.1.1 — Recommended First Step</h4><p>Changing DNS alone unblocks ~80% of sites. No app needed on most devices.</p><div class="vbtns" style="margin-bottom:10px"><button class="vl" onclick="clsM();openDnsWizard()"><i class="fa-solid fa-wand-magic-sparkles"></i> Open DNS Wizard</button><button class="vl vl-a" onclick="oL(\'https://one.one.one.one/\')"><i class="fa-solid fa-download"></i> Get WARP App</button></div><div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:8px;margin-top:12px"><div class="dns-i" onclick="cTxt(\'1.1.1.1\')"><strong>Cloudflare</strong><code>1.1.1.1</code></div><div class="dns-i" onclick="cTxt(\'8.8.8.8\')"><strong>Google</strong><code>8.8.8.8</code></div><div class="dns-i" onclick="cTxt(\'9.9.9.9\')"><strong>Quad9</strong><code>9.9.9.9</code></div></div></div></div>'+
+  '<div class="mtc" id="tvpn"><div class="vc"><h4><i class="fa-solid fa-shield" style="color:var(--green)"></i> ProtonVPN (Free)</h4><p>Unlimited bandwidth, no ads, no logs. Best free VPN.</p><div class="vtags"><span class="vtag">Unlimited</span><span class="vtag">No Logs</span></div><div class="vbtns"><button class="vl" onclick="oL(\'https://protonvpn.com/free-vpn\')"><i class="fa-solid fa-download"></i> Get Free</button></div></div><div class="vc"><h4><i class="fa-solid fa-wind" style="color:var(--accent)"></i> Windscribe</h4><p>10GB/month free with built-in ad blocker.</p><div class="vbtns"><button class="vl" onclick="oL(\'https://windscribe.com/signup\')"><i class="fa-solid fa-download"></i> Free</button></div></div><div class="vc"><h4><i class="fa-brands fa-cloudflare" style="color:var(--cyan)"></i> Cloudflare WARP</h4><p>One-click DNS+VPN. Easiest solution.</p><div class="vbtns"><button class="vl" onclick="oL(\'https://one.one.one.one/\')"><i class="fa-solid fa-download"></i> WARP</button></div></div></div>'+
+  '<div class="mtc" id="tt"><div class="vc"><h4><i class="fa-solid fa-user-secret" style="color:var(--accent)"></i> Tor Browser</h4><p>Maximum anonymity. Access .onion sites and bypass all blocks.</p><div class="vtags"><span class="vtag">Free</span><span class="vtag">Anonymous</span></div><div class="vbtns"><button class="vl" onclick="oL(\'https://www.torproject.org/download/\')"><i class="fa-solid fa-download"></i> Download Tor</button></div></div><div class="vc"><h4><i class="fa-solid fa-network-wired" style="color:var(--accent)"></i> I2P Network</h4><p>Required for The Free Book Library.</p><div class="vbtns"><button class="vl" onclick="oL(\'https://geti2p.net/en/download\')"><i class="fa-solid fa-download"></i> Get I2P</button></div></div></div>'+
+  '<div class="mtc" id="tp"><div class="vc"><h4><i class="fa-solid fa-list-ol" style="color:var(--accent)"></i> Access Priority — Try In Order</h4><div class="vss"><div class="vs"><span class="vsn">1</span><span class="vst"><strong>Change DNS to 1.1.1.1</strong> — fixes ~80% of blocks</span></div><div class="vs"><span class="vsn">2</span><span class="vst"><strong>Install WARP app</strong> — fixes ~90%</span></div><div class="vs"><span class="vsn">3</span><span class="vst"><strong>Use Proxy button</strong> — fixes most remaining</span></div><div class="vs"><span class="vsn">4</span><span class="vst"><strong>ProtonVPN</strong> — fixes ~95%</span></div><div class="vs"><span class="vsn">5</span><span class="vst"><strong>Tor Browser</strong> — fixes ~99%</span></div></div></div><div class="vc"><h4><i class="fa-brands fa-telegram" style="color:var(--accent)"></i> Need Help?</h4><p>Contact the creator directly for support.</p><div class="vbtns"><a href="https://t.me/Owaisusuf" target="_blank" rel="noopener" class="vl" style="text-decoration:none"><i class="fa-brands fa-telegram"></i> @Owaisusuf</a></div></div></div>';
+}
+function rTsM(m){m.innerHTML='<h2><i class="fa-solid fa-wrench"></i> Troubleshoot<button class="m-x" onclick="clsM()"><i class="fa-solid fa-xmark"></i></button></h2><div class="ts"><h4 style="color:var(--red)"><i class="fa-solid fa-ban"></i> Site Blocked</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i>Change DNS to <strong>1.1.1.1</strong> — <span onclick="openDnsWizard()" style="color:var(--accent);cursor:pointer;text-decoration:underline">Open DNS Wizard</span></li><li><i class="fa-solid fa-chevron-right"></i>Use the <strong>Proxy</strong> button on the result card</li><li><i class="fa-solid fa-chevron-right"></i>Try a <strong>mirror link</strong></li><li><i class="fa-solid fa-chevron-right"></i>Use <strong>Alt Access</strong> button for cached versions</li></ul></div><div class="ts"><h4 style="color:var(--orange)"><i class="fa-solid fa-lock"></i> SSL Error</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i>Check your <strong>date & time</strong></li><li><i class="fa-solid fa-chevron-right"></i>Clear browser cache</li><li><i class="fa-solid fa-chevron-right"></i>Try a different mirror</li></ul></div><div class="ts"><h4 style="color:var(--accent)"><i class="fa-solid fa-window-maximize"></i> Popups Blocked</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i>Allow popups for this site in browser settings</li></ul></div><div class="ts"><h4 style="color:var(--accent)"><i class="fa-brands fa-telegram"></i> Need Help?</h4><ul class="tsl"><li><i class="fa-solid fa-chevron-right"></i><a href="https://t.me/Owaisusuf" target="_blank" rel="noopener"><strong>Contact @Owaisusuf</strong></a></li></ul></div>'}
+
+function swT(b,id){b.closest(".modal").querySelectorAll(".m-tab").forEach(t=>t.classList.remove("on"));b.closest(".modal").querySelectorAll(".mtc").forEach(c=>c.classList.remove("on"));b.classList.add("on");document.getElementById(id).classList.add("on")}
+function clsM(){document.getElementById("mOv").classList.remove("on");unlockScroll()}
+function mClose(e){if(e.target===document.getElementById("mOv"))clsM()}
+
+/* ===== TOAST ===== */
+function toast(m){const c=document.getElementById("tC"),t=document.createElement("div");t.className="tst";t.innerHTML=m;c.appendChild(t);setTimeout(()=>{t.style.transition="opacity .4s,transform .4s";t.style.opacity="0";t.style.transform="translateY(8px) scale(.95)";setTimeout(()=>t.remove(),400)},3500)}
+
+/* ===== KEYBOARD ===== */
+document.addEventListener("keydown",e=>{
+  if(e.key==="Enter"&&!e.target.closest(".modal")&&!e.target.closest(".login-overlay")&&document.getElementById("app").classList.contains("on"))doSearch();
+  if(e.key==="Escape"){clsM();closeAllPanels();closeMobMenu()}
+});
+
+/* ===== RESIZE ===== */
+let rto;
+window.addEventListener("resize",()=>{clearTimeout(rto);rto=setTimeout(()=>{if(window.innerWidth>768)closeMobMenu()},150)});
+
+/* ===== INIT ===== */
+renderF();chkS();
+</script>
+</body>
+</html>
